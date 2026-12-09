@@ -15,6 +15,8 @@ Open `http://127.0.0.1:8000`. Use `/api/run?query=Solution+Architect&location=In
 
 The scheduled workflow is **LinkedIn Job Posting Search**. It runs the public LinkedIn connector with default values (`Solution Architect`, `India`) and stores exactly one timestamped JSON file per run under `linkedin-search-results/`. If LinkedIn is unavailable or returns no parseable public postings, the file contains one explicitly marked `sample_fallback` record; it is not presented as a live LinkedIn result.
 
+Naukri is not scheduled or automated yet. `connectors/naukri.py` remains a small status boundary so the future integration can be added without mixing provider-specific behavior into the runner.
+
 Set `CAREER_RADAR_RESUME=/absolute/path/to/resume.pdf` to show that a local resume is available. The app does not upload or modify that file.
 
 ## What the LinkedIn flow does

@@ -1,0 +1,21 @@
+{
+  "run_at": "2026-12-09T12:19:51+00:00",
+  "query": "Solution Architect",
+  "location": "India",
+  "search_url": "https://www.linkedin.com/jobs/search/?keywords=Solution+Architect&location=India&sortBy=DD",
+  "status": "sample_fallback",
+  "provider_scope": "public_search_only",
+  "account_login_used": false,
+  "jobs": [
+    {
+      "source": "LinkedIn",
+      "source_job_id": "sample-solution-architect-001",
+      "title": "Sample Solution Architect",
+      "company": "Sample employer",
+      "location": "India",
+      "url": "https://www.linkedin.com/jobs/search/?keywords=Solution+Architect&location=India&sortBy=DD",
+      "is_sample": true
+    }
+  ],
+  "blocker": "LinkedIn public HTML is not a complete or authorized job-search API."
+}

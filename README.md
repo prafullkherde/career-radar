@@ -13,13 +13,29 @@ python career_radar.py --serve
 
 Open `http://127.0.0.1:8000`. Use `/api/run?query=Solution+Architect&location=India` for a JSON run or `/api/status` to read the latest result.
 
+The scheduled workflow is **LinkedIn Job Posting Search**. It runs the public LinkedIn connector with default values (`Solution Architect`, `India`) and stores exactly one timestamped JSON file per run under `linkedin-search-results/`. If LinkedIn is unavailable or returns no parseable public postings, the file contains one explicitly marked `sample_fallback` record; it is not presented as a live LinkedIn result.
+
+Naukri is not scheduled or automated yet. `connectors/naukri.py` remains a small status boundary so the future integration can be added without mixing provider-specific behavior into the runner.
+
 Set `CAREER_RADAR_RESUME=/absolute/path/to/resume.pdf` to show that a local resume is available. The app does not upload or modify that file.
 
-## Account boundaries
+## What the LinkedIn flow does
 
-- LinkedIn provides public search links, but no open job-seeker API or account-write API is assumed.
-- Naukri resume/profile updates are blocked until the provider confirms an official candidate API or approved partner route.
-- No passwords, session cookies, reverse-engineered endpoints, CAPTCHA bypass, or account scraping are used.
+1. `career_radar.py` remains the scheduler/orchestrator, not a LinkedIn-specific script.
+2. `connectors/linkedin.py` builds LinkedIn's public Jobs search URL from the configured query and location.
+3. The dashboard opens that URL for the user to review results in their own LinkedIn session.
+4. The current version does **not** enumerate every LinkedIn result, use a logged-in browser, scrape pages, or import account data. LinkedIn does not expose an open job-seeker search API, and its public search page is not an authorized complete dataset.
+5. A future supported implementation can import only job-alert emails that the user explicitly enables and authorizes through least-scope mailbox OAuth. It then extracts original job links, de-duplicates, scores, and reports them without logging in to LinkedIn.
+
+## Naukri alternatives
+
+A private/personal deployment does not make a site's private endpoints or authenticated browser actions authorized. The practical alternatives are:
+
+1. Ask Naukri support for a documented candidate resume-update API or partner permission. Implement it only after approval, with OAuth or another documented credential flow and explicit confirmation before each upload.
+2. Use Naukri's job-alert emails as input. Mailbox OAuth imports only user-approved messages; Naukri account data and resume writes are not accessed.
+3. Provide a scheduled reminder and direct Naukri profile link. The user opens Naukri, reviews the intended resume, uploads it, and logs out manually.
+
+No password, session cookie, reverse-engineered endpoint, CAPTCHA bypass, or headless logged-in account automation is used. The local resume remains outside Git and is never uploaded by the current version.
 
 ## What the first version should do
 

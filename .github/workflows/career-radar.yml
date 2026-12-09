@@ -1,0 +1,27 @@
+name: Career Radar
+
+on:
+  schedule:
+    - cron: "30 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python career_radar.py --query "${{ vars.CAREER_QUERY || 'Solution Architect' }}" --location "${{ vars.CAREER_LOCATION || 'India' }}" --json
+      - name: Commit discovery state
+        run: |
+          git config user.name "career-radar[bot]"
+          git config user.email "career-radar@github-actions.local"
+          git add data/latest_jobs.json data/seen_jobs.json
+          git diff --staged --quiet || git commit -m "chore: update career radar jobs [skip ci]"
+          git push

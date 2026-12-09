@@ -2,6 +2,25 @@
 
 **Personal job discovery, resume-fit scoring, and career-market intelligence.** This private project is intended to find relevant senior technology roles, especially roles requiring 15+ years of experience, using employer career sites and permitted job sources; score them against your profile; and send a daily email with evidence and application links.
 
+## Quick start
+
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
+python career_radar.py --serve
+```
+
+Open `http://127.0.0.1:8000`. Use `/api/run?query=Solution+Architect&location=India` for a JSON run or `/api/status` to read the latest result.
+
+Set `CAREER_RADAR_RESUME=/absolute/path/to/resume.pdf` to show that a local resume is available. The app does not upload or modify that file.
+
+## Account boundaries
+
+- LinkedIn provides public search links, but no open job-seeker API or account-write API is assumed.
+- Naukri resume/profile updates are blocked until the provider confirms an official candidate API or approved partner route.
+- No passwords, session cookies, reverse-engineered endpoints, CAPTCHA bypass, or account scraping are used.
+
 ## What the first version should do
 
 1. Search a configured list of target companies on their **official career sites**. Discover the careers page and public job-board feed where possible; normalize and deduplicate vacancies.

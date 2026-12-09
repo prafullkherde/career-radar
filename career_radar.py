@@ -7,15 +7,15 @@ import argparse
 import html
 import json
 import os
-import threading
-import time
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, quote_plus, urlparse
+from urllib.parse import parse_qs, urlparse
 
 import feedparser
 import requests
+
+from connectors import linkedin, naukri
 
 
 ROOT = Path(__file__).resolve().parent
@@ -54,17 +54,8 @@ def save_json(path: Path, value) -> None:
     path.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def linkedin_search_url(query: str, location: str = "India") -> str:
-    return (
-        "https://www.linkedin.com/jobs/search/"
-        f"?keywords={quote_plus(query)}&location={quote_plus(location)}"
-        "&sortBy=DD"
-    )
-
-
-def naukri_search_url(query: str, location: str = "India") -> str:
-    slug = "-".join((query + " " + location).lower().replace("/", " ").split())
-    return f"https://www.naukri.com/{slug}-jobs"
+linkedin_search_url = linkedin.public_search_url
+naukri_search_url = naukri.public_search_url
 
 
 def relevant(title: str) -> bool:
@@ -161,18 +152,8 @@ def run_discovery(query: str = "Solution Architect", location: str = "India") ->
             fresh.append(job)
             seen[canonical] = {"title": job["title"], "first_seen": utc_now()}
 
-    source_status["LinkedIn"] = {
-        "status": "manual_search",
-        "count": 0,
-        "url": linkedin_search_url(query, location),
-        "note": "No official open job-seeker API or account permission available.",
-    }
-    source_status["Naukri"] = {
-        "status": "blocked",
-        "count": 0,
-        "url": naukri_search_url(query, location),
-        "note": "No public candidate/resume API confirmed. Account actions require written provider authorization.",
-    }
+    source_status["LinkedIn"] = linkedin.integration_status(query, location)
+    source_status["Naukri"] = naukri.integration_status(query, location, LOCAL_RESUME or None)
 
     save_json(STATE_FILE, seen)
     result = {
@@ -297,16 +278,8 @@ class Handler(BaseHTTPRequestHandler):
                 "location": location,
                 "jobs": [],
                 "source_status": {
-                    "LinkedIn": {
-                        "status": "manual_search",
-                        "url": linkedin_search_url(query, location),
-                        "note": "No official open job-seeker API or account permission available.",
-                    },
-                    "Naukri": {
-                        "status": "blocked",
-                        "url": naukri_search_url(query, location),
-                        "note": "No confirmed authorized account API.",
-                    },
+                    "LinkedIn": linkedin.integration_status(query, location),
+                    "Naukri": naukri.integration_status(query, location, LOCAL_RESUME or None),
                 },
                 "resume": resume_status(),
             })

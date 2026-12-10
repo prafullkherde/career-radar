@@ -13,7 +13,7 @@ python career_radar.py --serve
 
 Open `http://127.0.0.1:8000`. Use `/api/run?query=Solution+Architect&location=India` for a JSON run or `/api/status` to read the latest result.
 
-The scheduled workflow is **LinkedIn Job Posting Search**. It runs the public LinkedIn connector with default values (`Solution Architect`, `India`) and stores exactly one timestamped JSON file per run under `linkedin-search-results/`. If LinkedIn is unavailable or returns no parseable public postings, the file contains one explicitly marked `sample_fallback` record; it is not presented as a live LinkedIn result.
+The scheduled workflow is **LinkedIn Job Posting Search**. It runs the public LinkedIn connector with default values (`Solution Architect`, `India`) and stores exactly one timestamped JSON file per run under `linkedin-search-results/`. If LinkedIn is unavailable or returns no parseable public postings, the file contains no jobs and reports the blocker; it never fabricates a live-looking result. A sample record is available only through the explicit `--include-sample` CLI option for tests or demos.
 
 Naukri is not scheduled or automated yet. `connectors/naukri.py` remains a small status boundary so the future integration can be added without mixing provider-specific behavior into the runner.
 

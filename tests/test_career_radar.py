@@ -22,17 +22,21 @@ class CareerRadarTest(unittest.TestCase):
         self.assertTrue(career_radar.relevant("Senior Solution Architect"))
         self.assertFalse(career_radar.relevant("QA automation engineer"))
 
-    def test_linkedin_run_writes_one_sample_result(self):
+    def test_linkedin_run_does_not_fabricate_results(self):
         with TemporaryDirectory() as directory:
             result = linkedin.run_search(
                 output_dir=Path(directory),
-                include_sample=True,
                 fetch_live=False,
             )
             files = list(Path(directory).glob("*.json"))
             self.assertEqual(len(files), 1)
-            self.assertEqual(result["status"], "sample_fallback")
-            self.assertTrue(result["jobs"][0]["is_sample"])
+            self.assertEqual(result["status"], "no_public_results")
+            self.assertEqual(result["jobs"], [])
+
+    def test_linkedin_sample_is_opt_in(self):
+        result = linkedin.run_search(include_sample=True, fetch_live=False)
+        self.assertEqual(result["status"], "sample_fallback")
+        self.assertTrue(result["jobs"][0]["is_sample"])
 
     def test_naukri_run_reports_blockers_without_login(self):
         with TemporaryDirectory() as directory:

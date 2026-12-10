@@ -61,7 +61,7 @@ def run_search(
     query: str = "Solution Architect",
     location: str = "India",
     output_dir: Path | None = None,
-    include_sample: bool = True,
+    include_sample: bool = False,
     fetch_live: bool = True,
 ) -> dict:
     url = public_search_url(query, location)
@@ -80,6 +80,9 @@ def run_search(
     if not jobs and include_sample:
         jobs = [_sample_job(query, location)]
         status = "sample_fallback"
+    elif not jobs and status == "live_public_page":
+        status = "no_public_results"
+        blocker = "No parseable public LinkedIn job postings were returned."
 
     result = {
         "run_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -121,8 +124,18 @@ def main() -> int:
     parser.add_argument("--query", default="Solution Architect")
     parser.add_argument("--location", default="India")
     parser.add_argument("--output-dir", default="linkedin-search-results")
+    parser.add_argument(
+        "--include-sample",
+        action="store_true",
+        help="Include a clearly marked sample record when no live result is available",
+    )
     args = parser.parse_args()
-    result = run_search(args.query, args.location, Path(args.output_dir))
+    result = run_search(
+        args.query,
+        args.location,
+        Path(args.output_dir),
+        include_sample=args.include_sample,
+    )
     print(json.dumps(result, indent=2))
     return 0
 

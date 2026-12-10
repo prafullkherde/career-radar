@@ -1,7 +1,7 @@
 """
 job_radar.py  v3
 ─────────────────────────────────────────────────────────────────────────────
-Same secrets as build-send-email.py — GROQ_API_KEY_FOR_AUTO_EMAIL, RESEND_API_KEY, MY_EMAIL
+Required secrets: GROQ_API_KEY, RESEND_API_KEY, JOB_RADAR_RECIPIENTS
 Workflow: .github/workflows/job-radar.yml  cron '30 1 * * *' (7 AM IST)
 pip install: requests feedparser
 
@@ -24,7 +24,7 @@ Changes from v3:
   - Retry logic on WWR/WorkingNomads fetches (3 attempts, 5s backoff)
   - PROFILE tightened: Flutter/React-only roles capped at 60
 
-Secrets: GROQ_API_KEY_FOR_AUTO_EMAIL, RESEND_API_KEY, MY_EMAIL  (unchanged)
+Secrets: GROQ_API_KEY, RESEND_API_KEY, JOB_RADAR_RECIPIENTS
 Workflow: see job-radar.yml — needs permissions: contents: write + git push step
 """
 
@@ -222,6 +222,66 @@ def fetch_workingnomads() -> list[dict]:
     return jobs
 
 
+# ─── SOURCE 4: Remotive ──────────────────────────────────────────────────────
+def _do_fetch_remotive(limit: int = 20) -> list[dict]:
+    url = "https://remotive.com/api/remote-jobs"
+    r = requests.get(url, headers=UA_HEADERS, params={"limit": 100}, timeout=15)
+    r.raise_for_status()
+    data = r.json()
+    jobs = []
+    for item in data.get("jobs", []):
+        title = item.get("title", "")
+        job_url = item.get("url", "")
+        if not title or not job_url or not _relevant(title):
+            continue
+        jobs.append({
+            "source": "Remotive",
+            "cid":    _canonical_id("Remotive", str(item.get("id") or job_url)),
+            "title":  f"{title} @ {item.get('company_name', '?')}",
+            "link":   job_url,
+            "salary": item.get("salary", ""),
+        })
+        if len(jobs) >= limit:
+            break
+    return jobs
+
+def fetch_remotive() -> list[dict]:
+    jobs = _fetch_with_retry(lambda: _do_fetch_remotive(), "Remotive")
+    print(f"  Remotive: {len(jobs)} keyword-matched")
+    return jobs
+
+
+# ─── SOURCE 5: Jobspresso ────────────────────────────────────────────────────
+def _do_fetch_jobspresso(limit: int = 20) -> list[dict]:
+    feed = feedparser.parse(
+        "https://jobspresso.co/jobs/feed/",
+        request_headers=UA_HEADERS,
+    )
+    if feed.bozo and not feed.entries:
+        raise RuntimeError(f"Jobspresso feed unavailable: {feed.bozo_exception}")
+    jobs = []
+    for entry in feed.entries:
+        title = entry.get("title", "")
+        link = entry.get("link", "")
+        if not title or not link or not _relevant(title):
+            continue
+        jobs.append({
+            "source": "Jobspresso",
+            "cid":    _canonical_id("Jobspresso", link),
+            "title":  title,
+            "link":   link,
+            "salary": "",
+        })
+        if len(jobs) >= limit:
+            break
+    return jobs
+
+def fetch_jobspresso() -> list[dict]:
+    jobs = _fetch_with_retry(lambda: _do_fetch_jobspresso(), "Jobspresso")
+    print(f"  Jobspresso: {len(jobs)} keyword-matched")
+    return jobs
+
+
 # ─── Aggregate → cross-day dedup → split new vs cached ───────────────────────
 def fetch_and_filter(seen: dict) -> tuple[list[dict], list[dict], list[str]]:
     """
@@ -236,6 +296,8 @@ def fetch_and_filter(seen: dict) -> tuple[list[dict], list[dict], list[str]]:
         ("RemoteOK",       fetch_remoteok),
         ("WeWorkRemotely", fetch_weworkremotely),
         ("WorkingNomads",  fetch_workingnomads),
+        ("Remotive",       fetch_remotive),
+        ("Jobspresso",     fetch_jobspresso),
     ]:
         results = fn()
         if not results:
@@ -295,7 +357,7 @@ def score_with_llm(jobs: list[dict]) -> list[dict]:
 
     resp = requests.post(
         "https://api.groq.com/openai/v1/chat/completions",
-        headers={"Authorization": f"Bearer {os.environ['GROQ_API_KEY_FOR_AUTO_EMAIL']}"},
+        headers={"Authorization": f"Bearer {os.environ['GROQ_API_KEY']}"},
         json={
             "model": "openai/gpt-oss-120b",
             "messages": [{"role": "user", "content": prompt}],
@@ -418,7 +480,7 @@ def build_and_send_email(
         headers={"Authorization": f"Bearer {os.environ['RESEND_API_KEY']}"},
         json={
             "from":    "onboarding@resend.dev",
-            "to":      os.environ["MY_EMAIL"].split(","),
+            "to":      os.environ["JOB_RADAR_RECIPIENTS"].split(","),
             "subject": f"🎯 Job Radar {datetime.now().strftime('%d %b')} — {subject_tag} ({total_reviewed} reviewed)",
             "html":    html,
         },

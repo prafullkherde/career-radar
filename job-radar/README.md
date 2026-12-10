@@ -14,19 +14,30 @@ The workflow currently fetches jobs from:
 | RemoteOK | Tag-scoped JSON API with title filtering | Implemented |
 | We Work Remotely | Programming and full-stack RSS feeds | Implemented |
 | Working Nomads | Development jobs API | Implemented |
+| Remotive | Public remote-jobs JSON API with title filtering | Implemented |
+| Jobspresso | Public WordPress jobs RSS feed with title filtering | Implemented |
 
 The following platforms were provided as possible additional sources, but are
 **not implemented** in this workflow:
 
-- Wellfound
-- FlexJobs
-- Toptal
-- Remotive
-- Jobspresso
+- Wellfound — ₹10–60 LPA + stock options
+- FlexJobs — ₹8–50 LPA
+- Toptal — ₹40 LPA–₹2 Cr+
 
 We Work Remotely is already implemented. Remote OK and RemoteOK refer to the
 same source in the supplied list; the code uses its `https://remoteok.com/api`
-endpoint.
+endpoint. Wellfound, FlexJobs, and Toptal remain unimplemented because this
+workflow does not have a permitted public feed or API for them.
+
+The salary ranges above, and the following reference ranges, came from the
+provided [Facebook reel](https://www.facebook.com/reel/2577694702710850):
+
+- We Work Remotely — ₹15–70 LPA
+- Remote OK — ₹12–80 LPA
+- Remotive — ₹10–65 LPA
+- Jobspresso — ₹10–55 LPA
+
+These are indicative claims from the reference, not verified salary data.
 
 ## Files
 
@@ -55,18 +66,35 @@ pip install -r job-radar/requirements.txt
 
 ## Required GitHub Actions secrets
 
-Configure these repository secrets under **Settings → Secrets and variables →
-Actions**:
+Configure these repository secrets in the **`prafullkherde/career-radar`**
+repository:
+
+1. Open **Settings → Secrets and variables → Actions**.
+2. Select **New repository secret**.
+3. Enter each name and value below, then select **Add secret**.
 
 | Secret | Purpose |
 |---|---|
-| `GROQ_API_KEY_FOR_AUTO_EMAIL` | Scores newly discovered jobs |
+| `GROQ_API_KEY` | Scores newly discovered jobs |
 | `RESEND_API_KEY` | Sends the daily email |
-| `MY_EMAIL` | Comma-separated recipient email address(es) |
+| `JOB_RADAR_RECIPIENTS` | Comma-separated recipient email address(es) |
 
 The workflow does not store API keys in the repository. The candidate profile
 and scoring rules are currently defined in `job_radar.py`; update them in a
 private repository or branch if they contain personal information.
+
+The same secrets can be created with GitHub CLI from an authenticated terminal:
+
+```bash
+gh secret set GROQ_API_KEY --repo prafullkherde/career-radar
+gh secret set RESEND_API_KEY --repo prafullkherde/career-radar
+gh secret set JOB_RADAR_RECIPIENTS --repo prafullkherde/career-radar
+```
+
+Each command prompts for its value. Do not paste secret values into workflow
+files, README files, commits, issues, or chat. The old
+`GROQ_API_KEY_FOR_AUTO_EMAIL` and `MY_EMAIL` names belong to the previous
+repository workflow; this migrated workflow uses the clearer names above.
 
 ## Run locally
 
@@ -82,8 +110,8 @@ or update the root repository's previous `seen_jobs.json` file.
 ## Workflow behavior
 
 - Runs daily at `01:30 UTC` (`07:00 IST`) and supports manual dispatch.
-- Fetches up to 15 RemoteOK, 20 We Work Remotely, and 20 Working Nomads
-  candidates per run.
+- Fetches up to 15 RemoteOK and up to 20 candidates each from We Work
+  Remotely, Working Nomads, Remotive, and Jobspresso per run.
 - Retries source requests up to three times with a five-second delay.
 - Scores new jobs with Groq and caches scores in `seen_jobs.json`.
 - Suppresses previously seen listings for 14 days before allowing them to

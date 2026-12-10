@@ -30,9 +30,9 @@ jobs:
       - name: Run Job Radar
         run: python job-radar/job_radar.py
         env:
-          GROQ_API_KEY_FOR_AUTO_EMAIL: ${{ secrets.GROQ_API_KEY_FOR_AUTO_EMAIL }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
-          MY_EMAIL: ${{ secrets.MY_EMAIL }}
+          JOB_RADAR_RECIPIENTS: ${{ secrets.JOB_RADAR_RECIPIENTS }}
 
       - name: Commit Job Radar state
         run: |

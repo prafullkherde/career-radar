@@ -1,0 +1,43 @@
+# Needs permissions: contents: write — commits job-radar/seen_jobs.json back
+
+name: Job Radar
+
+on:
+  schedule:
+    - cron: "30 1 * * *" # 01:30 UTC = 07:00 IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  job-radar:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: career-radar-job-radar
+      cancel-in-progress: false
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Job Radar dependencies
+        run: pip install -r job-radar/requirements.txt
+
+      - name: Run Job Radar
+        run: python job-radar/job_radar.py
+        env:
+          GROQ_API_KEY_FOR_AUTO_EMAIL: ${{ secrets.GROQ_API_KEY_FOR_AUTO_EMAIL }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          MY_EMAIL: ${{ secrets.MY_EMAIL }}
+
+      - name: Commit Job Radar state
+        run: |
+          git config user.name "job-radar[bot]"
+          git config user.email "job-radar@github-actions.local"
+          git add job-radar/seen_jobs.json
+          git diff --staged --quiet || git commit -m "chore: update Job Radar state [skip ci]"
+          git push

@@ -65,7 +65,15 @@ The workflow also caches Playwright's Chromium files under `~/.cache/ms-playwrig
 
 ## Current starting point
 
-The reference project, [`prafullkherde/ai-news-feed-git-hub-action`](https://github.com/prafullkherde/ai-news-feed-git-hub-action), already has `job_radar.py` and `.github/workflows/job-radar.yml`. It runs daily at 07:00 IST and can be manually dispatched. The Python job fetches RemoteOK, WeWorkRemotely RSS, and Working Nomads; scores new listings using a configured profile and Groq; tracks seen jobs/scores in `seen_jobs.json`; and sends email with Resend. Its existing dedupe, retry, scoring, email, and scheduled-workflow patterns are useful to reuse.
+The standalone [`job-radar/`](job-radar/README.md) component runs daily at
+07:00 IST and can be manually dispatched. It fetches RemoteOK, We Work
+Remotely RSS, and Working Nomads; scores new listings using a configured
+profile and Groq; tracks seen jobs and scores in `job-radar/seen_jobs.json`;
+and sends email with Resend. Its README documents dependencies, secrets,
+workflow behavior, and sources that are not implemented yet.
+
+The implementation was migrated from the reference project,
+[`prafullkherde/ai-news-feed-git-hub-action`](https://github.com/prafullkherde/ai-news-feed-git-hub-action).
 
 It does **not** currently have Naukri/LinkedIn account integration, India job-board connectors, an official-company-site crawler, an editable candidate profile, a resume ATS check, the requested normalized data model, or report-based market intelligence. This repo starts with requirements and design documentation; those capabilities are not yet implemented here.
 

@@ -4,18 +4,18 @@
 
 ## Recommendation in one line
 
-Use employer-owned career pages and public/authorized job feeds as the primary source. This repository also provides an opt-in Naukri Playwright smoke test for login-state and logout verification; it does not upload resumes or persist sessions. A working MCP server is not evidence that the site authorized broader access.
+Use employer-owned career pages and public/authorized job feeds as the primary source; use Naukri/LinkedIn account alerts as an opt-in supplemental input; do not automate authenticated website sessions. A working MCP server is not evidence that the site authorized its access.
 
 ## Naukri
 
-No documented public job-seeker API for search or profile/resume updates was identified during this review. This is a finding about publicly discoverable documentation, not proof that no private partner integration exists. The Playwright workflow is limited to the explicit login smoke test; ask Naukri support before adding profile or resume actions.
+No documented public job-seeker API for search or profile/resume updates was identified during this review. This is a finding about publicly discoverable documentation, not proof that no private partner integration exists. Ask Naukri support whether an official candidate API or approved integration is available before attempting account automation.
 
 There are community GitHub projects and marketplace actions that claim to update profiles or use Naukri endpoints. They are not Naukri authorization. They may depend on reverse-engineered requests, credentials, or session cookies; their continued operation and terms compliance are not assured. Do not put Naukri passwords or session cookies in this repo or a third-party hosted MCP server.
 
 **Practical options, in order:**
 
 1. Official Naukri API/partner permission, if Naukri confirms it in writing: use scoped authorization, documented endpoints, approved storage, and explicit resume-update confirmation.
-2. User-created Naukri job-alert emails: import only the messages the user chooses, score their links, and send a daily digest.
+2. User-created Naukri job-alert emails: import only the messages the user chooses, score their links, and send a daily digest. This does not require the system to log in to Naukri.
 3. If neither is available, send a daily reminder/link for the user to refresh the resume manually. Do not silently fake a profile edit to trigger recency.
 
 ## LinkedIn

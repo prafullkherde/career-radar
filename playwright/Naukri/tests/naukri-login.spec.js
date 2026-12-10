@@ -22,7 +22,7 @@ test("Starts browser and executes test: Website Login Page", async ({
 
   const usernameField = page
     .locator(
-      'input[ type="text" ], input[ type="email" ], input[placeholder*="Email" i], input[placeholder*="Mobile" i], input[placeholder*="Username" i]',
+      'input[type="text"], input[type="email"], input[placeholder*="Email" i], input[placeholder*="Mobile" i], input[placeholder*="Username" i]',
     )
     .first();
   const passwordField = page.locator('input[type="password"]').first();
@@ -42,18 +42,19 @@ test("Starts browser and executes test: Website Login Page", async ({
   await page.waitForLoadState("domcontentloaded");
 
   const pageText = await page.locator("body").innerText();
-  if (/captcha|one[- ]time password|otp|unusual activity|verify you are human/i.test(pageText)) {
+  if (
+    /captcha|one[- ]time password|otp|unusual activity|verify you are human/i.test(
+      pageText,
+    )
+  ) {
     throw new Error(
-      "Naukri blocked automated authentication with CAPTCHA, OTP, or anti-bot verification.",
+      "Naukri returned CAPTCHA, OTP, or anti-bot verification during login.",
     );
   }
 
   await expect(page).not.toHaveURL(/nlogin|login/i);
-  const authenticatedControl = page
-    .getByText(/logout|my naukri|profile/i)
-    .first();
   await expect(
-    authenticatedControl,
+    page.getByText(/logout|my naukri|profile/i).first(),
     "Dashboard/authenticated state should be visible after login",
   ).toBeVisible();
 

@@ -15,7 +15,7 @@ Open `http://127.0.0.1:8000`. Use `/api/run?query=Solution+Architect&location=In
 
 The scheduled workflow is **LinkedIn Job Posting Search**. It runs the public LinkedIn connector with default values (`Solution Architect`, `India`) and stores exactly one timestamped JSON file per run under `linkedin-search-results/`. If LinkedIn is unavailable or returns no parseable public postings, the file contains no jobs and reports the blocker; it never fabricates a live-looking result. A sample record is available only through the explicit `--include-sample` CLI option for tests or demos.
 
-Naukri is not scheduled by the Python runner. An opt-in Playwright login smoke test is available under `playwright/`; it runs only through manual GitHub Actions dispatch with `NAUKRI_USERNAME` and `NAUKRI_PASSWORD` secrets, validates the dashboard state, and verifies logout. It does not upload resumes or persist session data.
+Naukri is not scheduled by the Python runner. An opt-in Playwright login smoke test is available under `playwright/Naukri/`; it runs through a manually dispatched GitHub Action, validates the dashboard state, and verifies logout. It does not upload resumes or persist session data.
 
 Set `CAREER_RADAR_RESUME=/absolute/path/to/resume.pdf` to show that a local resume is available. The app does not upload or modify that file.
 
@@ -36,6 +36,21 @@ A private/personal deployment does not make a site's private endpoints or authen
 3. Provide a scheduled reminder and direct Naukri profile link. The user opens Naukri, reviews the intended resume, uploads it, and logs out manually.
 
 The Playwright smoke test uses only the supplied credentials, does not bypass CAPTCHA or OTP checks, and never writes credentials, session cookies, or resume files to the repository. The local resume remains outside Git and is never uploaded by the current version.
+
+## Basic Playwright usage
+
+Playwright is a browser-testing tool. The test file describes browser actions in order: open a page, locate an element, fill or click it, and assert the expected result. The Naukri test is in `playwright/Naukri/tests/naukri-login.spec.js`; its configuration and Node dependency files are in the same Naukri folder.
+
+To run it locally, first install Node.js, then:
+
+```bash
+cd playwright/Naukri
+npm ci
+npx playwright install chromium
+NAUKRI_USERNAME="your-login" NAUKRI_PASSWORD="your-password" npm test
+```
+
+The GitHub Action sets these values from repository secrets. In GitHub, open **Settings → Secrets and variables → Actions → New repository secret**, create `NAUKRI_USERNAME` with the Naukri login value and `NAUKRI_PASSWORD` with the Naukri password. The workflow checks that both exist before starting the browser; it does not create a Naukri account or obtain credentials from the login page.
 
 ## What the first version should do
 

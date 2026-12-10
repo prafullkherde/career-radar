@@ -6,7 +6,7 @@ on:
       base_url:
         description: "Naukri base URL to test"
         required: false
-        default: "https://www.naukri.com"
+        default: "https://login.naukri.com/nLogin/Login.php"
         type: string
 
 permissions:

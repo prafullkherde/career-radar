@@ -17,7 +17,14 @@ module.exports = defineConfig({
   use: {
     baseURL:
       process.env.BASE_URL || "https://login.naukri.com/nLogin/Login.php",
-    headless: true,
+    headless: process.env.HEADLESS !== "false",
+    locale: "en-IN",
+    timezoneId: "Asia/Kolkata",
+    viewport: { width: 1366, height: 768 },
+    colorScheme: "light",
+    extraHTTPHeaders: {
+      "Accept-Language": "en-IN,en;q=0.9",
+    },
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
     video: "retain-on-failure",

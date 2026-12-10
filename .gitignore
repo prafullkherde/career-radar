@@ -2,3 +2,6 @@ __pycache__/
 *.py[cod]
 .venv/
 .env
+playwright/Naukri/node_modules/
+playwright/Naukri/playwright-report/
+playwright/Naukri/test-results/

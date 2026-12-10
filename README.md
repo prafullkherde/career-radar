@@ -15,7 +15,7 @@ Open `http://127.0.0.1:8000`. Use `/api/run?query=Solution+Architect&location=In
 
 The scheduled workflow is **LinkedIn Job Posting Search**. It runs the public LinkedIn connector with default values (`Solution Architect`, `India`) and stores exactly one timestamped JSON file per run under `linkedin-search-results/`. If LinkedIn is unavailable or returns no parseable public postings, the file contains no jobs and reports the blocker; it never fabricates a live-looking result. A sample record is available only through the explicit `--include-sample` CLI option for tests or demos.
 
-Naukri is not scheduled or automated yet. `connectors/naukri.py` remains a small status boundary so the future integration can be added without mixing provider-specific behavior into the runner.
+Naukri is not scheduled by the Python runner. An opt-in Playwright login smoke test is available under `playwright/Naukri/`; it runs through a manually dispatched GitHub Action, validates the dashboard state, and verifies logout. It does not upload resumes or persist session data.
 
 Set `CAREER_RADAR_RESUME=/absolute/path/to/resume.pdf` to show that a local resume is available. The app does not upload or modify that file.
 
@@ -35,7 +35,22 @@ A private/personal deployment does not make a site's private endpoints or authen
 2. Use Naukri's job-alert emails as input. Mailbox OAuth imports only user-approved messages; Naukri account data and resume writes are not accessed.
 3. Provide a scheduled reminder and direct Naukri profile link. The user opens Naukri, reviews the intended resume, uploads it, and logs out manually.
 
-No password, session cookie, reverse-engineered endpoint, CAPTCHA bypass, or headless logged-in account automation is used. The local resume remains outside Git and is never uploaded by the current version.
+The Playwright smoke test uses only the supplied credentials, does not bypass CAPTCHA or OTP checks, and never writes credentials, session cookies, or resume files to the repository. The local resume remains outside Git and is never uploaded by the current version.
+
+## Basic Playwright usage
+
+Playwright is a browser-testing tool. The test file describes browser actions in order: open a page, locate an element, fill or click it, and assert the expected result. The Naukri test is in `playwright/Naukri/tests/naukri-login.spec.js`; its configuration and Node dependency files are in the same Naukri folder.
+
+To run it locally, first install Node.js, then:
+
+```bash
+cd playwright/Naukri
+npm ci
+npx playwright install chromium
+NAUKRI_USERNAME="your-login" NAUKRI_PASSWORD="your-password" npm test
+```
+
+The GitHub Action sets these values from repository secrets. In GitHub, open **Settings → Secrets and variables → Actions → New repository secret**, create `NAUKRI_USERNAME` with the Naukri login value and `NAUKRI_PASSWORD` with the Naukri password. The workflow checks that both exist before starting the browser; it does not create a Naukri account or obtain credentials from the login page.
 
 ## What the first version should do
 
@@ -61,7 +76,7 @@ It does **not** currently have Naukri/LinkedIn account integration, India job-bo
 ## Security and operating rules
 
 - Keep resume files and parsed personal data out of the repo and GitHub Actions logs/artifacts. Keep account tokens in an approved secrets store; grant least privilege and rotate/revoke them as needed.
-- No password or session-cookie login automation, CAPTCHA bypass, hidden/private endpoints, or unauthorized scraping. MCP is a connection protocol, not permission to access a site's account or data.
+- Keep credentials in GitHub Secrets; do not commit passwords or session cookies. The Playwright workflow is limited to login-state verification and logout, does not upload a resume, and does not use hidden/private endpoints or bypass CAPTCHA/OTP checks.
 - Discovery and scoring end in an email link; the user reviews and applies. Do not auto-submit applications or alter a profile until a supported route and explicit user approval exist.
 - Respect each source's terms, robots instructions, rate limits, privacy requirements, and retention rules. Use bounded requests, provenance, retries with limits, and clear source-failure reporting.
 

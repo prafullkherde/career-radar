@@ -8,6 +8,11 @@ on:
         required: false
         default: "https://login.naukri.com/nLogin/Login.php"
         type: string
+      headless:
+        description: "Run headless (use false for a local headed run)"
+        required: false
+        default: "true"
+        type: string
 
 permissions:
   contents: read
@@ -18,8 +23,10 @@ jobs:
     timeout-minutes: 15
     env:
       BASE_URL: ${{ inputs.base_url }}
+      HEADLESS: ${{ inputs.headless }}
       NAUKRI_USERNAME: ${{ secrets.NAUKRI_USERNAME }}
       NAUKRI_PASSWORD: ${{ secrets.NAUKRI_PASSWORD }}
+      RUNNER_ENVIRONMENT: ${{ runner.environment }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -42,13 +49,36 @@ jobs:
         working-directory: playwright/Naukri
         run: npm ci
 
-      - name: Install Chromium
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-${{ runner.arch }}-playwright-${{ hashFiles('playwright/Naukri/package-lock.json') }}
+
+      - name: Report Playwright browser cache
+        run: |
+          echo "Playwright browser cache hit: ${{ steps.playwright-cache.outputs.cache-hit }}"
+          du -sh "$HOME/.cache/ms-playwright" 2>/dev/null || true
+
+      - name: Install Chromium and Linux dependencies
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
         working-directory: playwright/Naukri
         run: npx playwright install --with-deps chromium
 
+      - name: Install Linux dependencies on browser-cache hit
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        working-directory: playwright/Naukri
+        run: npx playwright install-deps chromium
+
       - name: Run Naukri login, dashboard, and logout test
         working-directory: playwright/Naukri
-        run: npm test
+        run: |
+          if [ "$HEADLESS" = "false" ]; then
+            xvfb-run --auto-servernum --server-args="-screen 0 1366x768x24" npm test
+          else
+            npm test
+          fi
 
       - name: Upload Playwright report
         if: always()

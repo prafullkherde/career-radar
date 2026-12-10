@@ -53,6 +53,8 @@ BASE_URL="https://login.naukri.com/nLogin/Login.php" \
 
 The GitHub Action sets these values from repository secrets. In GitHub, open **Settings → Secrets and variables → Actions → New repository secret**, create `NAUKRI_USERNAME` with the Naukri login value and `NAUKRI_PASSWORD` with the Naukri password. The workflow checks that both exist before starting the browser; it does not create a Naukri account or obtain credentials from the login page.
 
+The workflow also caches Playwright's Chromium files under `~/.cache/ms-playwright`. The first run downloads Chromium; later runs with the same Playwright lockfile reuse the cache and install only required Linux libraries. GitHub Actions cannot be started automatically by VS Code: run the local commands for a local browser, or dispatch the workflow from GitHub Actions / `gh workflow run`.
+
 ## What the first version should do
 
 1. Search a configured list of target companies on their **official career sites**. Discover the careers page and public job-board feed where possible; normalize and deduplicate vacancies.

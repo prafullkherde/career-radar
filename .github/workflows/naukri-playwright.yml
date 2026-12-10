@@ -26,7 +26,6 @@ jobs:
       HEADLESS: ${{ inputs.headless }}
       NAUKRI_USERNAME: ${{ secrets.NAUKRI_USERNAME }}
       NAUKRI_PASSWORD: ${{ secrets.NAUKRI_PASSWORD }}
-      RUNNER_ENVIRONMENT: ${{ runner.environment }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4

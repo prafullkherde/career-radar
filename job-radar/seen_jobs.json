@@ -5910,5 +5910,37 @@
     "gap": "Not a UI/Frontend role",
     "first_seen": "2026-12-09",
     "suppress_until": "2026-12-23"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/cato-networks-noc-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Cato Networks: NOC Engineer",
+    "score": 0,
+    "why": "The role is a NOC Engineer focused on network operations, with no UI, Angular, or TypeScript responsibilities.",
+    "gap": "Pure ops/backend role",
+    "first_seen": "2026-12-10",
+    "suppress_until": "2026-12-24"
+  },
+  "WN::https://www.workingnomads.com/job/go/2084697/": {
+    "title": "Data Analyst (No Experience Required) - Japanese and English @ Peroptyx",
+    "score": 0,
+    "why": "It is a Data Analyst position requiring no experience and no frontend development work.",
+    "gap": "No UI/Angular relevance",
+    "first_seen": "2026-12-10",
+    "suppress_until": "2026-12-24"
+  },
+  "WN::https://www.workingnomads.com/job/go/2084688/": {
+    "title": "AI Data Analyst (No Experience Required) @ Peroptyx",
+    "score": 0,
+    "why": "The AI Data Analyst role is centered on data analysis/AI, not on UI or Angular/TypeScript development.",
+    "gap": "No UI/Angular relevance",
+    "first_seen": "2026-12-10",
+    "suppress_until": "2026-12-24"
+  },
+  "Remotive::2069746": {
+    "title": "Tech Lead Full-Stack Rails Engineer @ Mitre Media",
+    "score": 45,
+    "why": "The Tech Lead Full\u2011Stack Rails Engineer role is backend\u2011heavy (Ruby on Rails) and does not explicitly require Angular or TypeScript, limiting the candidate\u2019s fit.",
+    "gap": "Lack of Angular/TypeScript focus and Rails experience",
+    "first_seen": "2026-12-10",
+    "suppress_until": "2026-12-24"
   }
 }

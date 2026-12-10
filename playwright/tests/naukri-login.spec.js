@@ -1,0 +1,73 @@
+const { test, expect } = require("@playwright/test");
+
+const username = process.env.NAUKRI_USERNAME;
+const password = process.env.NAUKRI_PASSWORD;
+
+test("Starts browser and executes test: Website Login Page", async ({
+  page,
+}) => {
+  test.skip(
+    !username || !password,
+    "Set NAUKRI_USERNAME and NAUKRI_PASSWORD to run the authenticated smoke test.",
+  );
+
+  await page.goto("/");
+
+  const loginLink = page.getByText("Login", { exact: true }).first();
+  if (await loginLink.count()) {
+    await loginLink.click();
+  } else {
+    await page.goto("/nlogin/login");
+  }
+
+  const usernameField = page
+    .locator(
+      'input[ type="text" ], input[ type="email" ], input[placeholder*="Email" i], input[placeholder*="Mobile" i], input[placeholder*="Username" i]',
+    )
+    .first();
+  const passwordField = page.locator('input[type="password"]').first();
+
+  await expect(usernameField, "Username/email field should be present").toBeVisible();
+  await expect(passwordField, "Password field should be present").toBeVisible();
+
+  await usernameField.fill(username);
+  await passwordField.fill(password);
+
+  const loginButton = page
+    .getByRole("button", { name: /^Login$/i })
+    .or(page.getByText("Login", { exact: true }))
+    .first();
+  await expect(loginButton, "Login control should be present").toBeVisible();
+  await loginButton.click();
+  await page.waitForLoadState("domcontentloaded");
+
+  const pageText = await page.locator("body").innerText();
+  if (/captcha|one[- ]time password|otp|unusual activity|verify you are human/i.test(pageText)) {
+    throw new Error(
+      "Naukri blocked automated authentication with CAPTCHA, OTP, or anti-bot verification.",
+    );
+  }
+
+  await expect(page).not.toHaveURL(/nlogin|login/i);
+  const authenticatedControl = page
+    .getByText(/logout|my naukri|profile/i)
+    .first();
+  await expect(
+    authenticatedControl,
+    "Dashboard/authenticated state should be visible after login",
+  ).toBeVisible();
+
+  const logoutControl = page
+    .getByRole("button", { name: /logout/i })
+    .or(page.getByText("Logout", { exact: true }))
+    .first();
+  await expect(logoutControl, "Logout control should be present").toBeVisible();
+  await logoutControl.click();
+  await page.waitForLoadState("domcontentloaded");
+
+  await expect(page).toHaveURL(/login|nlogin/i);
+  await expect(
+    page.getByText("Login", { exact: true }).first(),
+    "Login control should be visible after logout",
+  ).toBeVisible();
+});

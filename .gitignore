@@ -2,3 +2,6 @@ __pycache__/
 *.py[cod]
 .venv/
 .env
+playwright/node_modules/
+playwright/playwright-report/
+playwright/test-results/

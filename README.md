@@ -47,7 +47,8 @@ To run it locally, first install Node.js, then:
 cd playwright/Naukri
 npm ci
 npx playwright install chromium
-NAUKRI_USERNAME="your-login" NAUKRI_PASSWORD="your-password" npm test
+BASE_URL="https://login.naukri.com/nLogin/Login.php" \
+  NAUKRI_USERNAME="your-login" NAUKRI_PASSWORD="your-password" npm test
 ```
 
 The GitHub Action sets these values from repository secrets. In GitHub, open **Settings → Secrets and variables → Actions → New repository secret**, create `NAUKRI_USERNAME` with the Naukri login value and `NAUKRI_PASSWORD` with the Naukri password. The workflow checks that both exist before starting the browser; it does not create a Naukri account or obtain credentials from the login page.

@@ -1,6 +1,6 @@
 # Naukri Playwright test
 
-This folder contains one browser smoke test. Playwright starts Chromium, opens Naukri, finds the login fields, enters credentials, clicks **Login**, checks that an authenticated page appears, clicks **Logout**, and checks that the login page returns.
+This folder contains one browser smoke test. Playwright starts Chromium, opens `https://login.naukri.com/nLogin/Login.php`, finds the login fields, enters credentials, clicks **Login**, checks that an authenticated page appears, clicks **Logout**, and checks that the login page returns.
 
 Run locally:
 

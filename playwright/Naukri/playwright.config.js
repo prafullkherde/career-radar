@@ -15,7 +15,8 @@ module.exports = defineConfig({
     ["html", { outputFolder: "playwright-report", open: "never" }],
   ],
   use: {
-    baseURL: process.env.BASE_URL || "https://www.naukri.com",
+    baseURL:
+      process.env.BASE_URL || "https://login.naukri.com/nLogin/Login.php",
     headless: true,
     trace: "retain-on-failure",
     screenshot: "only-on-failure",

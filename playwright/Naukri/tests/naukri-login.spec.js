@@ -2,6 +2,8 @@ const { test, expect } = require("@playwright/test");
 
 const username = process.env.NAUKRI_USERNAME;
 const password = process.env.NAUKRI_PASSWORD;
+const loginUrl =
+  process.env.BASE_URL || "https://login.naukri.com/nLogin/Login.php";
 
 test("Starts browser and executes test: Website Login Page", async ({
   page,
@@ -11,13 +13,13 @@ test("Starts browser and executes test: Website Login Page", async ({
     "Set NAUKRI_USERNAME and NAUKRI_PASSWORD to run the authenticated smoke test.",
   );
 
-  await page.goto("/");
+  await page.goto(loginUrl);
 
-  const loginLink = page.getByText("Login", { exact: true }).first();
-  if (await loginLink.count()) {
-    await loginLink.click();
-  } else {
-    await page.goto("/nlogin/login");
+  const pageTextBeforeLogin = await page.locator("body").innerText();
+  if (/access denied|permission to access|errors\.edgesuite/i.test(pageTextBeforeLogin)) {
+    throw new Error(
+      "Naukri denied access to the login page from this GitHub Actions runner.",
+    );
   }
 
   const usernameField = page

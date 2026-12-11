@@ -5942,5 +5942,157 @@
     "gap": "Lack of Angular/TypeScript focus and Rails experience",
     "first_seen": "2026-12-10",
     "suppress_until": "2026-12-24"
+  },
+  "WN::https://www.workingnomads.com/job/go/2087212/": {
+    "title": "Senior Vue Developer @ lemon.io",
+    "score": 65,
+    "why": "The role is a senior front\u2011end position but requires Vue.js, while the candidate\u2019s expertise is centered on Angular/TypeScript.",
+    "gap": "Vue.js experience",
+    "first_seen": "2026-12-11",
+    "suppress_until": "2026-12-25"
+  },
+  "WN::https://www.workingnomads.com/job/go/2087194/": {
+    "title": "Senior C++ Developer @ lemon.io",
+    "score": 0,
+    "why": "Pure C++ development with no front\u2011end focus; the candidate is a UI architect.",
+    "gap": "None",
+    "first_seen": "2026-12-11",
+    "suppress_until": "2026-12-25"
+  },
+  "WN::https://www.workingnomads.com/job/go/2087124/": {
+    "title": "Senior DevOps Engineer @ lemon.io",
+    "score": 0,
+    "why": "Senior DevOps role; the candidate\u2019s background is UI/Frontend architecture.",
+    "gap": "None",
+    "first_seen": "2026-12-11",
+    "suppress_until": "2026-12-25"
+  },
+  "WN::https://www.workingnomads.com/job/go/2086785/": {
+    "title": "Personalized Internet Assessor - Spanish Speaker in US @ TELUS Digital",
+    "score": 0,
+    "why": "Non\u2011technical assessor role unrelated to UI development.",
+    "gap": "None",
+    "first_seen": "2026-12-11",
+    "suppress_until": "2026-12-25"
+  },
+  "WN::https://www.workingnomads.com/job/go/2086726/": {
+    "title": "Senior Cybersecurity Engineer @ Proxify",
+    "score": 0,
+    "why": "Senior cybersecurity position, outside the candidate\u2019s UI/Frontend expertise.",
+    "gap": "None",
+    "first_seen": "2026-12-11",
+    "suppress_until": "2026-12-25"
+  },
+  "WN::https://www.workingnomads.com/job/go/2086725/": {
+    "title": "Senior Backend Developer (Python) @ Proxify",
+    "score": 0,
+    "why": "Backend Python development; the candidate specializes in Angular/TypeScript UI work.",
+    "gap": "None",
+    "first_seen": "2026-12-11",
+    "suppress_until": "2026-12-25"
+  },
+  "WN::https://www.workingnomads.com/job/go/2086723/": {
+    "title": "Senior DevSecOps Engineer (Cloud & Application Security) @ Proxify",
+    "score": 0,
+    "why": "DevSecOps focus, not a UI/Frontend role.",
+    "gap": "None",
+    "first_seen": "2026-12-11",
+    "suppress_until": "2026-12-25"
+  },
+  "WN::https://www.workingnomads.com/job/go/2086718/": {
+    "title": "Senior Data Scientist (Analytics & dbt) @ Proxify",
+    "score": 0,
+    "why": "Data science role, unrelated to the candidate\u2019s UI architecture experience.",
+    "gap": "None",
+    "first_seen": "2026-12-11",
+    "suppress_until": "2026-12-25"
+  },
+  "WN::https://www.workingnomads.com/job/go/2086697/": {
+    "title": "Senior Data Engineer (PySpark & Cloud Data Platforms) @ Proxify",
+    "score": 0,
+    "why": "Data engineering position; the candidate\u2019s skill set is UI/Frontend.",
+    "gap": "None",
+    "first_seen": "2026-12-11",
+    "suppress_until": "2026-12-25"
+  },
+  "WN::https://www.workingnomads.com/job/go/2086688/": {
+    "title": "Senior SecOps Engineer @ Proxify",
+    "score": 0,
+    "why": "SecOps engineering, not a front\u2011end development role.",
+    "gap": "None",
+    "first_seen": "2026-12-11",
+    "suppress_until": "2026-12-25"
+  },
+  "WN::https://www.workingnomads.com/job/go/2086684/": {
+    "title": "Senior SAP S/4HANA Developer @ Proxify",
+    "score": 0,
+    "why": "SAP S/4HANA development, outside the candidate\u2019s UI/Angular focus.",
+    "gap": "None",
+    "first_seen": "2026-12-11",
+    "suppress_until": "2026-12-25"
+  },
+  "WN::https://www.workingnomads.com/job/go/2086655/": {
+    "title": "Senior Salesforce Developer @ Proxify",
+    "score": 0,
+    "why": "Salesforce development, not aligned with Angular/TypeScript UI expertise.",
+    "gap": "None",
+    "first_seen": "2026-12-11",
+    "suppress_until": "2026-12-25"
+  },
+  "WN::https://www.workingnomads.com/job/go/2086643/": {
+    "title": "Senior MS Power BI Developer @ Proxify",
+    "score": 0,
+    "why": "Power\u202fBI development, a data\u2011visualisation role unrelated to UI architecture.",
+    "gap": "None",
+    "first_seen": "2026-12-11",
+    "suppress_until": "2026-12-25"
+  },
+  "WN::https://www.workingnomads.com/job/go/2086614/": {
+    "title": "Senior QA Automation Engineer @ Proxify",
+    "score": 0,
+    "why": "QA automation engineering, not a front\u2011end development position.",
+    "gap": "None",
+    "first_seen": "2026-12-11",
+    "suppress_until": "2026-12-25"
+  },
+  "WN::https://www.workingnomads.com/job/go/2086605/": {
+    "title": "Senior Microsoft Dynamics 365 Developer @ Proxify",
+    "score": 0,
+    "why": "Microsoft Dynamics 365 development, not within the candidate\u2019s Angular/TS UI domain.",
+    "gap": "None",
+    "first_seen": "2026-12-11",
+    "suppress_until": "2026-12-25"
+  },
+  "WN::https://www.workingnomads.com/job/go/2086575/": {
+    "title": "Senior ML Engineer (Python) @ Proxify",
+    "score": 0,
+    "why": "Machine\u2011learning engineering (Python) \u2013 not a UI/Frontend role.",
+    "gap": "None",
+    "first_seen": "2026-12-11",
+    "suppress_until": "2026-12-25"
+  },
+  "WN::https://www.workingnomads.com/job/go/2086573/": {
+    "title": "Senior DevOps Engineer (GCP) @ Proxify",
+    "score": 0,
+    "why": "Senior DevOps (GCP) \u2013 unrelated to UI/Angular expertise.",
+    "gap": "None",
+    "first_seen": "2026-12-11",
+    "suppress_until": "2026-12-25"
+  },
+  "WN::https://www.workingnomads.com/job/go/2086571/": {
+    "title": "Senior DevOps Engineer (Azure) @ Proxify",
+    "score": 0,
+    "why": "Senior DevOps (Azure) \u2013 outside the candidate\u2019s UI/Frontend focus.",
+    "gap": "None",
+    "first_seen": "2026-12-11",
+    "suppress_until": "2026-12-25"
+  },
+  "WN::https://www.workingnomads.com/job/go/2086569/": {
+    "title": "Senior Fullstack Developer (React.js / Node.js) @ Proxify",
+    "score": 65,
+    "why": "Senior full\u2011stack role centered on React/Node.js; the candidate is a senior UI architect but lacks explicit React experience.",
+    "gap": "React.js experience",
+    "first_seen": "2026-12-11",
+    "suppress_until": "2026-12-25"
   }
 }

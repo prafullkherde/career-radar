@@ -6094,5 +6094,61 @@
     "gap": "React.js experience",
     "first_seen": "2026-12-11",
     "suppress_until": "2026-12-25"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/airbnb-engineering-manager-marketing-technology?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Airbnb: Engineering Manager, Marketing Technology",
+    "score": 45,
+    "why": "The role is an Engineering Manager for Marketing Technology and does not explicitly require Angular or TypeScript, making it only loosely related to the candidate\u2019s UI expertise.",
+    "gap": "No Angular/TypeScript focus",
+    "first_seen": "2026-12-12",
+    "suppress_until": "2026-12-26"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/airbnb-engineering-manager-external-search-ai-optimization?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Airbnb: Engineering Manager, External Search & AI Optimization",
+    "score": 0,
+    "why": "The position centers on search and AI optimization, which is unrelated to the candidate\u2019s UI/Angular specialization.",
+    "gap": "Pure AI/Backend focus",
+    "first_seen": "2026-12-12",
+    "suppress_until": "2026-12-26"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/intelligent-technical-solutions-network-administrator-remote?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Intelligent Technical Solutions: Network Administrator (Remote)",
+    "score": 0,
+    "why": "A Network Administrator role is a pure infrastructure position with no relevance to UI development.",
+    "gap": "Pure networking focus",
+    "first_seen": "2026-12-12",
+    "suppress_until": "2026-12-26"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/volga-partners-ai-ml-engineer-production-ai-llm-systems-india?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Volga Partners: AI/ML Engineer - Production AI & LLM Systems (India)",
+    "score": 0,
+    "why": "AI/ML engineering for LLM systems does not involve frontend UI work, especially not Angular/TypeScript.",
+    "gap": "Pure AI/ML focus",
+    "first_seen": "2026-12-12",
+    "suppress_until": "2026-12-26"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/siemens-senior-power-systems-consultant?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Siemens: Senior Power Systems Consultant",
+    "score": 0,
+    "why": "Senior Power Systems Consulting is an engineering discipline unrelated to UI architecture.",
+    "gap": "Pure power\u2011systems focus",
+    "first_seen": "2026-12-12",
+    "suppress_until": "2026-12-26"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/proarch-senior-servicenow-developer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "ProArch: Senior ServiceNow Developer",
+    "score": 20,
+    "why": "ServiceNow development may involve some UI configuration, but the job does not call for Angular/TypeScript expertise and is far from a senior UI architect role.",
+    "gap": "No Angular/TypeScript requirement",
+    "first_seen": "2026-12-12",
+    "suppress_until": "2026-12-26"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/pipe17-growth-marketing-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Pipe17: Growth Marketing Engineer",
+    "score": 65,
+    "why": "Growth Marketing Engineer likely involves frontend work, but without an explicit Angular/TypeScript requirement the score is capped below the 80\u2011point threshold.",
+    "gap": "Lack of explicit Angular/TypeScript focus",
+    "first_seen": "2026-12-12",
+    "suppress_until": "2026-12-26"
   }
 }

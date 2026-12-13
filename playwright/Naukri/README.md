@@ -21,4 +21,20 @@ npm run test:credentials
 
 For a visible local browser, run `HEADLESS=false NAUKRI_MANUAL_VERIFICATION=true NAUKRI_CREDENTIALS_FILE="$HOME/career-radar-secrets/naukri.credentials.json" npm test` from this folder. If Naukri presents CAPTCHA/OTP, complete it yourself in the browser and resume the Playwright test; it will then verify the dashboard and log out. Verification is never automated. Without credentials, `npm test` skips the authenticated smoke test. The browser test uses a normal desktop viewport, Indian locale/timezone, and browser language; it does not persist session cookies or browser state.
 
-The GitHub Actions workflow uses repository secrets and runs the same login, dashboard, and logout test on a hosted runner. Dispatch it with `gh workflow run naukri-playwright.yml --ref main` or the **Run workflow** button. Naukri may deny access from some runner environments.
+The GitHub Actions workflow uses repository secrets and runs the same login, dashboard, and logout test. It defaults to a headed Chromium session under Xvfb, which is closer to the local run:
+
+```bash
+gh workflow run naukri-playwright.yml --ref main \
+  -f headless=false \
+  -f runner=ubuntu-latest
+```
+
+Naukri can deny login requests from GitHub-hosted runner IPs even when the login page itself loads. If that happens, dispatch the workflow on a configured self-hosted runner by passing its runner label:
+
+```bash
+gh workflow run naukri-playwright.yml --ref main \
+  -f headless=false \
+  -f runner=self-hosted
+```
+
+The test reports this as a runner/network rejection rather than treating it as a Playwright navigation timeout.

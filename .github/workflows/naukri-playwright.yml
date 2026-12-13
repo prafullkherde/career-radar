@@ -11,7 +11,12 @@ on:
       headless:
         description: "Run headless (use false for a local headed run)"
         required: false
-        default: "true"
+        default: "false"
+        type: string
+      runner:
+        description: "Runner label; use a self-hosted runner if Naukri blocks hosted IPs"
+        required: false
+        default: "ubuntu-latest"
         type: string
 
 permissions:
@@ -19,7 +24,7 @@ permissions:
 
 jobs:
   login-smoke-test:
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
     timeout-minutes: 15
     env:
       BASE_URL: ${{ inputs.base_url }}

@@ -28,14 +28,20 @@ test("Starts browser and executes test: Website Login Page", async ({
 
   let loginResponseStatus;
   let loginRequestFailure;
+  let resolveLoginNetworkOutcome;
+  const loginNetworkOutcome = new Promise((resolve) => {
+    resolveLoginNetworkOutcome = resolve;
+  });
   page.on("response", (response) => {
     if (response.url().includes("/central-login-services/v1/login")) {
       loginResponseStatus = response.status();
+      resolveLoginNetworkOutcome();
     }
   });
   page.on("requestfailed", (request) => {
     if (request.url().includes("/central-login-services/v1/login")) {
       loginRequestFailure = request.failure()?.errorText || "unknown error";
+      resolveLoginNetworkOutcome();
     }
   });
 
@@ -71,6 +77,7 @@ test("Starts browser and executes test: Website Login Page", async ({
     .getByRole("button", { name: /^Login$/i });
   await expect(loginButton, "Login control should be present").toBeVisible();
   await loginButton.click();
+  await Promise.race([loginNetworkOutcome, page.waitForTimeout(5_000)]);
   await page.waitForLoadState("domcontentloaded");
 
   if (loginResponseStatus === 403 || loginRequestFailure) {

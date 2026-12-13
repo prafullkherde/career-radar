@@ -18,6 +18,9 @@ module.exports = defineConfig({
     baseURL:
       process.env.BASE_URL || "https://login.naukri.com/nLogin/Login.php",
     headless: process.env.HEADLESS !== "false",
+    launchOptions: {
+      args: ["--disable-http2"],
+    },
     locale: "en-IN",
     timezoneId: "Asia/Kolkata",
     viewport: { width: 1366, height: 768 },

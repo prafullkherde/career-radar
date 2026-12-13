@@ -77,16 +77,16 @@ test("Starts browser and executes test: Website Login Page", async ({
     .getByRole("button", { name: /^Login$/i });
   await expect(loginButton, "Login control should be present").toBeVisible();
   await loginButton.click();
-  await Promise.race([loginNetworkOutcome, page.waitForTimeout(5_000)]);
+  await Promise.race([loginNetworkOutcome, page.waitForTimeout(20_000)]);
   await page.waitForLoadState("domcontentloaded");
 
-  if (loginResponseStatus === 403 || loginRequestFailure) {
+  if (loginResponseStatus >= 400 || loginRequestFailure) {
     const runnerMessage =
       process.env.GITHUB_ACTIONS === "true"
         ? "Use a self-hosted runner with an IP Naukri permits."
         : "Check the local browser and network before retrying.";
     throw new Error(
-      `Naukri rejected the login request${
+      `Naukri login request failed${
         loginResponseStatus ? ` with HTTP ${loginResponseStatus}` : ""
       }${
         loginRequestFailure ? ` (${loginRequestFailure})` : ""

@@ -10,34 +10,19 @@ test.skip(
   "Set NAUKRI_CREDENTIALS_FILE or both NAUKRI_USERNAME and NAUKRI_PASSWORD to run the authenticated smoke test.",
 );
 
-test.afterEach(async ({ page }) => {
-  // Avoid Playwright's failure-context snapshotting form values during teardown.
-  if (!page.isClosed()) {
-    await page.close();
-  }
-});
-
 test("Starts browser and executes test: Website Login Page", async ({
   page,
 }) => {
-  const safeRequestOrigin = (requestUrl) => {
-    try {
-      return new URL(requestUrl).origin;
-    } catch {
-      return "unknown origin";
-    }
-  };
-
   page.on("response", (response) => {
     if (response.status() >= 400) {
       console.log(
-        `HTTP ${response.status()} ${response.request().method()} ${safeRequestOrigin(response.url())}`,
+        `HTTP ${response.status()} ${response.request().method()} ${response.url()}`,
       );
     }
   });
   page.on("requestfailed", (request) => {
     console.log(
-      `REQUEST FAILED ${request.method()} ${safeRequestOrigin(request.url())}`,
+      `REQUEST FAILED ${request.method()} ${request.url()} :: ${request.failure()?.errorText || "unknown error"}`,
     );
   });
 

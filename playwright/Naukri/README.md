@@ -11,7 +11,7 @@ npx playwright install chromium
 NAUKRI_CREDENTIALS_FILE="$HOME/path/to/naukri.credentials.json" npm test
 ```
 
-The credentials file takes precedence over `NAUKRI_USERNAME` and `NAUKRI_PASSWORD`. The environment variables remain supported for compatibility. Do not put credentials in the repository, command-line arguments, workflow inputs, or GitHub Actions. Playwright tracing, screenshots, video, and HTML reports are disabled so test artifacts cannot capture the login form or credentials. HTTP failures are reported with status, method, and origin only; URL paths, query strings, and request error text are omitted.
+The credentials file takes precedence over `NAUKRI_USERNAME` and `NAUKRI_PASSWORD`. The environment variables remain supported for compatibility. Keep the credentials file outside the repository.
 
 Run the credential-loader checks without real credentials or a browser:
 
@@ -21,4 +21,4 @@ npm run test:credentials
 
 For a visible local browser, add `HEADLESS=false` to the authenticated command. Without credentials, `npm test` skips the authenticated smoke test. The browser test uses a normal desktop viewport, Indian locale/timezone, and browser language; it does not persist session cookies or browser state.
 
-The manually dispatched GitHub Actions workflow runs only credential-loader checks; it never receives credentials and does not attempt a live Naukri login. An authenticated run must be performed locally using your external credentials file. Naukri may deny access from some runner environments.
+The GitHub Actions workflow uses repository secrets and runs the same login, dashboard, and logout test on a hosted runner. Dispatch it with `gh workflow run naukri-playwright.yml --ref main` or the **Run workflow** button. Naukri may deny access from some runner environments.

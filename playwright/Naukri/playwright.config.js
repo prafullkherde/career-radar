@@ -10,7 +10,10 @@ module.exports = defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   workers: 1,
-  reporter: "list",
+  reporter: [
+    ["list"],
+    ["html", { outputFolder: "playwright-report", open: "never" }],
+  ],
   use: {
     baseURL:
       process.env.BASE_URL || "https://login.naukri.com/nLogin/Login.php",
@@ -22,8 +25,8 @@ module.exports = defineConfig({
     extraHTTPHeaders: {
       "Accept-Language": "en-IN,en;q=0.9",
     },
-    trace: "off",
-    screenshot: "off",
-    video: "off",
+    trace: "retain-on-failure",
+    screenshot: "only-on-failure",
+    video: "retain-on-failure",
   },
 });

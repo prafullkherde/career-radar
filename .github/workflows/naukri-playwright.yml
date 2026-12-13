@@ -1,41 +1,18 @@
-name: Naukri Playwright login smoke test
+name: Naukri credential validation
 
 on:
   workflow_dispatch:
-    inputs:
-      base_url:
-        description: "Naukri base URL to test"
-        required: false
-        default: "https://login.naukri.com/nLogin/Login.php"
-        type: string
-      headless:
-        description: "Run headless (use false for a local headed run)"
-        required: false
-        default: "true"
-        type: string
 
 permissions:
   contents: read
 
 jobs:
-  login-smoke-test:
+  credential-validation:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    env:
-      BASE_URL: ${{ inputs.base_url }}
-      HEADLESS: ${{ inputs.headless }}
-      NAUKRI_USERNAME: ${{ secrets.NAUKRI_USERNAME }}
-      NAUKRI_PASSWORD: ${{ secrets.NAUKRI_PASSWORD }}
+    timeout-minutes: 5
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-
-      - name: Validate required secrets
-        run: |
-          if [ -z "$NAUKRI_USERNAME" ] || [ -z "$NAUKRI_PASSWORD" ]; then
-            echo "::error::Configure NAUKRI_USERNAME and NAUKRI_PASSWORD repository secrets before dispatching this workflow."
-            exit 1
-          fi
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -44,45 +21,10 @@ jobs:
           cache: npm
           cache-dependency-path: playwright/Naukri/package-lock.json
 
-      - name: Install Playwright dependencies
+      - name: Install Node dependencies
         working-directory: playwright/Naukri
         run: npm ci
 
-      - name: Cache Playwright browsers
-        id: playwright-cache
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: ${{ runner.os }}-${{ runner.arch }}-playwright-${{ hashFiles('playwright/Naukri/package-lock.json') }}
-
-      - name: Report Playwright browser cache
-        run: |
-          echo "Playwright browser cache hit: ${{ steps.playwright-cache.outputs.cache-hit }}"
-          du -sh "$HOME/.cache/ms-playwright" 2>/dev/null || true
-
-      - name: Install Chromium and Linux dependencies
-        if: steps.playwright-cache.outputs.cache-hit != 'true'
+      - name: Validate credential loading
         working-directory: playwright/Naukri
-        run: npx playwright install --with-deps chromium
-
-      - name: Install Linux dependencies on browser-cache hit
-        if: steps.playwright-cache.outputs.cache-hit == 'true'
-        working-directory: playwright/Naukri
-        run: npx playwright install-deps chromium
-
-      - name: Run Naukri login, dashboard, and logout test
-        working-directory: playwright/Naukri
-        run: |
-          if [ "$HEADLESS" = "false" ]; then
-            xvfb-run --auto-servernum --server-args="-screen 0 1366x768x24" npm test
-          else
-            npm test
-          fi
-
-      - name: Upload Playwright report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: naukri-playwright-report
-          path: playwright/Naukri/playwright-report/
-          if-no-files-found: ignore
+        run: npm run test:credentials

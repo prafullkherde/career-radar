@@ -3,7 +3,8 @@
   "private": true,
   "scripts": {
     "test": "playwright test",
-    "test:headed": "playwright test --headed"
+    "test:headed": "playwright test --headed",
+    "test:credentials": "node --test scripts/credentials.test.js"
   },
   "devDependencies": {
     "@playwright/test": "^1.57.0"

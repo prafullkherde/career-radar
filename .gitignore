@@ -5,3 +5,5 @@ __pycache__/
 playwright/Naukri/node_modules/
 playwright/Naukri/playwright-report/
 playwright/Naukri/test-results/
+**/naukri.credentials.json
+**/secrets.naukri.credentials.json

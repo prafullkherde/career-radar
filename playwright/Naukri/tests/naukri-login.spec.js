@@ -28,14 +28,20 @@ test("Starts browser and executes test: Website Login Page", async ({
 
   let loginResponseStatus;
   let loginRequestFailure;
+  let resolveLoginNetworkOutcome;
+  const loginNetworkOutcome = new Promise((resolve) => {
+    resolveLoginNetworkOutcome = resolve;
+  });
   page.on("response", (response) => {
     if (response.url().includes("/central-login-services/v1/login")) {
       loginResponseStatus = response.status();
+      resolveLoginNetworkOutcome();
     }
   });
   page.on("requestfailed", (request) => {
     if (request.url().includes("/central-login-services/v1/login")) {
       loginRequestFailure = request.failure()?.errorText || "unknown error";
+      resolveLoginNetworkOutcome();
     }
   });
 
@@ -71,15 +77,16 @@ test("Starts browser and executes test: Website Login Page", async ({
     .getByRole("button", { name: /^Login$/i });
   await expect(loginButton, "Login control should be present").toBeVisible();
   await loginButton.click();
+  await Promise.race([loginNetworkOutcome, page.waitForTimeout(20_000)]);
   await page.waitForLoadState("domcontentloaded");
 
-  if (loginResponseStatus === 403 || loginRequestFailure) {
+  if (loginResponseStatus >= 400 || loginRequestFailure) {
     const runnerMessage =
       process.env.GITHUB_ACTIONS === "true"
         ? "Use a self-hosted runner with an IP Naukri permits."
         : "Check the local browser and network before retrying.";
     throw new Error(
-      `Naukri rejected the login request${
+      `Naukri login request failed${
         loginResponseStatus ? ` with HTTP ${loginResponseStatus}` : ""
       }${
         loginRequestFailure ? ` (${loginRequestFailure})` : ""

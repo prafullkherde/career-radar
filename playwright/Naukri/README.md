@@ -19,6 +19,6 @@ Run the credential-loader checks without real credentials or a browser:
 npm run test:credentials
 ```
 
-For a visible local browser, add `HEADLESS=false` to the authenticated command. Without credentials, `npm test` skips the authenticated smoke test. The browser test uses a normal desktop viewport, Indian locale/timezone, and browser language; it does not persist session cookies or browser state.
+For a visible local browser, run `HEADLESS=false NAUKRI_CREDENTIALS_FILE="$HOME/career-radar-secrets/naukri.credentials.json" npm test` from this folder. Without credentials, `npm test` skips the authenticated smoke test. The browser test uses a normal desktop viewport, Indian locale/timezone, and browser language; it does not persist session cookies or browser state.
 
 The GitHub Actions workflow uses repository secrets and runs the same login, dashboard, and logout test on a hosted runner. Dispatch it with `gh workflow run naukri-playwright.yml --ref main` or the **Run workflow** button. Naukri may deny access from some runner environments.

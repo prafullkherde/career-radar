@@ -41,10 +41,10 @@ test("Starts browser and executes test: Website Login Page", async ({
 
   const usernameField = page
     .locator(
-      'input[type="text"], input[type="email"], input[placeholder*="Email" i], input[placeholder*="Mobile" i], input[placeholder*="Username" i]',
+      'input[type="text"]:visible, input[type="email"]:visible, input[placeholder*="Email" i]:visible, input[placeholder*="Mobile" i]:visible, input[placeholder*="Username" i]:visible',
     )
     .first();
-  const passwordField = page.locator('input[type="password"]').first();
+  const passwordField = page.locator('input[type="password"]:visible').first();
 
   await expect(usernameField, "Username/email field should be present").toBeVisible();
   await expect(passwordField, "Password field should be present").toBeVisible();

@@ -13,6 +13,10 @@ test.skip(
 test("Starts browser and executes test: Website Login Page", async ({
   page,
 }) => {
+  if (process.env.NAUKRI_MANUAL_VERIFICATION === "true") {
+    test.setTimeout(5 * 60 * 1000);
+  }
+
   page.on("response", (response) => {
     if (response.status() >= 400) {
       console.log(
@@ -101,9 +105,12 @@ test("Starts browser and executes test: Website Login Page", async ({
   if (verificationPrompt) {
     if (process.env.NAUKRI_MANUAL_VERIFICATION === "true") {
       console.log(
-        "Complete Naukri's verification in the browser, then resume the Playwright test.",
+        "Complete Naukri's verification in the browser; the test will continue after login.",
       );
-      await page.pause();
+      await page.waitForURL(
+        (url) => !/nlogin|login/i.test(url.pathname),
+        { timeout: 4 * 60 * 1000 },
+      );
       pageText = await page.locator("body").innerText();
       verificationPrompt = verificationPromptPattern.test(pageText);
     }

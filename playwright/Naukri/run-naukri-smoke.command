@@ -108,6 +108,7 @@ run_test_logged() {
       "$finished_at" "$trigger" "$result" "$duration" >> "$LOG_DIR/run-history.log"
   fi
 
+  # Summary history is intentionally permanent; detailed output is rotated separately.
   chmod 600 "$run_log" "$LOG_DIR/run-history.log" ||
     fail "Could not secure the Naukri run logs."
   return "$result"
@@ -163,6 +164,7 @@ run_triggered_once() {
     return 0
   fi
 
+  # A short cooldown handles near-simultaneous wake and missed-calendar notifications.
   printf '%s\n' "$now" > "$STATE_DIR/last-trigger-epoch.tmp.$$"
   mv "$STATE_DIR/last-trigger-epoch.tmp.$$" "$STATE_DIR/last-trigger-epoch" ||
     fail "Could not record the last Naukri trigger."

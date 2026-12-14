@@ -18,6 +18,7 @@ logDateFormatter.locale = Locale(identifier: "en_US_POSIX")
 logDateFormatter.timeZone = TimeZone.current
 logDateFormatter.dateFormat = "yyyyMMdd"
 
+// Keep wake logs separate by local date so the runner can prune diagnostics after seven days.
 func appendLog(_ message: String) {
     let now = Date()
     let line = "\(timestampFormatter.string(from: now)) | \(message)\n"
@@ -48,6 +49,7 @@ notificationCenter.addObserver(
     object: nil,
     queue: OperationQueue.main
 ) { _ in
+    // Let the runner apply the same lock, cooldown, credential checks, and result logging as scheduled runs.
     appendLog("System wake detected; starting the Naukri smoke test.")
 
     let process = Process()

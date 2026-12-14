@@ -16,7 +16,9 @@ STATE_DIR="$HOME/Library/Application Support/Career Radar/Naukri Smoke Test"
 LOCK_DIR="$STATE_DIR/scheduled.lock"
 WAKE_MONITOR_BIN="$STATE_DIR/naukri-wake-monitor"
 CREDENTIALS_FILE="${NAUKRI_CREDENTIALS_FILE:-$HOME/career-radar-secrets/naukri.credentials.json}"
+RESUME_DIR="${NAUKRI_RESUME_DIR:-$HOME/career-radar-secrets/naukri-resume}"
 LOGIN_URL="https://login.naukri.com/nLogin/Login.php"
+CONNECTIVITY_URL="https://www.google.com/generate_204"
 TRIGGER_COOLDOWN_SECONDS=60
 NETWORK_WAIT_SECONDS=120
 NETWORK_RETRY_SECONDS=5
@@ -56,20 +58,19 @@ validate_credentials() {
 }
 
 wait_for_network() {
-  local started_epoch elapsed remaining timeout attempt http_status curl_result target_url
+  local started_epoch elapsed remaining timeout attempt http_status curl_result
   started_epoch="$(date '+%s')"
   attempt=0
   http_status="000"
   curl_result=0
-  target_url="${BASE_URL:-$LOGIN_URL}"
-  printf 'NETWORK WAIT START | target=BASE_URL | max_seconds=%s\n' \
+  printf 'NETWORK WAIT START | target=internet-connectivity | expected_http_status=204 | max_seconds=%s\n' \
     "$NETWORK_WAIT_SECONDS"
 
   while :; do
     elapsed=$(( $(date '+%s') - started_epoch ))
     remaining=$((NETWORK_WAIT_SECONDS - elapsed))
     if [ "$remaining" -le 0 ]; then
-      printf 'NETWORK WAIT FAILED | timeout_seconds=%s | attempts=%s | last_http_status=%s | last_curl_exit=%s\n' \
+      printf 'NETWORK WAIT FAILED | timeout_seconds=%s | attempts=%s | expected_http_status=204 | last_http_status=%s | last_curl_exit=%s\n' \
         "$NETWORK_WAIT_SECONDS" "$attempt" "$http_status" "$curl_result"
       return 1
     fi
@@ -79,16 +80,17 @@ wait_for_network() {
     attempt=$((attempt + 1))
     http_status="$(curl --silent --show-error --output /dev/null \
       --connect-timeout "$timeout" --max-time "$timeout" \
-      --write-out '%{http_code}' "$target_url" 2>/dev/null)"
+      --write-out '%{http_code}' "$CONNECTIVITY_URL" 2>/dev/null)"
     curl_result=$?
-    if [ "$curl_result" -eq 0 ] && [ -n "$http_status" ] && [ "$http_status" != "000" ]; then
+    if [ "$curl_result" -eq 0 ] && [ "$http_status" = "204" ]; then
       elapsed=$(( $(date '+%s') - started_epoch ))
-      printf 'NETWORK READY | target=BASE_URL | http_status=%s | wait_seconds=%s | attempts=%s\n' \
+      printf 'NETWORK READY | target=internet-connectivity | http_status=%s | wait_seconds=%s | attempts=%s\n' \
         "$http_status" "$elapsed" "$attempt"
+      printf 'TARGET CHECK | Naukri reachability will be verified by the Playwright browser.\n'
       return 0
     fi
 
-    printf 'NETWORK WAIT RETRY | elapsed_seconds=%s | attempt=%s | http_status=%s | curl_exit=%s\n' \
+    printf 'NETWORK WAIT RETRY | elapsed_seconds=%s | attempt=%s | expected_http_status=204 | http_status=%s | curl_exit=%s\n' \
       "$(( $(date '+%s') - started_epoch ))" "$attempt" "${http_status:-000}" "$curl_result"
     elapsed=$(( $(date '+%s') - started_epoch ))
     remaining=$((NETWORK_WAIT_SECONDS - elapsed))
@@ -104,21 +106,28 @@ run_test() {
   validate_credentials
   cd "$SCRIPT_DIR" || fail "Could not open $SCRIPT_DIR"
   export NAUKRI_CREDENTIALS_FILE="$CREDENTIALS_FILE"
+  export NAUKRI_RESUME_DIR="$RESUME_DIR"
+  export NAUKRI_REPO_ROOT="$REPO_ROOT"
   export BASE_URL="${BASE_URL:-$LOGIN_URL}"
-  export NAUKRI_LOCAL_RUN=true
   export PLAYWRIGHT_NO_COPY_PROMPT=1
 
   if [ "${1:-manual}" = "scheduled" ]; then
     export HEADLESS=false
     export NAUKRI_MANUAL_VERIFICATION=true
-    printf 'Starting scheduled Naukri login/logout check at %s\n' "$(date)"
+    printf 'Starting scheduled Naukri browser flow at %s\n' "$(date)"
   else
     export HEADLESS="${HEADLESS:-false}"
     export NAUKRI_MANUAL_VERIFICATION="${NAUKRI_MANUAL_VERIFICATION:-true}"
-    printf 'Starting visible Naukri login/logout check at %s\n' "$(date)"
+    printf 'Starting visible Naukri browser flow at %s\n' "$(date)"
   fi
 
-  npm test -- --trace off
+  if [ -n "${NAUKRI_RESUME_FILE:-}" ]; then
+    printf 'RESUME MODE | one external resume file found; running login/upload/logout flow.\n'
+    npm test -- --trace off tests/naukri-resume-update.spec.js
+  else
+    printf 'RESUME MODE | no supported resume file found; running login/logout only.\n'
+    npm test -- --trace off tests/naukri-login.spec.js
+  fi
 }
 
 write_run_summary() {
@@ -136,6 +145,7 @@ write_run_summary() {
 {
   "status": "$status",
   "trigger": "$trigger",
+  "flow": "$run_flow",
   "startedAt": "$started_at",
   "finishedAt": $finished_at,
   "durationSeconds": $duration,
@@ -190,7 +200,7 @@ copy_legacy_logs() {
 }
 
 run_test_logged() {
-  local trigger run_mode started_at started_epoch run_log result finished_at duration run_count history_entry network_result
+  local trigger run_mode started_at started_epoch run_log result finished_at duration run_count history_entry network_result resume_file selection_output flow
   mkdir -p "$LOG_DIR" || fail "Could not create the Naukri log directory."
   chmod 700 "$LOG_DIR" || fail "Could not secure the Naukri log directory."
 
@@ -203,10 +213,41 @@ run_test_logged() {
   run_log="$LOG_DIR/run-$(date '+%Y%m%d-%H%M%S')-$$.log"
   printf 'RUN START | %s | trigger=%s | log=%s\n' \
     "$started_at" "$trigger" "$run_log" | tee -a "$run_log"
+  if selection_output="$(
+    cd "$SCRIPT_DIR" &&
+      NAUKRI_RESUME_DIR="$RESUME_DIR" NAUKRI_REPO_ROOT="$REPO_ROOT" node -e '
+        const { findResumeFile } = require("./tests/helpers/resume-file");
+        try {
+          process.stdout.write(
+            findResumeFile(process.env.NAUKRI_RESUME_DIR, process.env.NAUKRI_REPO_ROOT) || ""
+          );
+        } catch (error) {
+          console.error(error.message);
+          process.exitCode = 1;
+        }
+      ' 2>&1
+  )"; then
+    resume_file="$selection_output"
+    if [ -n "$resume_file" ]; then
+      flow="resume-upload"
+      export NAUKRI_RESUME_FILE="$resume_file"
+    else
+      flow="login-logout"
+      unset NAUKRI_RESUME_FILE
+    fi
+    network_result=0
+  else
+    flow="resume-file-selection-failed"
+    network_result=1
+  fi
+  run_flow="$flow"
+  printf 'RUN FLOW | %s\n' "$flow" | tee -a "$run_log"
+  if [ "$flow" = "resume-file-selection-failed" ]; then
+    printf 'RESUME FILE ERROR | %s\n' "$selection_output" | tee -a "$run_log"
+  fi
   write_run_summary "running" "$started_at" null null null
 
-  network_result=0
-  if [ "$trigger" != "manual" ]; then
+  if [ "$network_result" -eq 0 ] && [ "$trigger" != "manual" ]; then
     wait_for_network 2>&1 | tee -a "$run_log" >/dev/null
     network_result=${PIPESTATUS[0]}
   fi
@@ -229,12 +270,12 @@ run_test_logged() {
     write_run_summary "passed" "$started_at" "$finished_at_json" "$duration" "$result"
     printf 'RUN END | %s | result=passed | exit=%s | duration_seconds=%s | run_count=%s\n' \
       "$finished_at" "$result" "$duration" "$run_count" | tee -a "$run_log"
-    history_entry="$finished_at | trigger=$trigger | result=passed | duration_seconds=$duration"
+    history_entry="$finished_at | trigger=$trigger | flow=$flow | result=passed | duration_seconds=$duration"
   else
     write_run_summary "failed" "$started_at" "$finished_at_json" "$duration" "$result"
     printf 'RUN END | %s | result=failed | exit=%s | duration_seconds=%s | run_count=%s\n' \
       "$finished_at" "$result" "$duration" "$run_count" | tee -a "$run_log"
-    history_entry="$finished_at | trigger=$trigger | result=failed | exit=$result | duration_seconds=$duration"
+    history_entry="$finished_at | trigger=$trigger | flow=$flow | result=failed | exit=$result | duration_seconds=$duration"
   fi
 
   append_run_history "$history_entry"
@@ -308,7 +349,7 @@ run_triggered_once() {
 }
 
 install_schedule() {
-  local node_path npm_path swiftc_path launch_path escaped_script escaped_repo escaped_log escaped_credentials escaped_wake_monitor last_scheduled_date
+  local node_path npm_path swiftc_path launch_path escaped_script escaped_repo escaped_log escaped_credentials escaped_resume_dir escaped_wake_monitor last_scheduled_date
   node_path="$(command -v node)" || fail "Node.js is required. Install Node and rerun this command."
   npm_path="$(command -v npm)" || fail "npm is required. Install Node/npm and rerun this command."
   swiftc_path="$(command -v swiftc)" ||
@@ -341,6 +382,7 @@ install_schedule() {
   escaped_repo="$(printf '%s' "$REPO_ROOT" | sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g')"
   escaped_log="$(printf '%s' "$LOG_DIR" | sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g')"
   escaped_credentials="$(printf '%s' "$CREDENTIALS_FILE" | sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g')"
+  escaped_resume_dir="$(printf '%s' "$RESUME_DIR" | sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g')"
   escaped_wake_monitor="$(printf '%s' "$WAKE_MONITOR_BIN" | sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g')"
 
   "$swiftc_path" "$SCRIPT_DIR/naukri-wake-monitor.swift" \
@@ -384,6 +426,8 @@ install_schedule() {
     <string>$launch_path</string>
     <key>NAUKRI_CREDENTIALS_FILE</key>
     <string>$escaped_credentials</string>
+    <key>NAUKRI_RESUME_DIR</key>
+    <string>$escaped_resume_dir</string>
     <key>BASE_URL</key>
     <string>$LOGIN_URL</string>
     <key>HEADLESS</key>
@@ -423,6 +467,8 @@ EOF
     <string>$launch_path</string>
     <key>NAUKRI_CREDENTIALS_FILE</key>
     <string>$escaped_credentials</string>
+    <key>NAUKRI_RESUME_DIR</key>
+    <string>$escaped_resume_dir</string>
     <key>NAUKRI_LOG_DIR</key>
     <string>$escaped_log</string>
     <key>BASE_URL</key>

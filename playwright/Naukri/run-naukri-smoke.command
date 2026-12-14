@@ -18,6 +18,8 @@ WAKE_MONITOR_BIN="$STATE_DIR/naukri-wake-monitor"
 CREDENTIALS_FILE="${NAUKRI_CREDENTIALS_FILE:-$HOME/career-radar-secrets/naukri.credentials.json}"
 LOGIN_URL="https://login.naukri.com/nLogin/Login.php"
 TRIGGER_COOLDOWN_SECONDS=60
+NETWORK_WAIT_SECONDS=120
+NETWORK_RETRY_SECONDS=5
 
 export PATH="${PATH:-/usr/bin:/bin}:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 
@@ -51,6 +53,51 @@ validate_credentials() {
       process.exitCode = 1;
     }
   ' || fail "Credential file is invalid. Check its JSON and non-empty username/password fields."
+}
+
+wait_for_network() {
+  local started_epoch elapsed remaining timeout attempt http_status curl_result target_url
+  started_epoch="$(date '+%s')"
+  attempt=0
+  http_status="000"
+  curl_result=0
+  target_url="${BASE_URL:-$LOGIN_URL}"
+  printf 'NETWORK WAIT START | target=BASE_URL | max_seconds=%s\n' \
+    "$NETWORK_WAIT_SECONDS"
+
+  while :; do
+    elapsed=$(( $(date '+%s') - started_epoch ))
+    remaining=$((NETWORK_WAIT_SECONDS - elapsed))
+    if [ "$remaining" -le 0 ]; then
+      printf 'NETWORK WAIT FAILED | timeout_seconds=%s | attempts=%s | last_http_status=%s | last_curl_exit=%s\n' \
+        "$NETWORK_WAIT_SECONDS" "$attempt" "$http_status" "$curl_result"
+      return 1
+    fi
+
+    timeout=5
+    [ "$remaining" -ge "$timeout" ] || timeout="$remaining"
+    attempt=$((attempt + 1))
+    http_status="$(curl --silent --show-error --output /dev/null \
+      --connect-timeout "$timeout" --max-time "$timeout" \
+      --write-out '%{http_code}' "$target_url" 2>/dev/null)"
+    curl_result=$?
+    if [ "$curl_result" -eq 0 ] && [ -n "$http_status" ] && [ "$http_status" != "000" ]; then
+      elapsed=$(( $(date '+%s') - started_epoch ))
+      printf 'NETWORK READY | target=BASE_URL | http_status=%s | wait_seconds=%s | attempts=%s\n' \
+        "$http_status" "$elapsed" "$attempt"
+      return 0
+    fi
+
+    printf 'NETWORK WAIT RETRY | elapsed_seconds=%s | attempt=%s | http_status=%s | curl_exit=%s\n' \
+      "$(( $(date '+%s') - started_epoch ))" "$attempt" "${http_status:-000}" "$curl_result"
+    elapsed=$(( $(date '+%s') - started_epoch ))
+    remaining=$((NETWORK_WAIT_SECONDS - elapsed))
+    if [ "$remaining" -gt 0 ]; then
+      timeout="$NETWORK_RETRY_SECONDS"
+      [ "$remaining" -ge "$timeout" ] || timeout="$remaining"
+      sleep "$timeout"
+    fi
+  done
 }
 
 run_test() {
@@ -143,7 +190,7 @@ copy_legacy_logs() {
 }
 
 run_test_logged() {
-  local trigger run_mode started_at started_epoch run_log result finished_at duration run_count history_entry
+  local trigger run_mode started_at started_epoch run_log result finished_at duration run_count history_entry network_result
   mkdir -p "$LOG_DIR" || fail "Could not create the Naukri log directory."
   chmod 700 "$LOG_DIR" || fail "Could not secure the Naukri log directory."
 
@@ -158,12 +205,21 @@ run_test_logged() {
     "$started_at" "$trigger" "$run_log" | tee -a "$run_log"
   write_run_summary "running" "$started_at" null null null
 
-  if [ "$trigger" = "manual" ]; then
+  network_result=0
+  if [ "$trigger" != "manual" ]; then
+    wait_for_network 2>&1 | tee -a "$run_log" >/dev/null
+    network_result=${PIPESTATUS[0]}
+  fi
+
+  if [ "$network_result" -ne 0 ]; then
+    result="$network_result"
+  elif [ "$trigger" = "manual" ]; then
     run_test "$run_mode" 2>&1 | tee -a "$run_log"
+    result=${PIPESTATUS[0]}
   else
     run_test "$run_mode" 2>&1 | tee -a "$run_log" >/dev/null
+    result=${PIPESTATUS[0]}
   fi
-  result=${PIPESTATUS[0]}
 
   finished_at="$(date '+%Y-%m-%dT%H:%M:%S%z')"
   duration=$(( $(date '+%s') - started_epoch ))

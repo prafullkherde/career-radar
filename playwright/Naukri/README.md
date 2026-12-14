@@ -35,7 +35,20 @@ This installs two per-user LaunchAgents: an 8:00 AM and login trigger, plus a sm
 
 ## Results and logs
 
-All local logs are in `~/Library/Logs/career-radar-naukri-smoke/`:
+The Playwright folder `playwright/Naukri/test-results/` contains:
+
+| File | Meaning |
+|---|---|
+| `.last-run.json` | Playwright's own last-run status (`passed`/`failed` and failed tests). It does not record when or how the test ran. |
+| `run-summary.json` | Latest local attempt: status, trigger (`manual`, `launchd`, or `lid-wake`), start/end time, duration, and exit code. |
+
+`run-summary.json` is overwritten on every attempt. For the complete history, use the permanent `run-history.log` in `~/Library/Logs/career-radar-naukri-smoke/`:
+
+```bash
+cat ~/Library/Logs/career-radar-naukri-smoke/run-history.log
+```
+
+Detailed local logs are also in `~/Library/Logs/career-radar-naukri-smoke/`:
 
 | File | Purpose | Retention |
 |---|---|---|
@@ -43,12 +56,6 @@ All local logs are in `~/Library/Logs/career-radar-naukri-smoke/`:
 | `run-YYYYMMDD-*.log` | Detailed Playwright output for one attempt. | 7 days |
 | `wake-monitor-YYYYMMDD.log` | Listener start and each macOS wake notification. | 7 days |
 | `scheduler-events-YYYYMMDD.log` | Duplicate/overlap triggers that were skipped. | 7 days |
-
-Read the permanent history:
-
-```bash
-cat ~/Library/Logs/career-radar-naukri-smoke/run-history.log
-```
 
 Logs are owner-only. The local runner disables Playwright reports, screenshots, traces, and video.
 

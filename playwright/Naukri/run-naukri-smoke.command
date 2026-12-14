@@ -10,6 +10,7 @@ WAKE_LABEL="com.career-radar.naukri-wake-monitor"
 PLIST_PATH="$HOME/Library/LaunchAgents/$LABEL.plist"
 WAKE_PLIST_PATH="$HOME/Library/LaunchAgents/$WAKE_LABEL.plist"
 LOG_DIR="${NAUKRI_LOG_DIR:-$HOME/Library/Logs/career-radar-naukri-smoke}"
+RESULTS_DIR="${NAUKRI_RESULTS_DIR:-$SCRIPT_DIR/test-results}"
 STATE_DIR="$HOME/Library/Application Support/Career Radar/Naukri Smoke Test"
 LOCK_DIR="$STATE_DIR/scheduled.lock"
 WAKE_MONITOR_BIN="$STATE_DIR/naukri-wake-monitor"
@@ -72,6 +73,33 @@ run_test() {
   npm test -- --trace off
 }
 
+write_run_summary() {
+  local status started_at finished_at duration exit_code summary_path temporary_summary
+  status="$1"
+  started_at="$2"
+  finished_at="$3"
+  duration="$4"
+  exit_code="$5"
+
+  mkdir -p "$RESULTS_DIR" || fail "Could not create the Playwright results directory."
+  summary_path="$RESULTS_DIR/run-summary.json"
+  temporary_summary="$summary_path.tmp.$$"
+  cat > "$temporary_summary" <<EOF
+{
+  "status": "$status",
+  "trigger": "$trigger",
+  "startedAt": "$started_at",
+  "finishedAt": $finished_at,
+  "durationSeconds": $duration,
+  "exitCode": $exit_code
+}
+EOF
+  chmod 600 "$temporary_summary" ||
+    fail "Could not secure the run summary."
+  mv -f "$temporary_summary" "$summary_path" ||
+    fail "Could not save the run summary."
+}
+
 run_test_logged() {
   local trigger run_mode started_at started_epoch run_log result finished_at duration run_count
   mkdir -p "$LOG_DIR" || fail "Could not create the Naukri log directory."
@@ -85,6 +113,7 @@ run_test_logged() {
   run_log="$LOG_DIR/run-$(date '+%Y%m%d-%H%M%S')-$$.log"
   printf 'RUN START | %s | trigger=%s | log=%s\n' \
     "$started_at" "$trigger" "$run_log" | tee -a "$run_log"
+  write_run_summary "running" "$started_at" null null null
 
   if [ "$trigger" = "manual" ]; then
     run_test "$run_mode" 2>&1 | tee -a "$run_log"
@@ -95,13 +124,16 @@ run_test_logged() {
 
   finished_at="$(date '+%Y-%m-%dT%H:%M:%S%z')"
   duration=$(( $(date '+%s') - started_epoch ))
+  finished_at_json="\"$finished_at\""
   run_count="$(find "$LOG_DIR" -type f -name 'run-[0-9]*.log' | wc -l | tr -d '[:space:]')"
   if [ "$result" -eq 0 ]; then
+    write_run_summary "passed" "$started_at" "$finished_at_json" "$duration" "$result"
     printf 'RUN END | %s | result=passed | exit=%s | duration_seconds=%s | run_count=%s\n' \
       "$finished_at" "$result" "$duration" "$run_count" | tee -a "$run_log"
     printf '%s | trigger=%s | result=passed | duration_seconds=%s\n' \
       "$finished_at" "$trigger" "$duration" >> "$LOG_DIR/run-history.log"
   else
+    write_run_summary "failed" "$started_at" "$finished_at_json" "$duration" "$result"
     printf 'RUN END | %s | result=failed | exit=%s | duration_seconds=%s | run_count=%s\n' \
       "$finished_at" "$result" "$duration" "$run_count" | tee -a "$run_log"
     printf '%s | trigger=%s | result=failed | exit=%s | duration_seconds=%s\n' \

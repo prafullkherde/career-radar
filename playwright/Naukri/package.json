@@ -4,7 +4,8 @@
   "scripts": {
     "test": "playwright test",
     "test:headed": "playwright test --headed",
-    "test:credentials": "node --test scripts/credentials.test.js"
+    "test:credentials": "node --test scripts/credentials.test.js",
+    "test:resume-file": "node --test scripts/resume-file.test.js"
   },
   "devDependencies": {
     "@playwright/test": "^1.57.0"

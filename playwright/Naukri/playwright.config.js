@@ -1,7 +1,5 @@
 const { defineConfig } = require("@playwright/test");
 
-const localRunner = process.env.NAUKRI_LOCAL_RUN === "true";
-
 module.exports = defineConfig({
   testDir: "./tests",
   timeout: 45_000,
@@ -13,12 +11,7 @@ module.exports = defineConfig({
   retries: process.env.CI ? 1 : 0,
   workers: 1,
   outputDir: "test-results/playwright-output",
-  reporter: localRunner
-    ? "list"
-    : [
-        ["list"],
-        ["html", { outputFolder: "playwright-report", open: "never" }],
-      ],
+  reporter: "list",
   use: {
     baseURL:
       process.env.BASE_URL || "https://login.naukri.com/nLogin/Login.php",
@@ -30,8 +23,8 @@ module.exports = defineConfig({
     extraHTTPHeaders: {
       "Accept-Language": "en-IN,en;q=0.9",
     },
-    trace: localRunner ? "off" : "retain-on-failure",
-    screenshot: localRunner ? "off" : "only-on-failure",
-    video: localRunner ? "off" : "retain-on-failure",
+    trace: "off",
+    screenshot: "off",
+    video: "off",
   },
 });

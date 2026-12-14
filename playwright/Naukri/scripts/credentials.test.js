@@ -1,6 +1,10 @@
 const assert = require("node:assert/strict");
+const path = require("node:path");
 const test = require("node:test");
 const { loadCredentials } = require("../credentials");
+
+const externalCredentialsPath = "/private/naukri.credentials.json";
+const resolveExternalPath = () => externalCredentialsPath;
 
 test("credential file takes precedence over environment credentials", () => {
   const result = loadCredentials(
@@ -10,6 +14,7 @@ test("credential file takes precedence over environment credentials", () => {
       NAUKRI_PASSWORD: "legacy-password",
     },
     () => '{"username":"file-user","password":"file-password"}',
+    resolveExternalPath,
   );
 
   assert.deepEqual(result, {
@@ -53,6 +58,7 @@ test("unreadable credential files fail without exposing path or read error", () 
         () => {
           throw new Error("private-password");
         },
+        resolveExternalPath,
       ),
     (error) =>
       error.message.includes("Unable to read NAUKRI_CREDENTIALS_FILE") &&
@@ -67,6 +73,7 @@ test("invalid JSON fails without echoing file contents", () => {
       loadCredentials(
         { NAUKRI_CREDENTIALS_FILE: "/private/naukri.json" },
         () => '{"password":"private-password"',
+        resolveExternalPath,
       ),
     (error) =>
       error.message.includes("must contain valid JSON") &&
@@ -86,8 +93,25 @@ test("credential files require non-empty string username and password fields", (
         loadCredentials(
           { NAUKRI_CREDENTIALS_FILE: "/private/naukri.json" },
           () => contents,
+          resolveExternalPath,
         ),
       /non-empty string fields/,
     );
   }
+});
+
+test("credential files inside the repository are rejected before reading", () => {
+  const repositoryCredentialsPath = path.join(__dirname, "..", "local.json");
+
+  assert.throws(
+    () =>
+      loadCredentials(
+        { NAUKRI_CREDENTIALS_FILE: repositoryCredentialsPath },
+        () => {
+          throw new Error("Credentials should not be read");
+        },
+        () => path.resolve(repositoryCredentialsPath),
+      ),
+    /must point to a file outside the repository/,
+  );
 });

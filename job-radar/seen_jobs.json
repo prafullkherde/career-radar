@@ -6150,5 +6150,61 @@
     "gap": "Lack of explicit Angular/TypeScript focus",
     "first_seen": "2026-12-12",
     "suppress_until": "2026-12-26"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/lemon-io-senior-react-full-stack-developer-8?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Lemon.io: Senior React Full-stack Developer",
+    "score": 60,
+    "why": "The role is a Senior React Full\u2011stack Developer, which focuses on React rather than the candidate\u2019s Angular/TypeScript expertise, so the score is capped at 60.",
+    "gap": "Stack mismatch (React vs Angular/TS)",
+    "first_seen": "2026-12-14",
+    "suppress_until": "2026-12-28"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/armada-field-cto-ai-factory?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Armada: Field CTO, AI Factory",
+    "score": 0,
+    "why": "The Field CTO, AI Factory position is a senior leadership role centered on AI and architecture, not a UI/Angular/TypeScript role.",
+    "gap": "Not a UI/Angular position",
+    "first_seen": "2026-12-14",
+    "suppress_until": "2026-12-28"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/chargepoint-plm-analyst?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "ChargePoint: PLM Analyst",
+    "score": 0,
+    "why": "PLM Analyst is a product\u2011lifecycle management role with no frontend or Angular/TypeScript focus.",
+    "gap": "Not a UI/Angular position",
+    "first_seen": "2026-12-14",
+    "suppress_until": "2026-12-28"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/circleci-senior-software-engineer-query?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "CircleCI: Senior Software Engineer, Query",
+    "score": 0,
+    "why": "Senior Software Engineer, Query is a backend\u2011focused engineering role, lacking any UI or Angular/TypeScript requirements.",
+    "gap": "Not a UI/Angular position",
+    "first_seen": "2026-12-14",
+    "suppress_until": "2026-12-28"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/checkr-solutions-architect?utm_source=rss&utm_medium=feed&utm_campaign=remote-back-end-programming-jobs": {
+    "title": "Checkr: Solutions Architect",
+    "score": 0,
+    "why": "Solutions Architect is a broad, typically backend/cloud\u2011oriented role without explicit Angular or frontend responsibilities.",
+    "gap": "Not a UI/Angular position",
+    "first_seen": "2026-12-14",
+    "suppress_until": "2026-12-28"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/legion-principal-software-engineer-devops?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Legion: Principal Software Engineer, DevOps",
+    "score": 0,
+    "why": "Principal Software Engineer, DevOps is a pure DevOps position, which is excluded by the scoring rules.",
+    "gap": "Pure DevOps role",
+    "first_seen": "2026-12-14",
+    "suppress_until": "2026-12-28"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/dremio-staff-software-engineer-query-planner-reflections?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Dremio: Staff Software Engineer - Query Planner & Reflections",
+    "score": 0,
+    "why": "Staff Software Engineer \u2013 Query Planner & Reflections is a backend query\u2011engine role, not a UI/Angular position.",
+    "gap": "Not a UI/Angular position",
+    "first_seen": "2026-12-14",
+    "suppress_until": "2026-12-28"
   }
 }

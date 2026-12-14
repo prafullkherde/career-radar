@@ -24,7 +24,7 @@ Install the Mac schedule once:
 ./playwright/Naukri/run-naukri-smoke.command --install-schedule
 ```
 
-This installs two per-user LaunchAgents: an 8:00 AM and login trigger, plus a small wake listener for lid-open/system wake. A 60-second guard avoids duplicate runs when wake and the missed 8:00 AM trigger happen together. After installation, nothing needs to be started manually.
+This installs two per-user LaunchAgents: an 8:00 AM and login trigger, plus a small wake listener for lid-open/system wake. Automatic runs wait up to 120 seconds for Naukri's login endpoint to return an HTTP response before starting Playwright; if it is still unreachable, the run is recorded as failed with a network-timeout reason. Manual runs start immediately. A 60-second guard avoids duplicate runs when wake and the missed 8:00 AM trigger happen together. After installation, nothing needs to be started manually.
 
 ```bash
 ./playwright/Naukri/run-naukri-smoke.command --status

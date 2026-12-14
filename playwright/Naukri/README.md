@@ -19,7 +19,29 @@ Run the credential-loader checks without real credentials or a browser:
 npm run test:credentials
 ```
 
-For a visible local browser, run `HEADLESS=false NAUKRI_MANUAL_VERIFICATION=true NAUKRI_CREDENTIALS_FILE="$HOME/career-radar-secrets/naukri.credentials.json" npm test` from this folder. If Naukri presents CAPTCHA/OTP, complete it yourself in the browser and resume the Playwright test; it will then verify the dashboard and log out. Verification is never automated. Without credentials, `npm test` skips the authenticated smoke test. The browser test uses a normal desktop viewport, Indian locale/timezone, and browser language; it does not persist session cookies or browser state.
+## Run manually and schedule on macOS
+
+The same executable runs the existing login → dashboard → logout test manually and from a per-user macOS LaunchAgent. The default credentials file is `$HOME/career-radar-secrets/naukri.credentials.json`; keep it outside the repository.
+
+Run manually by double-clicking `run-naukri-smoke.command`, or from Terminal:
+
+```bash
+./run-naukri-smoke.command
+```
+
+The manual run opens a visible browser and pauses for you to complete CAPTCHA/OTP if Naukri asks. After verification, resume Playwright; it checks the dashboard and logs out.
+
+Install the daily 8:00 AM schedule:
+
+```bash
+./run-naukri-smoke.command --install-schedule
+```
+
+The LaunchAgent runs once when your user session starts and at 8:00 AM local Mac time. Duplicate triggers on the same calendar day are suppressed. If the Mac is asleep at 8:00 AM, macOS runs the missed calendar event when it wakes; a closed lid can still keep the Mac asleep, so the job cannot run until wake. The scheduled run opens a visible browser; if Naukri requires CAPTCHA/OTP, complete it yourself and the test continues to dashboard/logout checks. Verification is not automated.
+
+Check or remove the schedule with `./run-naukri-smoke.command --status` or `./run-naukri-smoke.command --uninstall-schedule`. Scheduler logs are written under `~/Library/Logs/career-radar-naukri-smoke/`; scheduled outcomes also produce a macOS notification. The local runner disables Playwright trace, screenshot, video, and HTML report capture so account data is not retained in test artifacts.
+
+Without credentials, `npm test` skips the authenticated smoke test. The browser test uses a normal desktop viewport, Indian locale/timezone, and browser language; it does not persist session cookies or browser state.
 
 The GitHub Actions workflow uses repository secrets and runs the same login, dashboard, and logout test. It defaults to a headed Chromium session under Xvfb, which is closer to the local run:
 

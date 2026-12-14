@@ -1,62 +1,79 @@
-# Naukri Playwright test
+# Naukri login/logout smoke test
 
-This folder contains a browser smoke test. Playwright starts Chromium, opens `https://login.naukri.com/nLogin/Login.php` (or `BASE_URL`), finds the login fields, enters credentials, clicks **Login**, checks that an authenticated page appears, clicks **Logout**, and checks that the login page returns. CAPTCHA, OTP, and anti-bot challenges are reported as failures and are not bypassed.
+## Quick start
 
-Create a JSON credentials file outside the repository, then set `NAUKRI_CREDENTIALS_FILE` to its path. The file must contain non-empty string fields named `username` and `password`:
+The local runner uses an external credentials file (never put credentials in this repo):
+
+```bash
+./playwright/Naukri/run-naukri-smoke.command
+```
+
+Default credentials path: `~/career-radar-secrets/naukri.credentials.json`. Set `NAUKRI_CREDENTIALS_FILE` to override it. JSON shape:
+
+```json
+{"username":"your-email","password":"your-password"}
+```
+
+The visible browser checks **login → authenticated dashboard → logout**. If CAPTCHA/OTP appears, complete it yourself. The test does not bypass verification.
+
+## Schedule and status
+
+Install the Mac schedule once:
+
+```bash
+./playwright/Naukri/run-naukri-smoke.command --install-schedule
+```
+
+This installs two per-user LaunchAgents: an 8:00 AM and login trigger, plus a small wake listener for lid-open/system wake. A 60-second guard avoids duplicate runs when wake and the missed 8:00 AM trigger happen together. After installation, nothing needs to be started manually.
+
+```bash
+./playwright/Naukri/run-naukri-smoke.command --status
+./playwright/Naukri/run-naukri-smoke.command --uninstall-schedule
+```
+
+`--status` shows whether both agents are loaded and how many detailed run logs are retained.
+
+## Results and logs
+
+All local logs are in `~/Library/Logs/career-radar-naukri-smoke/`:
+
+| File | Purpose | Retention |
+|---|---|---|
+| `run-history.log` | One readable line per completed attempt: time, trigger, pass/fail, duration. No credentials. | Permanent |
+| `run-YYYYMMDD-*.log` | Detailed Playwright output for one attempt. | 7 days |
+| `wake-monitor-YYYYMMDD.log` | Listener start and each macOS wake notification. | 7 days |
+| `scheduler-events-YYYYMMDD.log` | Duplicate/overlap triggers that were skipped. | 7 days |
+
+Read the permanent history:
+
+```bash
+cat ~/Library/Logs/career-radar-naukri-smoke/run-history.log
+```
+
+Logs are owner-only. The local runner disables Playwright reports, screenshots, traces, and video.
+
+## What runs and how
+
+- `tests/naukri-login.spec.js` performs the login, dashboard assertion, and logout check.
+- `run-naukri-smoke.command` runs the test manually, installs/removes both LaunchAgents, records results, and prevents overlapping scheduled runs.
+- `naukri-wake-monitor.swift` is compiled during schedule installation. It uses macOS `NSWorkspace.didWakeNotification` to detect wake, logs it, and asks the runner to start the same test. It is not a second login implementation.
+- `playwright.config.js` keeps the standard CI config; `NAUKRI_LOCAL_RUN=true` disables local test artifacts.
+
+## Verify the triggers
+
+1. Run `--status`; both agents should say **loaded**.
+2. To check lid wake, put the Mac to sleep, wait, then open the lid. Look for `System wake detected` in the dated wake-monitor log and a `trigger=lid-wake` line in `run-history.log`.
+3. To check user login, log out of macOS and sign back in; the run history should show `trigger=launchd`.
+
+The 8:00 AM event is automatic. A Mac asleep at that time runs the missed event after waking. A real sleep/lid-open cycle is the one hardware check that cannot be verified without putting this Mac to sleep.
+
+## Credentials and CI
+
+The external file takes precedence over `NAUKRI_USERNAME` / `NAUKRI_PASSWORD`; both legacy variables remain supported. Run credential-loader tests without credentials or a browser:
 
 ```bash
 cd playwright/Naukri
-npm ci
-npx playwright install chromium
-NAUKRI_CREDENTIALS_FILE="$HOME/path/to/naukri.credentials.json" npm test
-```
-
-The credentials file takes precedence over `NAUKRI_USERNAME` and `NAUKRI_PASSWORD`. The environment variables remain supported for compatibility. Keep the credentials file outside the repository.
-
-Run the credential-loader checks without real credentials or a browser:
-
-```bash
 npm run test:credentials
 ```
 
-## Run manually and schedule on macOS
-
-The same executable runs the existing login → dashboard → logout test manually and from a per-user macOS LaunchAgent. The default credentials file is `$HOME/career-radar-secrets/naukri.credentials.json`; keep it outside the repository.
-
-Run manually by double-clicking `run-naukri-smoke.command`, or from Terminal:
-
-```bash
-./run-naukri-smoke.command
-```
-
-The manual run opens a visible browser and pauses for you to complete CAPTCHA/OTP if Naukri asks. After verification, resume Playwright; it checks the dashboard and logs out.
-
-Install the daily 8:00 AM schedule:
-
-```bash
-./run-naukri-smoke.command --install-schedule
-```
-
-The LaunchAgent runs once when your user session starts and at 8:00 AM local Mac time. Duplicate triggers on the same calendar day are suppressed. If the Mac is asleep at 8:00 AM, macOS runs the missed calendar event when it wakes; a closed lid can still keep the Mac asleep, so the job cannot run until wake. The scheduled run opens a visible browser; if Naukri requires CAPTCHA/OTP, complete it yourself and the test continues to dashboard/logout checks. Verification is not automated.
-
-Check or remove the schedule with `./run-naukri-smoke.command --status` or `./run-naukri-smoke.command --uninstall-schedule`. Scheduler logs are written under `~/Library/Logs/career-radar-naukri-smoke/`; scheduled outcomes also produce a macOS notification. The local runner disables Playwright trace, screenshot, video, and HTML report capture so account data is not retained in test artifacts.
-
-Without credentials, `npm test` skips the authenticated smoke test. The browser test uses a normal desktop viewport, Indian locale/timezone, and browser language; it does not persist session cookies or browser state.
-
-The GitHub Actions workflow uses repository secrets and runs the same login, dashboard, and logout test. It defaults to a headed Chromium session under Xvfb, which is closer to the local run:
-
-```bash
-gh workflow run naukri-playwright.yml --ref main \
-  -f headless=false \
-  -f runner=ubuntu-latest
-```
-
-Naukri can deny login requests from GitHub-hosted runner IPs even when the login page itself loads. If that happens, dispatch the workflow on a configured self-hosted runner by passing its runner label:
-
-```bash
-gh workflow run naukri-playwright.yml --ref main \
-  -f headless=false \
-  -f runner=self-hosted
-```
-
-The test reports this as a runner/network rejection rather than treating it as a Playwright navigation timeout.
+GitHub Actions uses repository secrets and runs the same test. Naukri may reject GitHub-hosted runner IPs; the workflow can also target a configured self-hosted runner.

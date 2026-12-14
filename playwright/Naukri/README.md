@@ -35,22 +35,23 @@ This installs two per-user LaunchAgents: an 8:00 AM and login trigger, plus a sm
 
 ## Results and logs
 
-All local logs are in `~/Library/Logs/career-radar-naukri-smoke/`:
+All local run output is kept in `playwright/Naukri/test-results/`:
 
-| File | Purpose | Retention |
-|---|---|---|
-| `run-history.log` | One readable line per completed attempt: time, trigger, pass/fail, duration. No credentials. | Permanent |
-| `run-YYYYMMDD-*.log` | Detailed Playwright output for one attempt. | 7 days |
-| `wake-monitor-YYYYMMDD.log` | Listener start and each macOS wake notification. | 7 days |
-| `scheduler-events-YYYYMMDD.log` | Duplicate/overlap triggers that were skipped. | 7 days |
+| File | Meaning |
+|---|---|
+| `run-history.log` | Permanent, append-only one-line history: timestamp, trigger, result, and duration. |
+| `run-summary.json` | Latest local attempt only: status, trigger, start/end time, duration, and exit code. It is overwritten each run. |
+| `run-YYYYMMDD-*.log` | Detailed output for each local run (7 days). |
+| `scheduler-events-*.log`, `wake-monitor-*.log` | Scheduler skips and macOS wake-listener events. |
+| `playwright-output/` | Playwright's disposable output directory, including `.last-run.json` and any test artifacts. It is separate so Playwright can clear it without deleting the permanent logs. |
 
-Read the permanent history:
+`run-history.log` is the permanent record; `run-summary.json` is a convenient machine-readable view of only the latest attempt. Playwright's `.last-run.json` is internal runner state used by Playwright features such as rerunning failed tests; it is not the run history.
 
 ```bash
-cat ~/Library/Logs/career-radar-naukri-smoke/run-history.log
+cat playwright/Naukri/test-results/run-history.log
 ```
 
-Logs are owner-only. The local runner disables Playwright reports, screenshots, traces, and video.
+All these files are local and ignored by Git. Run logs are owner-only; the local runner disables Playwright reports, screenshots, traces, and video.
 
 ## What runs and how
 
@@ -62,7 +63,7 @@ Logs are owner-only. The local runner disables Playwright reports, screenshots, 
 ## Verify the triggers
 
 1. Run `--status`; both agents should say **loaded**.
-2. To check lid wake, put the Mac to sleep, wait, then open the lid. Look for `System wake detected` in the dated wake-monitor log and a `trigger=lid-wake` line in `run-history.log`.
+2. To check lid wake, put the Mac to sleep, wait, then open the lid. Look for `System wake detected` in `wake-monitor-*.log` and a `trigger=lid-wake` line in `run-history.log`.
 3. To check user login, log out of macOS and sign back in; the run history should show `trigger=launchd`.
 
 The 8:00 AM event is automatic. A Mac asleep at that time runs the missed event after waking. A real sleep/lid-open cycle is the one hardware check that cannot be verified without putting this Mac to sleep.

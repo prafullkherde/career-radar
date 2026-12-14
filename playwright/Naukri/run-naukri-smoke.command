@@ -9,7 +9,9 @@ LABEL="com.career-radar.naukri-smoke"
 WAKE_LABEL="com.career-radar.naukri-wake-monitor"
 PLIST_PATH="$HOME/Library/LaunchAgents/$LABEL.plist"
 WAKE_PLIST_PATH="$HOME/Library/LaunchAgents/$WAKE_LABEL.plist"
-LOG_DIR="${NAUKRI_LOG_DIR:-$HOME/Library/Logs/career-radar-naukri-smoke}"
+RESULTS_DIR="${NAUKRI_RESULTS_DIR:-$SCRIPT_DIR/test-results}"
+LOG_DIR="${NAUKRI_LOG_DIR:-$RESULTS_DIR}"
+LEGACY_LOG_DIR="$HOME/Library/Logs/career-radar-naukri-smoke"
 STATE_DIR="$HOME/Library/Application Support/Career Radar/Naukri Smoke Test"
 LOCK_DIR="$STATE_DIR/scheduled.lock"
 WAKE_MONITOR_BIN="$STATE_DIR/naukri-wake-monitor"
@@ -72,8 +74,76 @@ run_test() {
   npm test -- --trace off
 }
 
+write_run_summary() {
+  local status started_at finished_at duration exit_code summary_path temporary_summary
+  status="$1"
+  started_at="$2"
+  finished_at="$3"
+  duration="$4"
+  exit_code="$5"
+
+  mkdir -p "$RESULTS_DIR" || fail "Could not create the Playwright results directory."
+  summary_path="$RESULTS_DIR/run-summary.json"
+  temporary_summary="$summary_path.tmp.$$"
+  cat > "$temporary_summary" <<EOF
+{
+  "status": "$status",
+  "trigger": "$trigger",
+  "startedAt": "$started_at",
+  "finishedAt": $finished_at,
+  "durationSeconds": $duration,
+  "exitCode": $exit_code
+}
+EOF
+  chmod 600 "$temporary_summary" ||
+    fail "Could not secure the run summary."
+  mv -f "$temporary_summary" "$summary_path" ||
+    fail "Could not save the run summary."
+}
+
+append_run_history() {
+  local entry
+  entry="$1"
+  if [ "$LOG_DIR" = "$RESULTS_DIR" ]; then
+    printf '%s\n' "$entry" >> "$RESULTS_DIR/run-history.log" ||
+      fail "Could not append to the run history."
+    chmod 600 "$RESULTS_DIR/run-history.log" ||
+      fail "Could not secure the run history."
+  else
+    if [ ! -e "$RESULTS_DIR/run-history.log" ] && [ -f "$LOG_DIR/run-history.log" ]; then
+      cat "$LOG_DIR/run-history.log" > "$RESULTS_DIR/run-history.log" ||
+        fail "Could not initialize the Playwright run history."
+    fi
+    printf '%s\n' "$entry" >> "$RESULTS_DIR/run-history.log" ||
+      fail "Could not append to the Playwright run history."
+    printf '%s\n' "$entry" >> "$LOG_DIR/run-history.log" ||
+      fail "Could not append to the Naukri run history."
+    chmod 600 "$RESULTS_DIR/run-history.log" "$LOG_DIR/run-history.log" ||
+      fail "Could not secure the Naukri run histories."
+  fi
+}
+
+copy_legacy_logs() {
+  [ "$RESULTS_DIR" = "$LEGACY_LOG_DIR" ] && return 0
+  [ -d "$LEGACY_LOG_DIR" ] || return 0
+  mkdir -p "$RESULTS_DIR" || fail "Could not create the Playwright results directory."
+  find "$LEGACY_LOG_DIR" -maxdepth 1 -type f \
+    \( -name 'run-[0-9]*.log' -o -name 'run-history.log' \
+      -o -name 'wake-monitor-*.log' -o -name 'scheduler-events-*.log' \
+      -o -name 'standard-out.log' -o -name 'standard-error.log' \
+      -o -name 'wake-monitor-stdout.log' -o -name 'wake-monitor-stderr.log' \) \
+    -exec cp -n {} "$RESULTS_DIR/" \; ||
+    fail "Could not copy existing local logs into the Playwright results directory."
+  find "$RESULTS_DIR" -maxdepth 1 -type f \
+    \( -name 'run-[0-9]*.log' -o -name 'run-history.log' \
+      -o -name 'wake-monitor-*.log' -o -name 'scheduler-events-*.log' \
+      -o -name 'standard-out.log' -o -name 'standard-error.log' \
+      -o -name 'wake-monitor-stdout.log' -o -name 'wake-monitor-stderr.log' \) \
+    -exec chmod 600 {} \;
+}
+
 run_test_logged() {
-  local trigger run_mode started_at started_epoch run_log result finished_at duration run_count
+  local trigger run_mode started_at started_epoch run_log result finished_at duration run_count history_entry
   mkdir -p "$LOG_DIR" || fail "Could not create the Naukri log directory."
   chmod 700 "$LOG_DIR" || fail "Could not secure the Naukri log directory."
 
@@ -81,10 +151,12 @@ run_test_logged() {
   started_epoch="$(date '+%s')"
   trigger="$1"
   run_mode="$2"
+  copy_legacy_logs
   prune_logs
   run_log="$LOG_DIR/run-$(date '+%Y%m%d-%H%M%S')-$$.log"
   printf 'RUN START | %s | trigger=%s | log=%s\n' \
     "$started_at" "$trigger" "$run_log" | tee -a "$run_log"
+  write_run_summary "running" "$started_at" null null null
 
   if [ "$trigger" = "manual" ]; then
     run_test "$run_mode" 2>&1 | tee -a "$run_log"
@@ -95,20 +167,21 @@ run_test_logged() {
 
   finished_at="$(date '+%Y-%m-%dT%H:%M:%S%z')"
   duration=$(( $(date '+%s') - started_epoch ))
+  finished_at_json="\"$finished_at\""
   run_count="$(find "$LOG_DIR" -type f -name 'run-[0-9]*.log' | wc -l | tr -d '[:space:]')"
   if [ "$result" -eq 0 ]; then
+    write_run_summary "passed" "$started_at" "$finished_at_json" "$duration" "$result"
     printf 'RUN END | %s | result=passed | exit=%s | duration_seconds=%s | run_count=%s\n' \
       "$finished_at" "$result" "$duration" "$run_count" | tee -a "$run_log"
-    printf '%s | trigger=%s | result=passed | duration_seconds=%s\n' \
-      "$finished_at" "$trigger" "$duration" >> "$LOG_DIR/run-history.log"
+    history_entry="$finished_at | trigger=$trigger | result=passed | duration_seconds=$duration"
   else
+    write_run_summary "failed" "$started_at" "$finished_at_json" "$duration" "$result"
     printf 'RUN END | %s | result=failed | exit=%s | duration_seconds=%s | run_count=%s\n' \
       "$finished_at" "$result" "$duration" "$run_count" | tee -a "$run_log"
-    printf '%s | trigger=%s | result=failed | exit=%s | duration_seconds=%s\n' \
-      "$finished_at" "$trigger" "$result" "$duration" >> "$LOG_DIR/run-history.log"
+    history_entry="$finished_at | trigger=$trigger | result=failed | exit=$result | duration_seconds=$duration"
   fi
 
-  # Summary history is intentionally permanent; detailed output is rotated separately.
+  append_run_history "$history_entry"
   chmod 600 "$run_log" "$LOG_DIR/run-history.log" ||
     fail "Could not secure the Naukri run logs."
   return "$result"
@@ -185,6 +258,7 @@ install_schedule() {
   swiftc_path="$(command -v swiftc)" ||
     fail "Swift/Xcode Command Line Tools are required to install lid-wake detection."
   validate_credentials
+  copy_legacy_logs
 
   mkdir -p "$(dirname "$PLIST_PATH")" "$LOG_DIR" "$STATE_DIR" ||
     fail "Could not create LaunchAgent or log directories."
@@ -375,6 +449,7 @@ case "${1:-}" in
     uninstall_schedule
     ;;
   --status)
+    copy_legacy_logs
     if launchctl print "gui/$(id -u)/$LABEL" >/dev/null 2>&1; then
       printf 'Naukri LaunchAgent is loaded: %s\n' "$PLIST_PATH"
     else

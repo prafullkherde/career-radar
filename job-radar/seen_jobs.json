@@ -6206,5 +6206,61 @@
     "gap": "Not a UI/Angular position",
     "first_seen": "2026-12-14",
     "suppress_until": "2026-12-28"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/backblaze-external-website-solutions-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Backblaze External Website: Solutions Engineer",
+    "score": 0,
+    "why": "The role is a Solutions Engineer for an external website with no explicit Angular or TypeScript requirement and unclear frontend focus.",
+    "gap": "Lack of Angular/TypeScript requirement",
+    "first_seen": "2026-12-15",
+    "suppress_until": "2026-12-29"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/go1-australia-finance-systems-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Go1 Australia: Finance Systems Engineer",
+    "score": 0,
+    "why": "Finance Systems Engineer is a backend\u2011focused position with no mention of frontend technologies.",
+    "gap": "Pure backend focus",
+    "first_seen": "2026-12-15",
+    "suppress_until": "2026-12-29"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/mozilla-staff-software-engineer-os-integration?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Mozilla: Staff Software Engineer, OS Integration",
+    "score": 0,
+    "why": "Staff Software Engineer, OS Integration at Mozilla targets low\u2011level system work, not UI development.",
+    "gap": "No frontend responsibilities",
+    "first_seen": "2026-12-15",
+    "suppress_until": "2026-12-29"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/armada-ai-factory-customer-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Armada: AI Factory Customer Engineer",
+    "score": 0,
+    "why": "AI Factory Customer Engineer is centered on AI/ML integration rather than UI/Angular work.",
+    "gap": "No Angular/TypeScript relevance",
+    "first_seen": "2026-12-15",
+    "suppress_until": "2026-12-29"
+  },
+  "WN::https://www.workingnomads.com/job/go/2100640/": {
+    "title": "Infrastructure Security Engineer @ lemon.io",
+    "score": 0,
+    "why": "Infrastructure Security Engineer is a security\u2011focused role with no frontend component.",
+    "gap": "Pure security/backend focus",
+    "first_seen": "2026-12-15",
+    "suppress_until": "2026-12-29"
+  },
+  "WN::https://www.workingnomads.com/job/go/2099805/": {
+    "title": "Senior React Full-stack Developer @ lemon.io",
+    "score": 60,
+    "why": "Senior React Full\u2011stack Developer explicitly requires React (no Angular/TS), so the candidate is capped at 60 per the rules.",
+    "gap": "React\u2011only stack (no Angular/TS)",
+    "first_seen": "2026-12-15",
+    "suppress_until": "2026-12-29"
+  },
+  "WN::https://www.workingnomads.com/job/go/2097825/": {
+    "title": "Senior Magento Developer @ lemon.io",
+    "score": 0,
+    "why": "Senior Magento Developer involves PHP/e\u2011commerce work and does not call for Angular or TypeScript.",
+    "gap": "No Angular/TypeScript requirement",
+    "first_seen": "2026-12-15",
+    "suppress_until": "2026-12-29"
   }
 }

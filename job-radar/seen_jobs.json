@@ -6262,5 +6262,29 @@
     "gap": "No Angular/TypeScript requirement",
     "first_seen": "2026-12-15",
     "suppress_until": "2026-12-29"
+  },
+  "WN::https://www.workingnomads.com/job/go/2101778/": {
+    "title": "Protocol Review Specialist @ Sun Coast Sciences",
+    "score": 0,
+    "why": "The role is a Protocol Review Specialist, which is not a UI/Angular development position and does not match the candidate\u2019s technical stack.",
+    "gap": "No Angular/TypeScript focus",
+    "first_seen": "2026-12-16",
+    "suppress_until": "2026-12-30"
+  },
+  "WN::https://www.workingnomads.com/job/go/2101776/": {
+    "title": "Appointment Setting Representative @ Sun Coast Sciences",
+    "score": 0,
+    "why": "The Appointment Setting Representative role is a sales/administrative position unrelated to frontend architecture or the candidate\u2019s expertise.",
+    "gap": "No Angular/TypeScript focus",
+    "first_seen": "2026-12-16",
+    "suppress_until": "2026-12-30"
+  },
+  "WN::https://www.workingnomads.com/job/go/2101774/": {
+    "title": "Phone Sales Recovery Agent @ Sun Coast Sciences",
+    "score": 0,
+    "why": "The Phone Sales Recovery Agent position is a pure sales role with no relevance to UI development or the candidate\u2019s skill set.",
+    "gap": "No Angular/TypeScript focus",
+    "first_seen": "2026-12-16",
+    "suppress_until": "2026-12-30"
   }
 }

@@ -5448,12 +5448,12 @@
     "suppress_until": "2026-12-16"
   },
   "WN::https://www.workingnomads.com/job/go/2065529/": {
-    "title": "Personalized Internet Assessor - Spanish Speaker in US @ TELUS Digital",
+    "title": "Personalized Internet Assessor - Spanish Speaker in ES @ TELUS Digital",
     "score": 0,
-    "why": "The Personalized Internet Assessor \u2013 Spanish Speaker role is similarly a content\u2011assessment position, unrelated to UI engineering.",
-    "gap": "Not a development role",
-    "first_seen": "2026-12-02",
-    "suppress_until": "2026-12-16"
+    "why": "The Personalized Internet Assessor role is a non\u2011technical, language\u2011focused position with no indication of UI development or Angular/TypeScript work.",
+    "gap": "No Angular/TypeScript focus",
+    "first_seen": "2026-12-17",
+    "suppress_until": "2026-12-31"
   },
   "WWR::https://weworkremotely.com/remote-jobs/wevote-newsletter-team-co-lead": {
     "title": "WeVote: Newsletter Team Co-Lead",
@@ -6286,5 +6286,21 @@
     "gap": "No Angular/TypeScript focus",
     "first_seen": "2026-12-16",
     "suppress_until": "2026-12-30"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/fin-director-solutions-engineering?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Fin: Director, Solutions Engineering",
+    "score": 0,
+    "why": "The role is a Director of Solutions Engineering with no explicit Angular/TypeScript requirement and appears to be a senior leadership position rather than a hands\u2011on UI development role.",
+    "gap": "No Angular/TypeScript focus",
+    "first_seen": "2026-12-17",
+    "suppress_until": "2026-12-31"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/lithic-senior-software-engineer-issuing?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Lithic: Senior Software Engineer, Issuing",
+    "score": 0,
+    "why": "The position is a Senior Software Engineer for \u201cIssuing\u201d at a payments company, likely backend\u2011centric and does not mention Angular or TypeScript.",
+    "gap": "No Angular/TypeScript focus",
+    "first_seen": "2026-12-17",
+    "suppress_until": "2026-12-31"
   }
 }

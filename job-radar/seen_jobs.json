@@ -6302,5 +6302,37 @@
     "gap": "No Angular/TypeScript focus",
     "first_seen": "2026-12-17",
     "suppress_until": "2026-12-31"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/collibra-senior-customer-support-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Collibra: Senior Customer Support Engineer",
+    "score": 0,
+    "why": "The role is a Senior Customer Support Engineer, which is a support/operations position and does not involve frontend development.",
+    "gap": "No Angular/TypeScript responsibilities",
+    "first_seen": "2026-12-18",
+    "suppress_until": "2027-01-01"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/airbnb-machine-learning-engineer-assistance-engineering?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Airbnb: Machine Learning Engineer, Assistance Engineering",
+    "score": 0,
+    "why": "The Machine Learning Engineer position focuses on AI/ML work, not on UI or frontend technologies.",
+    "gap": "No Angular/TypeScript responsibilities",
+    "first_seen": "2026-12-18",
+    "suppress_until": "2027-01-01"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/circleci-staff-software-engineer-delivery-engineering?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "CircleCI: Staff Software Engineer, Delivery Engineering",
+    "score": 0,
+    "why": "Staff Software Engineer, Delivery Engineering is a broad engineering role likely centered on delivery pipelines and backend systems, with no explicit frontend or Angular/TypeScript requirement.",
+    "gap": "No Angular/TypeScript responsibilities",
+    "first_seen": "2026-12-18",
+    "suppress_until": "2027-01-01"
+  },
+  "WN::https://www.workingnomads.com/job/go/2104337/": {
+    "title": "Relentlessly Curious Payments Operations Specialist @ YNAB",
+    "score": 0,
+    "why": "Payments Operations Specialist is an operations role, not a software development or UI architecture position.",
+    "gap": "No Angular/TypeScript responsibilities",
+    "first_seen": "2026-12-18",
+    "suppress_until": "2027-01-01"
   }
 }

@@ -6334,5 +6334,109 @@
     "gap": "No Angular/TypeScript responsibilities",
     "first_seen": "2026-12-18",
     "suppress_until": "2027-01-01"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/backblaze-external-website-manager-solutions-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Backblaze External Website: Manager, Solutions Engineer",
+    "score": 65,
+    "why": "The role is a Solutions Engineer manager for an external website, which is likely full\u2011stack but does not explicitly require Angular/TypeScript.",
+    "gap": "No explicit Angular/TypeScript focus",
+    "first_seen": "2026-12-19",
+    "suppress_until": "2027-01-02"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/oportun-senior-data-scientist-model-risk-management-r14365?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Oportun: Senior Data Scientist, Model Risk Management (R14365)",
+    "score": 0,
+    "why": "This is a Senior Data Scientist position focused on model risk management, a pure data/analytics role.",
+    "gap": "Not a frontend/UI role",
+    "first_seen": "2026-12-19",
+    "suppress_until": "2027-01-02"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/oportun-senior-data-scientist-r14369?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Oportun: Senior Data Scientist (R14369)",
+    "score": 0,
+    "why": "Senior Data Scientist role, unrelated to UI development.",
+    "gap": "Not a frontend/UI role",
+    "first_seen": "2026-12-19",
+    "suppress_until": "2027-01-02"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/bitwarden-senior-software-engineer-self-host-orchestration?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Bitwarden: Senior Software Engineer, Self-Host Orchestration",
+    "score": 0,
+    "why": "Senior Software Engineer for self\u2011host orchestration is primarily backend/DevOps\u2011oriented.",
+    "gap": "Not a frontend/UI role",
+    "first_seen": "2026-12-19",
+    "suppress_until": "2027-01-02"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/modern-health-staff-analytics-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Modern Health: Staff Analytics Engineer",
+    "score": 0,
+    "why": "Staff Analytics Engineer is an analytics\u2011focused engineering role, not UI.",
+    "gap": "Not a frontend/UI role",
+    "first_seen": "2026-12-19",
+    "suppress_until": "2027-01-02"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/ensono-senior-mainframe-systems-programmer-cics?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Ensono: Senior Mainframe Systems Programmer - CICS",
+    "score": 0,
+    "why": "Senior Mainframe Systems Programmer (CICS) is a mainframe backend position.",
+    "gap": "Not a frontend/UI role",
+    "first_seen": "2026-12-19",
+    "suppress_until": "2027-01-02"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/first-due-implementation-consultant-fire-prevention?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "First Due: Implementation Consultant, Fire Prevention",
+    "score": 0,
+    "why": "Implementation Consultant for fire prevention is a non\u2011technical consulting role.",
+    "gap": "Not a frontend/UI role",
+    "first_seen": "2026-12-19",
+    "suppress_until": "2027-01-02"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/fin-senior-manager-solutions-engineering?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Fin: Senior Manager, Solutions Engineering",
+    "score": 68,
+    "why": "Senior Manager, Solutions Engineering is a senior technical leadership role but does not call out Angular/TS specifically.",
+    "gap": "No explicit Angular/TypeScript requirement",
+    "first_seen": "2026-12-19",
+    "suppress_until": "2027-01-02"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/squarespace-senior-security-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Squarespace: Senior Security Engineer",
+    "score": 0,
+    "why": "Senior Security Engineer focuses on security engineering, not UI development.",
+    "gap": "Not a frontend/UI role",
+    "first_seen": "2026-12-19",
+    "suppress_until": "2027-01-02"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/postscript-senior-fullstack-engineer-customer-context?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Postscript: Senior Fullstack Engineer, Customer Context",
+    "score": 72,
+    "why": "Senior Fullstack Engineer likely works on both front\u2011 and back\u2011end, yet the posting does not specify Angular/TS.",
+    "gap": "No explicit Angular/TypeScript requirement",
+    "first_seen": "2026-12-19",
+    "suppress_until": "2027-01-02"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/mercury-engineering-manager-bank-accounts?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Mercury: Engineering Manager - Bank Accounts",
+    "score": 60,
+    "why": "Engineering Manager for bank accounts is a senior leadership role that may be backend\u2011heavy and lacks UI specificity.",
+    "gap": "Not UI\u2011focused (no Angular/TS mention)",
+    "first_seen": "2026-12-19",
+    "suppress_until": "2027-01-02"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/twilio-architect?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Twilio: Architect",
+    "score": 70,
+    "why": "Architect role at Twilio is a senior technical position without a clear Angular/TS focus.",
+    "gap": "No explicit Angular/TypeScript requirement",
+    "first_seen": "2026-12-19",
+    "suppress_until": "2027-01-02"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/bybit-client-services-analyst-swedish?utm_source=rss&utm_medium=feed&utm_campaign=remote-front-end-programming-jobs": {
+    "title": "Bybit: Client Services Analyst - Swedish",
+    "score": 0,
+    "why": "Client Services Analyst (Swedish) is a non\u2011technical, client\u2011facing role.",
+    "gap": "Not a frontend/UI role",
+    "first_seen": "2026-12-19",
+    "suppress_until": "2027-01-02"
   }
 }

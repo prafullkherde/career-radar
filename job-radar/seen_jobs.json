@@ -6438,5 +6438,149 @@
     "gap": "Not a frontend/UI role",
     "first_seen": "2026-12-19",
     "suppress_until": "2027-01-02"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/beyondtrust-principal-software-security-architect?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "BeyondTrust: Principal Software Security Architect",
+    "score": 0,
+    "why": "The role is a Principal Software Security Architect, focused on security architecture rather than UI development.",
+    "gap": "None",
+    "first_seen": "2026-12-20",
+    "suppress_until": "2027-01-03"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/oscar-health-senior-manager-network-medical-economics?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Oscar Health: Senior Manager, Network Medical Economics",
+    "score": 0,
+    "why": "This senior manager position is in medical economics, not related to frontend or UI work.",
+    "gap": "None",
+    "first_seen": "2026-12-20",
+    "suppress_until": "2027-01-03"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/salesloft-senior-commercial-account-manager?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Salesloft: Senior Commercial Account Manager",
+    "score": 0,
+    "why": "The Senior Commercial Account Manager role is a sales position with no technical UI responsibilities.",
+    "gap": "None",
+    "first_seen": "2026-12-20",
+    "suppress_until": "2027-01-03"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/wrike-senior-product-builder-talent-pool?utm_source=rss&utm_medium=feed&utm_campaign=remote-front-end-programming-jobs": {
+    "title": "Wrike: Senior Product Builder - Talent Pool",
+    "score": 70,
+    "why": "The Senior Product Builder role is a generic product\u2011building position that likely involves frontend work but does not specify Angular/TypeScript.",
+    "gap": "No explicit Angular/TypeScript requirement (candidate may need to adapt to unspecified tech stack).",
+    "first_seen": "2026-12-20",
+    "suppress_until": "2027-01-03"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/ritual-growth-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Ritual: Growth Engineer",
+    "score": 65,
+    "why": "Growth Engineer is a broad engineering role focused on growth initiatives, not explicitly a frontend position.",
+    "gap": "Lack of explicit frontend/Angular focus (candidate may need to prove growth\u2011engineer relevance).",
+    "first_seen": "2026-12-20",
+    "suppress_until": "2027-01-03"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/ritual-frontend-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Ritual: Frontend Engineer",
+    "score": 75,
+    "why": "Frontend Engineer is a generic frontend role, qualifying the candidate for the maximum score under the \u201cgeneric frontend\u201d cap.",
+    "gap": "None",
+    "first_seen": "2026-12-20",
+    "suppress_until": "2027-01-03"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/smartsheet-software-engineer-ii-full-stack-remote-eligible?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Smartsheet: Software Engineer II - Full Stack (Remote Eligible)",
+    "score": 0,
+    "why": "Software Engineer II \u2013 Full Stack is a mid\u2011level position, and the candidate\u2019s senior\u2011level experience exceeds the expected junior/mid level.",
+    "gap": "None",
+    "first_seen": "2026-12-20",
+    "suppress_until": "2027-01-03"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/cockroach-labs-member-of-technical-staff-storage?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Cockroach Labs: Member of Technical Staff (Storage)",
+    "score": 0,
+    "why": "Member of Technical Staff (Storage) is a backend\u2011focused storage engineering role with no UI component.",
+    "gap": "None",
+    "first_seen": "2026-12-20",
+    "suppress_until": "2027-01-03"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/airbnb-senior-data-scientist-people-analytics-research?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Airbnb: Senior Data Scientist, People Analytics & Research",
+    "score": 0,
+    "why": "Senior Data Scientist, People Analytics & Research is a data\u2011science role, not a UI/frontend position.",
+    "gap": "None",
+    "first_seen": "2026-12-20",
+    "suppress_until": "2027-01-03"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/elation-health-principal-key-accounts?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Elation Health: Principal, Key Accounts",
+    "score": 0,
+    "why": "Principal, Key Accounts is a sales/account\u2011management role, unrelated to UI development.",
+    "gap": "None",
+    "first_seen": "2026-12-20",
+    "suppress_until": "2027-01-03"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/tebra-staff-software-engineer-ai-engineering?utm_source=rss&utm_medium=feed&utm_campaign=remote-back-end-programming-jobs": {
+    "title": "Tebra: Staff Software Engineer, AI Engineering",
+    "score": 0,
+    "why": "Staff Software Engineer, AI Engineering is an AI\u2011focused engineering role, not a frontend/UI position.",
+    "gap": "None",
+    "first_seen": "2026-12-20",
+    "suppress_until": "2027-01-03"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/bybit-country-manager?utm_source=rss&utm_medium=feed&utm_campaign=remote-front-end-programming-jobs": {
+    "title": "Bybit: Country Manager",
+    "score": 0,
+    "why": "Country Manager is a regional leadership role with no technical UI responsibilities.",
+    "gap": "None",
+    "first_seen": "2026-12-20",
+    "suppress_until": "2027-01-03"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/affirm-affirm-bank-strategic-finance-lead?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Affirm: Affirm Bank Strategic Finance Lead",
+    "score": 0,
+    "why": "Strategic Finance Lead is a finance\u2011focused leadership role, not related to UI/frontend work.",
+    "gap": "None",
+    "first_seen": "2026-12-20",
+    "suppress_until": "2027-01-03"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/ritual-ecosystem-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Ritual: Ecosystem Engineer",
+    "score": 0,
+    "why": "Ecosystem Engineer is a broad engineering role without a clear frontend or Angular focus.",
+    "gap": "None",
+    "first_seen": "2026-12-20",
+    "suppress_until": "2027-01-03"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/planetscale-compliance-program-manager?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "PlanetScale: Compliance Program Manager",
+    "score": 0,
+    "why": "Compliance Program Manager is a compliance\u2011focused managerial role, not a UI development position.",
+    "gap": "None",
+    "first_seen": "2026-12-20",
+    "suppress_until": "2027-01-03"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/sitecare-wordpress-developer-1?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "SiteCare: WordPress Developer",
+    "score": 45,
+    "why": "WordPress Developer is a frontend role but centered on WordPress, a technology the candidate does not list.",
+    "gap": "Lack of WordPress experience",
+    "first_seen": "2026-12-20",
+    "suppress_until": "2027-01-03"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/siemens-global-deal-enablement-architect?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Siemens: Global Deal Enablement Architect",
+    "score": 0,
+    "why": "Global Deal Enablement Architect is an enterprise\u2011level solution architecture role, not a UI/frontend position.",
+    "gap": "None",
+    "first_seen": "2026-12-20",
+    "suppress_until": "2027-01-03"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/freestar-engineering-manager-player-coach?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Freestar: Engineering Manager (Player-Coach)",
+    "score": 0,
+    "why": "Engineering Manager (Player\u2011Coach) is a managerial engineering role without a specified frontend stack, and senior\u2011level UI expertise alone does not guarantee fit.",
+    "gap": "No explicit frontend/Angular focus.",
+    "first_seen": "2026-12-20",
+    "suppress_until": "2027-01-03"
   }
 }

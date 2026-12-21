@@ -1194,10 +1194,10 @@
   "RemoteOK::1135269": {
     "title": "Front End Developer @ Acro Commerce",
     "score": 72,
-    "why": "The candidate\u2019s 17+\u202fyears of Angular/TypeScript experience align with a Front End Developer role, but the posting does not explicitly require Angular.",
-    "gap": "Explicit Angular/TypeScript requirement not stated",
-    "first_seen": "2026-12-06",
-    "suppress_until": "2026-12-20"
+    "why": "The position is a generic Front End Developer role, which matches the candidate\u2019s senior UI experience but does not explicitly require Angular/TypeScript.",
+    "gap": "No explicit Angular/TypeScript requirement (capped at 75)",
+    "first_seen": "2026-12-21",
+    "suppress_until": "2027-01-04"
   },
   "WN::https://www.workingnomads.com/job/go/1746261/": {
     "title": "Account Manager, Creative Operations @ Storm Ideas",
@@ -5186,10 +5186,10 @@
   "RemoteOK::1137835": {
     "title": "Technical Lead Norm Compliance @ Norm",
     "score": 0,
-    "why": "The role is a Technical Lead for compliance and does not specify frontend work or Angular/TypeScript.",
-    "gap": "None",
-    "first_seen": "2026-12-06",
-    "suppress_until": "2026-12-20"
+    "why": "The role is a Technical Lead for compliance, not a UI or frontend position.",
+    "gap": "Pure compliance focus (no UI/Frontend work)",
+    "first_seen": "2026-12-21",
+    "suppress_until": "2027-01-04"
   },
   "WWR::https://weworkremotely.com/remote-jobs/custom-mechanical-solutions-quality-and-reliability-engineer": {
     "title": "Custom Mechanical Solutions: Quality and Reliability Engineer",
@@ -6582,5 +6582,165 @@
     "gap": "No explicit frontend/Angular focus.",
     "first_seen": "2026-12-20",
     "suppress_until": "2027-01-03"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/doximity-senior-software-engineer-data-platform?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Doximity: Senior Software Engineer, Data Platform",
+    "score": 0,
+    "why": "Senior Software Engineer, Data Platform is a backend\u2011focused data role, not a UI position.",
+    "gap": "Pure backend/data platform focus",
+    "first_seen": "2026-12-21",
+    "suppress_until": "2027-01-04"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/smartsheet-sr-software-engineer-i-remote-eligible?utm_source=rss&utm_medium=feed&utm_campaign=remote-front-end-programming-jobs": {
+    "title": "Smartsheet: Sr. Software Engineer I (Remote Eligible)",
+    "score": 0,
+    "why": "Sr. Software Engineer I is a generic engineering role with no clear frontend focus; likely backend\u2011heavy.",
+    "gap": "No explicit frontend/Angular requirement",
+    "first_seen": "2026-12-21",
+    "suppress_until": "2027-01-04"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/ritual-smart-contract-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Ritual: Smart Contract Engineer",
+    "score": 0,
+    "why": "Smart Contract Engineer is a blockchain\u2011focused engineering role, unrelated to UI/Frontend.",
+    "gap": "Pure blockchain/contract development focus",
+    "first_seen": "2026-12-21",
+    "suppress_until": "2027-01-04"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/reddit-engineering-manager-ads-product-catalogs?utm_source=rss&utm_medium=feed&utm_campaign=remote-back-end-programming-jobs": {
+    "title": "Reddit: Engineering Manager, Ads Product Catalogs",
+    "score": 0,
+    "why": "Engineering Manager, Ads Product Catalogs is a product\u2011management/engineering leadership role centered on ads infrastructure, not UI.",
+    "gap": "Not a UI/Frontend position",
+    "first_seen": "2026-12-21",
+    "suppress_until": "2027-01-04"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/okx-compliance-analyst-senior-compliance-analyst-special-investigations?utm_source=rss&utm_medium=feed&utm_campaign=remote-front-end-programming-jobs": {
+    "title": "OKX: Compliance Analyst / Senior Compliance Analyst (Special Investigations)",
+    "score": 0,
+    "why": "Compliance Analyst / Senior Compliance Analyst is a compliance role, not a development position.",
+    "gap": "Pure compliance focus",
+    "first_seen": "2026-12-21",
+    "suppress_until": "2027-01-04"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/coinbase-compliance-international-investigations-associate?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Coinbase: Compliance, International Investigations Associate",
+    "score": 0,
+    "why": "Compliance, International Investigations Associate is a compliance/legal role, not a UI/Frontend job.",
+    "gap": "Pure compliance focus",
+    "first_seen": "2026-12-21",
+    "suppress_until": "2027-01-04"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/general-dynamics-information-technology-servicenow-developer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "General Dynamics Information Technology: ServiceNow Developer",
+    "score": 0,
+    "why": "ServiceNow Developer works on the ServiceNow platform, which does not align with the candidate\u2019s Angular expertise.",
+    "gap": "Platform\u2011specific (ServiceNow) development, not Angular/TS",
+    "first_seen": "2026-12-21",
+    "suppress_until": "2027-01-04"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/oddball-data-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Oddball: Data Engineer",
+    "score": 0,
+    "why": "Data Engineer is a data\u2011pipeline/backend role, unrelated to UI/Frontend.",
+    "gap": "Pure data engineering focus",
+    "first_seen": "2026-12-21",
+    "suppress_until": "2027-01-04"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/oddball-senior-integration-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Oddball: Senior Integration Engineer",
+    "score": 0,
+    "why": "Senior Integration Engineer focuses on system integration, not UI development.",
+    "gap": "Integration\u2011centric, not UI/Frontend",
+    "first_seen": "2026-12-21",
+    "suppress_until": "2027-01-04"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/oddball-integration-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Oddball: Integration Engineer",
+    "score": 0,
+    "why": "Integration Engineer is an integration\u2011focused role, not a UI/Frontend position.",
+    "gap": "Integration\u2011centric, not UI/Frontend",
+    "first_seen": "2026-12-21",
+    "suppress_until": "2027-01-04"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/celonis-applied-ai-value-consultant?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Celonis: Applied AI Value Consultant",
+    "score": 0,
+    "why": "Applied AI Value Consultant is a consulting role centered on AI, not software development.",
+    "gap": "Non\u2011technical consulting focus",
+    "first_seen": "2026-12-21",
+    "suppress_until": "2027-01-04"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/coinbase-communications-generalist?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Coinbase: Communications Generalist",
+    "score": 0,
+    "why": "Communications Generalist is a communications/marketing role, not a development position.",
+    "gap": "Non\u2011technical communications focus",
+    "first_seen": "2026-12-21",
+    "suppress_until": "2027-01-04"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/okx-associate-general-counsel?utm_source=rss&utm_medium=feed&utm_campaign=remote-front-end-programming-jobs": {
+    "title": "OKX: Associate General Counsel",
+    "score": 0,
+    "why": "Associate General Counsel is a legal role, unrelated to UI/Frontend engineering.",
+    "gap": "Legal focus, not technical",
+    "first_seen": "2026-12-21",
+    "suppress_until": "2027-01-04"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/okx-affiliate-manager?utm_source=rss&utm_medium=feed&utm_campaign=remote-front-end-programming-jobs": {
+    "title": "OKX: Affiliate Manager",
+    "score": 0,
+    "why": "Affiliate Manager is a partnership/marketing role, not a software development position.",
+    "gap": "Non\u2011technical marketing focus",
+    "first_seen": "2026-12-21",
+    "suppress_until": "2027-01-04"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/circleci-staff-software-engineer-on-prem?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "CircleCI: Staff Software Engineer, On-Prem",
+    "score": 0,
+    "why": "Staff Software Engineer, On\u2011Prem is a generic engineering role likely centered on infrastructure/backend, with no explicit frontend requirement.",
+    "gap": "No explicit UI/Frontend focus (likely backend)",
+    "first_seen": "2026-12-21",
+    "suppress_until": "2027-01-04"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/coinbase-associate-manager-sox-and-internal-controls?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Coinbase: Associate Manager, SOX and Internal Controls",
+    "score": 0,
+    "why": "Associate Manager, SOX and Internal Controls is an internal audit/compliance role, not a UI/Frontend job.",
+    "gap": "Pure compliance/audit focus",
+    "first_seen": "2026-12-21",
+    "suppress_until": "2027-01-04"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/airbnb-senior-manager-technical-brand-content?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Airbnb: Senior Manager, Technical Brand & Content",
+    "score": 0,
+    "why": "Senior Manager, Technical Brand & Content is a brand/content leadership role, not a software development position.",
+    "gap": "Non\u2011technical brand/content focus",
+    "first_seen": "2026-12-21",
+    "suppress_until": "2027-01-04"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/tailscale-billing-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Tailscale: Billing Engineer",
+    "score": 0,
+    "why": "Billing Engineer is a finance\u2011systems engineering role, not a UI/Frontend position.",
+    "gap": "Billing\u2011systems focus, not UI/Frontend",
+    "first_seen": "2026-12-21",
+    "suppress_until": "2027-01-04"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/ritual-machine-learning-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Ritual: Machine Learning Engineer",
+    "score": 0,
+    "why": "Machine Learning Engineer is an AI/ML engineering role, not a UI/Frontend job.",
+    "gap": "Pure ML focus, no UI/Frontend requirement",
+    "first_seen": "2026-12-21",
+    "suppress_until": "2027-01-04"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/instacart-deal-desk-specialist?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Instacart: Deal Desk Specialist",
+    "score": 0,
+    "why": "Deal Desk Specialist is a sales/operations role, not a software development position.",
+    "gap": "Non\u2011technical sales/operations focus",
+    "first_seen": "2026-12-21",
+    "suppress_until": "2027-01-04"
   }
 }

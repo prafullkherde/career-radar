@@ -6862,5 +6862,149 @@
     "gap": "",
     "first_seen": "2026-12-22",
     "suppress_until": "2027-01-05"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/proxify-ab-senior-fullstack-developer-react-js-node-js-6?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Proxify AB: Senior Fullstack Developer (React.js / Node.js)",
+    "score": 60,
+    "why": "The role is a Senior Fullstack Developer focused on React.js/Node.js, which does not match the candidate\u2019s Angular/TypeScript expertise.",
+    "gap": "Angular/TypeScript experience not utilized",
+    "first_seen": "2026-12-23",
+    "suppress_until": "2027-01-06"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/cambridge-information-group-inc-front-end-developer?utm_source=rss&utm_medium=feed&utm_campaign=remote-front-end-programming-jobs": {
+    "title": "Cambridge Information Group Inc: Front-End Developer",
+    "score": 75,
+    "why": "The Front\u2011End Developer position is generic without specifying a stack, so the candidate\u2019s senior Angular/TypeScript background is relevant but not explicitly required.",
+    "gap": "Unspecified front\u2011end technology stack",
+    "first_seen": "2026-12-23",
+    "suppress_until": "2027-01-06"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/okx-head-of-compliance-mlro-nigeria?utm_source=rss&utm_medium=feed&utm_campaign=remote-front-end-programming-jobs": {
+    "title": "OKX: Head of Compliance & MLRO - Nigeria",
+    "score": 0,
+    "why": "This is a Head of Compliance & MLRO role, not a software development position.",
+    "gap": "Non\u2011technical, compliance focus",
+    "first_seen": "2026-12-23",
+    "suppress_until": "2027-01-06"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/mercury-litigation-paralegal?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Mercury: Litigation Paralegal",
+    "score": 0,
+    "why": "Litigation Paralegal is a legal role unrelated to UI/frontend development.",
+    "gap": "Non\u2011technical, legal focus",
+    "first_seen": "2026-12-23",
+    "suppress_until": "2027-01-06"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/ritual-validator-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Ritual: Validator Engineer",
+    "score": 0,
+    "why": "Validator Engineer is a specialized engineering role likely centered on blockchain/security, not UI/Angular work.",
+    "gap": "Domain mismatch (blockchain/security)",
+    "first_seen": "2026-12-23",
+    "suppress_until": "2027-01-06"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/beyondtrust-software-development-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "BeyondTrust: Software Development Engineer",
+    "score": 0,
+    "why": "Software Development Engineer is a generic engineering title with no explicit front\u2011end or Angular requirement.",
+    "gap": "Unclear front\u2011end focus; likely backend",
+    "first_seen": "2026-12-23",
+    "suppress_until": "2027-01-06"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/pinterest-principal-engineer-big-data-platform?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Pinterest: Principal Engineer, Big Data Platform",
+    "score": 0,
+    "why": "Principal Engineer, Big Data Platform is a data\u2011engineer role, not a UI/Angular position.",
+    "gap": "Backend/data focus",
+    "first_seen": "2026-12-23",
+    "suppress_until": "2027-01-06"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/pinterest-principal-engineer-ai-platform?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Pinterest: Principal Engineer, AI Platform",
+    "score": 0,
+    "why": "Principal Engineer, AI Platform is centered on AI infrastructure, not front\u2011end development.",
+    "gap": "Backend/AI focus",
+    "first_seen": "2026-12-23",
+    "suppress_until": "2027-01-06"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/ritual-tee-specialist?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Ritual: TEE Specialist",
+    "score": 0,
+    "why": "TEE Specialist is a security\u2011hardware role, unrelated to UI architecture.",
+    "gap": "Security hardware specialization",
+    "first_seen": "2026-12-23",
+    "suppress_until": "2027-01-06"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/ritual-software-engineer-intern?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Ritual: Software Engineer Intern",
+    "score": 0,
+    "why": "Software Engineer Intern is a junior position (<7\u202fyears experience) and thus excluded.",
+    "gap": "Junior level",
+    "first_seen": "2026-12-23",
+    "suppress_until": "2027-01-06"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/twilio-devops-engineer-observability?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Twilio: DevOps Engineer (Observability)",
+    "score": 0,
+    "why": "DevOps Engineer (Observability) is a DevOps role, not a front\u2011end/UI position.",
+    "gap": "DevOps focus",
+    "first_seen": "2026-12-23",
+    "suppress_until": "2027-01-06"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/datadog-senior-sales-engineer-ai-accounts?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Datadog: Senior Sales Engineer - AI Accounts",
+    "score": 0,
+    "why": "Senior Sales Engineer \u2013 AI Accounts is a sales engineering role, not a development role.",
+    "gap": "Sales engineering focus",
+    "first_seen": "2026-12-23",
+    "suppress_until": "2027-01-06"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/zoominfo-technologies-llc-senior-employment-counsel?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "ZoomInfo Technologies LLC: Senior Employment Counsel",
+    "score": 0,
+    "why": "Senior Employment Counsel is a legal position, not a technical UI role.",
+    "gap": "Legal focus",
+    "first_seen": "2026-12-23",
+    "suppress_until": "2027-01-06"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/perdoceo-education-corporation-adjunct-instructor-cybersecurity-ctu-online?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Perdoceo Education Corporation: Adjunct Instructor- Cybersecurity- CTU Online",
+    "score": 0,
+    "why": "Adjunct Instructor \u2013 Cybersecurity is an instructional role, not a UI development position.",
+    "gap": "Teaching/cybersecurity focus",
+    "first_seen": "2026-12-23",
+    "suppress_until": "2027-01-06"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/perdoceo-education-corporation-adjunct-instructor-artificial-intelligence-ctu-online?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Perdoceo Education Corporation: Adjunct Instructor- Artificial Intelligence- CTU Online",
+    "score": 0,
+    "why": "Adjunct Instructor \u2013 Artificial Intelligence is a teaching role unrelated to UI architecture.",
+    "gap": "Teaching/AI focus",
+    "first_seen": "2026-12-23",
+    "suppress_until": "2027-01-06"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/perdoceo-education-corporation-adjunct-instructor-healthcare-information-technology-ctu-online?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Perdoceo Education Corporation: Adjunct Instructor - Healthcare Information Technology - CTU Online",
+    "score": 0,
+    "why": "Adjunct Instructor \u2013 Healthcare Information Technology is an academic role, not a UI development job.",
+    "gap": "Teaching/healthcare IT focus",
+    "first_seen": "2026-12-23",
+    "suppress_until": "2027-01-06"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/transperfect-plumeria-voice-message-collection-project-india?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "TransPerfect: Plumeria - Voice Message Collection Project - India",
+    "score": 0,
+    "why": "Voice Message Collection Project is a non\u2011technical, crowdsourcing task, not a software development role.",
+    "gap": "Non\u2011technical, data collection",
+    "first_seen": "2026-12-23",
+    "suppress_until": "2027-01-06"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/rubrik-job-board-global-professional-services-partner-leader-professional-services?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Rubrik Job Board: Global Professional Services Partner Leader, Professional Services",
+    "score": 0,
+    "why": "Global Professional Services Partner Leader is a senior services/leadership role, not a UI engineering position.",
+    "gap": "Professional services focus",
+    "first_seen": "2026-12-23",
+    "suppress_until": "2027-01-06"
   }
 }

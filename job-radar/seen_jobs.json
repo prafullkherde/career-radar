@@ -7006,5 +7006,85 @@
     "gap": "Professional services focus",
     "first_seen": "2026-12-23",
     "suppress_until": "2027-01-06"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/american-society-of-anesthesiologists-summer-intern-quality-health-policy-economics-remote?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "American Society of Anesthesiologists\u00ae: Summer Intern - Quality (Health Policy / Economics) - Remote",
+    "score": 0,
+    "why": "The role is a summer internship focused on quality, health policy and economics \u2013 no UI or frontend responsibilities.",
+    "gap": "No Angular/TypeScript focus",
+    "first_seen": "2026-12-24",
+    "suppress_until": "2027-01-07"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/oddball-qa-test-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Oddball: QA/Test Engineer",
+    "score": 0,
+    "why": "This is a pure QA/Test Engineer position, which falls under the \u201cpure QA\u201d exclusion rule.",
+    "gap": "Not a UI/Angular role",
+    "first_seen": "2026-12-24",
+    "suppress_until": "2027-01-07"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/wrike-staff-software-engineer-1?utm_source=rss&utm_medium=feed&utm_campaign=remote-back-end-programming-jobs": {
+    "title": "Wrike: Staff Software Engineer",
+    "score": 0,
+    "why": "The title \u201cStaff Software Engineer\u201d is generic and does not explicitly require Angular or TypeScript; it is likely backend\u2011oriented.",
+    "gap": "No Angular/TypeScript requirement",
+    "first_seen": "2026-12-24",
+    "suppress_until": "2027-01-07"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/wrike-staff-software-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-back-end-programming-jobs": {
+    "title": "Wrike: Staff Software Engineer",
+    "score": 0,
+    "why": "Same as job\u202f3 \u2013 a generic senior engineering role without explicit UI/Angular duties.",
+    "gap": "No Angular/TypeScript requirement",
+    "first_seen": "2026-12-24",
+    "suppress_until": "2027-01-07"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/datadog-senior-sales-engineer-majors-central?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Datadog: Senior Sales Engineer - Majors (Central)",
+    "score": 0,
+    "why": "This is a Senior Sales Engineer role, which is excluded as a \u201csales engineer\u201d position.",
+    "gap": "Not a UI/Angular role",
+    "first_seen": "2026-12-24",
+    "suppress_until": "2027-01-07"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/airbnb-senior-staff-machine-learning-engineer-trust?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Airbnb: Senior Staff Machine Learning Engineer, Trust",
+    "score": 0,
+    "why": "The position is a Senior Staff Machine Learning Engineer, focused on ML rather than UI development.",
+    "gap": "Not a UI/Angular role",
+    "first_seen": "2026-12-24",
+    "suppress_until": "2027-01-07"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/airbnb-senior-staff-machine-learning-engineer-post-training?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Airbnb: Senior Staff Machine Learning Engineer, Post Training",
+    "score": 0,
+    "why": "Same as job\u202f6 \u2013 a machine\u2011learning engineering role with no frontend component.",
+    "gap": "Not a UI/Angular role",
+    "first_seen": "2026-12-24",
+    "suppress_until": "2027-01-07"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/doximity-sr-statistician-client-intelligence?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Doximity: Sr. Statistician, Client Intelligence",
+    "score": 0,
+    "why": "This is a Sr. Statistician role, unrelated to UI or frontend development.",
+    "gap": "Not a UI/Angular role",
+    "first_seen": "2026-12-24",
+    "suppress_until": "2027-01-07"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/okx-head-of-eea-legal-deputy-general-counsel?utm_source=rss&utm_medium=feed&utm_campaign=remote-front-end-programming-jobs": {
+    "title": "OKX: Head of EEA Legal, Deputy General Counsel",
+    "score": 0,
+    "why": "The role is Head of EEA Legal, a legal leadership position, not a technical UI role.",
+    "gap": "Not a UI/Angular role",
+    "first_seen": "2026-12-24",
+    "suppress_until": "2027-01-07"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/clover-health-engineering-manager?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Clover Health: Engineering Manager",
+    "score": 0,
+    "why": "Engineering Manager is a broad leadership role without an explicit Angular/TypeScript requirement; it may be backend\u2011focused.",
+    "gap": "No Angular/TypeScript focus",
+    "first_seen": "2026-12-24",
+    "suppress_until": "2027-01-07"
   }
 }

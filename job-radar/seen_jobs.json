@@ -5937,11 +5937,11 @@
   },
   "Remotive::2069746": {
     "title": "Tech Lead Full-Stack Rails Engineer @ Mitre Media",
-    "score": 45,
-    "why": "The Tech Lead Full\u2011Stack Rails Engineer role is backend\u2011heavy (Ruby on Rails) and does not explicitly require Angular or TypeScript, limiting the candidate\u2019s fit.",
-    "gap": "Lack of Angular/TypeScript focus and Rails experience",
-    "first_seen": "2026-12-10",
-    "suppress_until": "2026-12-24"
+    "score": 0,
+    "why": "Tech Lead Full\u2011Stack Rails Engineer is a Ruby\u2011on\u2011Rails backend\u2011centric role with no Angular/TypeScript focus.",
+    "gap": "No Angular/TypeScript requirement",
+    "first_seen": "2026-12-25",
+    "suppress_until": "2027-01-08"
   },
   "WN::https://www.workingnomads.com/job/go/2087212/": {
     "title": "Senior Vue Developer @ lemon.io",
@@ -7086,5 +7086,165 @@
     "gap": "No Angular/TypeScript focus",
     "first_seen": "2026-12-24",
     "suppress_until": "2027-01-07"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/paxos-senior-application-security-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Paxos: Senior Application Security Engineer",
+    "score": 0,
+    "why": "Senior Application Security Engineer is a security\u2011focused role, not a UI/frontend position.",
+    "gap": "No frontend/UI responsibilities",
+    "first_seen": "2026-12-25",
+    "suppress_until": "2027-01-08"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/one-applied-scientist-foundation-models?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "ONE: Applied Scientist, Foundation Models",
+    "score": 0,
+    "why": "Applied Scientist, Foundation Models is an AI research role with no UI component.",
+    "gap": "No frontend/UI responsibilities",
+    "first_seen": "2026-12-25",
+    "suppress_until": "2027-01-08"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/lithic-engineering-manager-analytics?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Lithic: Engineering Manager, Analytics",
+    "score": 0,
+    "why": "Engineering Manager, Analytics centers on data/analytics, not UI development.",
+    "gap": "No frontend/UI responsibilities",
+    "first_seen": "2026-12-25",
+    "suppress_until": "2027-01-08"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/bitwarden-senior-database-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Bitwarden: Senior Database Engineer",
+    "score": 0,
+    "why": "Senior Database Engineer is a pure backend/database position.",
+    "gap": "No frontend/UI responsibilities",
+    "first_seen": "2026-12-25",
+    "suppress_until": "2027-01-08"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/airbnb-senior-staff-software-engineer-payments?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Airbnb: Senior Staff Software Engineer, Payments",
+    "score": 0,
+    "why": "Senior Staff Software Engineer, Payments is primarily a backend/payments engineering role.",
+    "gap": "No explicit frontend/UI focus",
+    "first_seen": "2026-12-25",
+    "suppress_until": "2027-01-08"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/airbnb-senior-staff-software-engineer-marketing-technology?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Airbnb: Senior Staff Software Engineer, Marketing Technology",
+    "score": 75,
+    "why": "Senior Staff Software Engineer, Marketing Technology likely involves frontend work but does not specify Angular/TypeScript.",
+    "gap": "No explicit Angular/TypeScript requirement",
+    "first_seen": "2026-12-25",
+    "suppress_until": "2027-01-08"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/maven-clinic-senior-associate-network-operations?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Maven Clinic: Senior Associate, Network Operations",
+    "score": 0,
+    "why": "Senior Associate, Network Operations is an operations role, not UI development.",
+    "gap": "No frontend/UI responsibilities",
+    "first_seen": "2026-12-25",
+    "suppress_until": "2027-01-08"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/stripe-deal-strategist?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Stripe: Deal Strategist",
+    "score": 0,
+    "why": "Deal Strategist is a sales/strategy position, not a technical UI role.",
+    "gap": "No frontend/UI responsibilities",
+    "first_seen": "2026-12-25",
+    "suppress_until": "2027-01-08"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/instacart-director-ai-solutions-strategy-planning?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Instacart: Director, AI Solutions Strategy & Planning",
+    "score": 0,
+    "why": "Director, AI Solutions Strategy & Planning is an AI strategy role, not UI development.",
+    "gap": "No frontend/UI responsibilities",
+    "first_seen": "2026-12-25",
+    "suppress_until": "2027-01-08"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/datadog-senior-sales-engineer-majors-west?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Datadog: Senior Sales Engineer - Majors (West)",
+    "score": 0,
+    "why": "Senior Sales Engineer is a sales\u2011engineer role, excluded by the scoring rules.",
+    "gap": "Not a pure technical UI position",
+    "first_seen": "2026-12-25",
+    "suppress_until": "2027-01-08"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/okx-community-manager?utm_source=rss&utm_medium=feed&utm_campaign=remote-front-end-programming-jobs": {
+    "title": "OKX: Community Manager",
+    "score": 0,
+    "why": "Community Manager is a community\u2011engagement role, not UI development.",
+    "gap": "No frontend/UI responsibilities",
+    "first_seen": "2026-12-25",
+    "suppress_until": "2027-01-08"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/okx-head-of-marketing-compliance?utm_source=rss&utm_medium=feed&utm_campaign=remote-front-end-programming-jobs": {
+    "title": "OKX: Head of Marketing Compliance",
+    "score": 0,
+    "why": "Head of Marketing Compliance focuses on compliance, not UI/frontend work.",
+    "gap": "No frontend/UI responsibilities",
+    "first_seen": "2026-12-25",
+    "suppress_until": "2027-01-08"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/brillio-project-manager-r01573664?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Brillio: Project Manager - R01573664",
+    "score": 0,
+    "why": "Project Manager is a non\u2011technical management role, not a UI position.",
+    "gap": "No frontend/UI responsibilities",
+    "first_seen": "2026-12-25",
+    "suppress_until": "2027-01-08"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/affirm-compliance-manager-card-1?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Affirm: Compliance Manager, Card",
+    "score": 0,
+    "why": "Compliance Manager, Card is a compliance role, not UI development.",
+    "gap": "No frontend/UI responsibilities",
+    "first_seen": "2026-12-25",
+    "suppress_until": "2027-01-08"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/affirm-compliance-manager-card?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Affirm: Compliance Manager, Card",
+    "score": 0,
+    "why": "Duplicate Compliance Manager role, same mismatch as above.",
+    "gap": "No frontend/UI responsibilities",
+    "first_seen": "2026-12-25",
+    "suppress_until": "2027-01-08"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/maven-clinic-regional-vice-president-taft-hartley-labor?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Maven Clinic: Regional Vice President, Taft-Hartley & Labor",
+    "score": 0,
+    "why": "Regional Vice President, Taft\u2011Hartley & Labor is an executive labor\u2011law role, not UI.",
+    "gap": "No frontend/UI responsibilities",
+    "first_seen": "2026-12-25",
+    "suppress_until": "2027-01-08"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/volga-partners-transcriptionist-reviewer-telugu-freelance?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Volga Partners: Transcriptionist Reviewer - Telugu (Freelance)",
+    "score": 0,
+    "why": "Transcriptionist Reviewer \u2013 Telugu is a content\u2011review role, not UI development.",
+    "gap": "No frontend/UI responsibilities",
+    "first_seen": "2026-12-25",
+    "suppress_until": "2027-01-08"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/bybit-country-manager-germany?utm_source=rss&utm_medium=feed&utm_campaign=remote-front-end-programming-jobs": {
+    "title": "Bybit: Country Manager, Germany",
+    "score": 0,
+    "why": "Country Manager, Germany is a regional business role, not a UI/technical position.",
+    "gap": "No frontend/UI responsibilities",
+    "first_seen": "2026-12-25",
+    "suppress_until": "2027-01-08"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/celonis-senior-ai-applied-value-architect?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Celonis: Senior AI Applied Value Architect",
+    "score": 0,
+    "why": "Senior AI Applied Value Architect is an AI architecture role, not UI development.",
+    "gap": "No frontend/UI responsibilities",
+    "first_seen": "2026-12-25",
+    "suppress_until": "2027-01-08"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/databricks-lakebase-associate-director-specialist-manufacturing?utm_source=rss&utm_medium=feed&utm_campaign=remote-back-end-programming-jobs": {
+    "title": "Databricks: Lakebase Associate Director Specialist-Manufacturing",
+    "score": 0,
+    "why": "Lakebase Associate Director Specialist\u2011Manufacturing is a manufacturing\u2011focused role, not UI.",
+    "gap": "No frontend/UI responsibilities",
+    "first_seen": "2026-12-25",
+    "suppress_until": "2027-01-08"
   }
 }

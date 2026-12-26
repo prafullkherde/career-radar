@@ -5945,91 +5945,91 @@
   },
   "WN::https://www.workingnomads.com/job/go/2087212/": {
     "title": "Senior Vue Developer @ lemon.io",
-    "score": 65,
-    "why": "The role is a senior front\u2011end position but requires Vue.js, while the candidate\u2019s expertise is centered on Angular/TypeScript.",
-    "gap": "Vue.js experience",
-    "first_seen": "2026-12-11",
-    "suppress_until": "2026-12-25"
+    "score": 60,
+    "why": "The job explicitly requires Vue, which the candidate does not list, but it is a frontend role, so the candidate is eligible but capped at 60.",
+    "gap": "Lack of Vue experience",
+    "first_seen": "2026-12-26",
+    "suppress_until": "2027-01-09"
   },
   "WN::https://www.workingnomads.com/job/go/2087194/": {
     "title": "Senior C++ Developer @ lemon.io",
     "score": 0,
-    "why": "Pure C++ development with no front\u2011end focus; the candidate is a UI architect.",
-    "gap": "None",
-    "first_seen": "2026-12-11",
-    "suppress_until": "2026-12-25"
+    "why": "Senior C++ Developer is a backend/low\u2011level role, not a frontend Angular/TS position.",
+    "gap": "Not a UI/Frontend position",
+    "first_seen": "2026-12-26",
+    "suppress_until": "2027-01-09"
   },
   "WN::https://www.workingnomads.com/job/go/2087124/": {
     "title": "Senior DevOps Engineer @ lemon.io",
     "score": 0,
-    "why": "Senior DevOps role; the candidate\u2019s background is UI/Frontend architecture.",
-    "gap": "None",
-    "first_seen": "2026-12-11",
-    "suppress_until": "2026-12-25"
+    "why": "Senior DevOps Engineer focuses on infrastructure, not UI development.",
+    "gap": "Not a UI/Frontend position",
+    "first_seen": "2026-12-26",
+    "suppress_until": "2027-01-09"
   },
   "WN::https://www.workingnomads.com/job/go/2086785/": {
     "title": "Personalized Internet Assessor - Spanish Speaker in US @ TELUS Digital",
     "score": 0,
-    "why": "Non\u2011technical assessor role unrelated to UI development.",
-    "gap": "None",
-    "first_seen": "2026-12-11",
-    "suppress_until": "2026-12-25"
+    "why": "Personalized Internet Assessor is a content\u2011assessment role, unrelated to UI engineering.",
+    "gap": "Not a UI/Frontend position",
+    "first_seen": "2026-12-26",
+    "suppress_until": "2027-01-09"
   },
   "WN::https://www.workingnomads.com/job/go/2086726/": {
     "title": "Senior Cybersecurity Engineer @ Proxify",
     "score": 0,
-    "why": "Senior cybersecurity position, outside the candidate\u2019s UI/Frontend expertise.",
-    "gap": "None",
-    "first_seen": "2026-12-11",
-    "suppress_until": "2026-12-25"
+    "why": "Senior Cybersecurity Engineer is a security\u2011focused role, not a frontend UI position.",
+    "gap": "Not a UI/Frontend position",
+    "first_seen": "2026-12-26",
+    "suppress_until": "2027-01-09"
   },
   "WN::https://www.workingnomads.com/job/go/2086725/": {
     "title": "Senior Backend Developer (Python) @ Proxify",
     "score": 0,
-    "why": "Backend Python development; the candidate specializes in Angular/TypeScript UI work.",
-    "gap": "None",
-    "first_seen": "2026-12-11",
-    "suppress_until": "2026-12-25"
+    "why": "Senior Backend Developer (Python) is a backend role, not a frontend Angular/TS role.",
+    "gap": "Not a UI/Frontend position",
+    "first_seen": "2026-12-26",
+    "suppress_until": "2027-01-09"
   },
   "WN::https://www.workingnomads.com/job/go/2086723/": {
     "title": "Senior DevSecOps Engineer (Cloud & Application Security) @ Proxify",
     "score": 0,
-    "why": "DevSecOps focus, not a UI/Frontend role.",
-    "gap": "None",
-    "first_seen": "2026-12-11",
-    "suppress_until": "2026-12-25"
+    "why": "Senior DevSecOps Engineer is a DevSecOps role, not a frontend UI position.",
+    "gap": "Not a UI/Frontend position",
+    "first_seen": "2026-12-26",
+    "suppress_until": "2027-01-09"
   },
   "WN::https://www.workingnomads.com/job/go/2086718/": {
     "title": "Senior Data Scientist (Analytics & dbt) @ Proxify",
     "score": 0,
-    "why": "Data science role, unrelated to the candidate\u2019s UI architecture experience.",
-    "gap": "None",
-    "first_seen": "2026-12-11",
-    "suppress_until": "2026-12-25"
+    "why": "Senior Data Scientist is a data\u2011analytics role, not a frontend UI position.",
+    "gap": "Not a UI/Frontend position",
+    "first_seen": "2026-12-26",
+    "suppress_until": "2027-01-09"
   },
   "WN::https://www.workingnomads.com/job/go/2086697/": {
     "title": "Senior Data Engineer (PySpark & Cloud Data Platforms) @ Proxify",
     "score": 0,
-    "why": "Data engineering position; the candidate\u2019s skill set is UI/Frontend.",
-    "gap": "None",
-    "first_seen": "2026-12-11",
-    "suppress_until": "2026-12-25"
+    "why": "Senior Data Engineer focuses on data pipelines, not frontend development.",
+    "gap": "Not a UI/Frontend position",
+    "first_seen": "2026-12-26",
+    "suppress_until": "2027-01-09"
   },
   "WN::https://www.workingnomads.com/job/go/2086688/": {
     "title": "Senior SecOps Engineer @ Proxify",
     "score": 0,
-    "why": "SecOps engineering, not a front\u2011end development role.",
-    "gap": "None",
-    "first_seen": "2026-12-11",
-    "suppress_until": "2026-12-25"
+    "why": "Senior SecOps Engineer is a security\u2011operations role, not a UI/Frontend position.",
+    "gap": "Not a UI/Frontend position",
+    "first_seen": "2026-12-26",
+    "suppress_until": "2027-01-09"
   },
   "WN::https://www.workingnomads.com/job/go/2086684/": {
     "title": "Senior SAP S/4HANA Developer @ Proxify",
     "score": 0,
-    "why": "SAP S/4HANA development, outside the candidate\u2019s UI/Angular focus.",
-    "gap": "None",
-    "first_seen": "2026-12-11",
-    "suppress_until": "2026-12-25"
+    "why": "Senior SAP S/4HANA Developer works on ERP systems, not a frontend Angular/TS role.",
+    "gap": "Not a UI/Frontend position",
+    "first_seen": "2026-12-26",
+    "suppress_until": "2027-01-09"
   },
   "WN::https://www.workingnomads.com/job/go/2086655/": {
     "title": "Senior Salesforce Developer @ Proxify",
@@ -7246,5 +7246,101 @@
     "gap": "No frontend/UI responsibilities",
     "first_seen": "2026-12-25",
     "suppress_until": "2027-01-08"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/okx-institutional-relationship-management?utm_source=rss&utm_medium=feed&utm_campaign=remote-front-end-programming-jobs": {
+    "title": "OKX: Institutional Relationship Management",
+    "score": 0,
+    "why": "The role is Institutional Relationship Management and does not involve frontend development.",
+    "gap": "Not a UI/Frontend position",
+    "first_seen": "2026-12-26",
+    "suppress_until": "2027-01-09"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/beyondtrust-sr-director-engineering?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "BeyondTrust: Sr Director, Engineering",
+    "score": 0,
+    "why": "Sr Director, Engineering is a senior leadership role without explicit frontend requirements.",
+    "gap": "Not a UI/Frontend position",
+    "first_seen": "2026-12-26",
+    "suppress_until": "2027-01-09"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/okx-head-of-tax-information-reporting-1?utm_source=rss&utm_medium=feed&utm_campaign=remote-front-end-programming-jobs": {
+    "title": "OKX: Head of Tax Information Reporting",
+    "score": 0,
+    "why": "Head of Tax Information Reporting focuses on tax reporting, not UI development.",
+    "gap": "Not a UI/Frontend position",
+    "first_seen": "2026-12-26",
+    "suppress_until": "2027-01-09"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/okx-head-of-tax-information-reporting?utm_source=rss&utm_medium=feed&utm_campaign=remote-front-end-programming-jobs": {
+    "title": "OKX: Head of Tax Information Reporting",
+    "score": 0,
+    "why": "Same as above \u2013 a tax reporting leadership role, not a frontend engineering position.",
+    "gap": "Not a UI/Frontend position",
+    "first_seen": "2026-12-26",
+    "suppress_until": "2027-01-09"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/maven-clinic-senior-client-success-manager?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Maven Clinic: Senior Client Success Manager",
+    "score": 0,
+    "why": "Senior Client Success Manager is a customer\u2011success role, unrelated to UI/TS work.",
+    "gap": "Not a UI/Frontend position",
+    "first_seen": "2026-12-26",
+    "suppress_until": "2027-01-09"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/oscilar-vp-of-engineering?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Oscilar: VP of Engineering",
+    "score": 0,
+    "why": "VP of Engineering is an executive role without specific Angular/TypeScript duties.",
+    "gap": "Not a UI/Frontend position",
+    "first_seen": "2026-12-26",
+    "suppress_until": "2027-01-09"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/tilt-senior-ios-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Tilt: Senior iOS Engineer",
+    "score": 0,
+    "why": "Senior iOS Engineer is a mobile\u2011native role, not a web Angular/TypeScript position.",
+    "gap": "Not a UI/Frontend position",
+    "first_seen": "2026-12-26",
+    "suppress_until": "2027-01-09"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/duckduckgo-senior-product-partnerships-manager-remote-within-usa-or-canada?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "DuckDuckGo: Senior Product Partnerships Manager (Remote within USA or Canada)",
+    "score": 0,
+    "why": "Senior Product Partnerships Manager is a business development role, not a UI engineering role.",
+    "gap": "Not a UI/Frontend position",
+    "first_seen": "2026-12-26",
+    "suppress_until": "2027-01-09"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/oscilar-engineering-manager-ai-agents-agent-platform-llms-evals?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Oscilar: Engineering Manager - AI Agents (Agent Platform, LLMs, Evals)",
+    "score": 0,
+    "why": "Engineering Manager \u2013 AI Agents is focused on AI/ML infrastructure, not frontend development.",
+    "gap": "Not a UI/Frontend position",
+    "first_seen": "2026-12-26",
+    "suppress_until": "2027-01-09"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/vultr-principal-engineer-network-security?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Vultr: Principal Engineer, Network Security",
+    "score": 0,
+    "why": "Principal Engineer, Network Security is a security\u2011focused engineering role, not UI work.",
+    "gap": "Not a UI/Frontend position",
+    "first_seen": "2026-12-26",
+    "suppress_until": "2027-01-09"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/vultr-principal-engineer-network-software-traffic-modeling?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Vultr: Principal Engineer, Network Software (Traffic & Modeling)",
+    "score": 0,
+    "why": "Principal Engineer, Network Software deals with networking software, not frontend UI.",
+    "gap": "Not a UI/Frontend position",
+    "first_seen": "2026-12-26",
+    "suppress_until": "2027-01-09"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/sardine-qa-automation-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Sardine: QA Automation Engineer",
+    "score": 0,
+    "why": "QA Automation Engineer is a testing role, not a frontend development position.",
+    "gap": "Not a UI/Frontend position",
+    "first_seen": "2026-12-26",
+    "suppress_until": "2027-01-09"
   }
 }

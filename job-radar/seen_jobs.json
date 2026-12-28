@@ -7430,5 +7430,157 @@
     "gap": "",
     "first_seen": "2026-12-27",
     "suppress_until": "2027-01-10"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/maven-clinic-senior-software-engineer-backend-engineering?utm_source=rss&utm_medium=feed&utm_campaign=remote-back-end-programming-jobs": {
+    "title": "Maven Clinic: Senior Software Engineer, Backend Engineering",
+    "score": 0,
+    "why": "The role is a senior backend engineering position with no frontend or Angular/TypeScript requirements.",
+    "gap": "Backend\u2011only focus",
+    "first_seen": "2026-12-28",
+    "suppress_until": "2027-01-11"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/coinbase-inbound-specialist-ii-premium-wealth?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Coinbase: Inbound Specialist II, Premium & Wealth",
+    "score": 0,
+    "why": "This is a customer\u2011support inbound specialist role, not a software development position.",
+    "gap": "Non\u2011technical/support focus",
+    "first_seen": "2026-12-28",
+    "suppress_until": "2027-01-11"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/beyondtrust-staff-site-reliability-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "BeyondTrust: Staff Site Reliability Engineer",
+    "score": 0,
+    "why": "Site Reliability Engineering is an operations\u2011focused role, unrelated to UI/Angular work.",
+    "gap": "SRE/operations focus",
+    "first_seen": "2026-12-28",
+    "suppress_until": "2027-01-11"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/upstart-senior-backend-software-engineer-personal-loans?utm_source=rss&utm_medium=feed&utm_campaign=remote-back-end-programming-jobs": {
+    "title": "Upstart: Senior Backend Software Engineer, Personal Loans",
+    "score": 0,
+    "why": "The position is explicitly for senior backend software engineering, with no frontend component.",
+    "gap": "Backend\u2011only focus",
+    "first_seen": "2026-12-28",
+    "suppress_until": "2027-01-11"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/gitlab-corporate-development-director?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "GitLab: Corporate Development Director",
+    "score": 0,
+    "why": "Corporate Development Director is a business/strategy role, not a technical UI position.",
+    "gap": "Business development focus",
+    "first_seen": "2026-12-28",
+    "suppress_until": "2027-01-11"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/okx-senior-compliance-manager-derivatives-trade-reporting?utm_source=rss&utm_medium=feed&utm_campaign=remote-front-end-programming-jobs": {
+    "title": "OKX: Senior Compliance Manager, Derivatives Trade Reporting",
+    "score": 0,
+    "why": "Senior Compliance Manager is a regulatory role, unrelated to software development.",
+    "gap": "Compliance focus",
+    "first_seen": "2026-12-28",
+    "suppress_until": "2027-01-11"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/okx-senior-compliance-analyst?utm_source=rss&utm_medium=feed&utm_campaign=remote-front-end-programming-jobs": {
+    "title": "OKX: Senior Compliance Analyst",
+    "score": 0,
+    "why": "Senior Compliance Analyst is a compliance\u2011focused position, not a UI engineering role.",
+    "gap": "Compliance focus",
+    "first_seen": "2026-12-28",
+    "suppress_until": "2027-01-11"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/beyondtrust-sr-software-development-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "BeyondTrust: Sr Software Development Engineer",
+    "score": 70,
+    "why": "The job is a generic senior software development engineer role without explicit Angular/TS requirements, so the candidate\u2019s UI expertise is relevant but not a perfect match.",
+    "gap": "Lack of explicit Angular/TypeScript requirement",
+    "first_seen": "2026-12-28",
+    "suppress_until": "2027-01-11"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/clover-health-senior-data-scientist?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Clover Health: Senior Data Scientist",
+    "score": 0,
+    "why": "Senior Data Scientist is a data\u2011analytics role, not related to UI or frontend development.",
+    "gap": "Data\u2011science focus",
+    "first_seen": "2026-12-28",
+    "suppress_until": "2027-01-11"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/upstart-senior-applied-scientist?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Upstart: Senior Applied Scientist",
+    "score": 0,
+    "why": "Senior Applied Scientist is a research\u2011oriented position, unrelated to UI/Angular work.",
+    "gap": "Research\u2011science focus",
+    "first_seen": "2026-12-28",
+    "suppress_until": "2027-01-11"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/arista-networks-bios-senior-lead-software-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Arista Networks: BIOS Senior/Lead Software Engineer",
+    "score": 0,
+    "why": "BIOS software engineering is low\u2011level firmware work, not a UI or frontend role.",
+    "gap": "Firmware/low\u2011level focus",
+    "first_seen": "2026-12-28",
+    "suppress_until": "2027-01-11"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/arista-networks-expert-principal-software-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Arista Networks: Expert/Principal Software Engineer",
+    "score": 0,
+    "why": "Expert/Principal Software Engineer is a broad senior engineering role with no indication of UI/Angular responsibilities.",
+    "gap": "No UI/Angular focus",
+    "first_seen": "2026-12-28",
+    "suppress_until": "2027-01-11"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/arista-networks-senior-lead-software-engineer-packet-forwarding-engines?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Arista Networks: Senior/Lead Software Engineer (Packet Forwarding Engines)",
+    "score": 0,
+    "why": "The role centers on packet\u2011forwarding engine development, which is networking\u2011hardware work, not UI.",
+    "gap": "Networking\u2011hardware focus",
+    "first_seen": "2026-12-28",
+    "suppress_until": "2027-01-11"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/playlab-head-of-machine-learning?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Playlab: Head of Machine Learning",
+    "score": 0,
+    "why": "Head of Machine Learning is a leadership role in ML, not a UI/Angular engineering position.",
+    "gap": "Machine\u2011learning focus",
+    "first_seen": "2026-12-28",
+    "suppress_until": "2027-01-11"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/glean-platform-security-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Glean: Platform Security Engineer",
+    "score": 0,
+    "why": "Platform Security Engineer is a security\u2011focused engineering role, unrelated to UI development.",
+    "gap": "Security focus",
+    "first_seen": "2026-12-28",
+    "suppress_until": "2027-01-11"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/airbnb-staff-software-engineer-cloud-infrastructure?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Airbnb: Staff Software Engineer, Cloud Infrastructure",
+    "score": 0,
+    "why": "Staff Software Engineer, Cloud Infrastructure deals with cloud ops, not frontend UI work.",
+    "gap": "Cloud\u2011infrastructure focus",
+    "first_seen": "2026-12-28",
+    "suppress_until": "2027-01-11"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/airbnb-staff-data-scientist-martech-platform-ml-algos?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Airbnb: Staff Data Scientist - Martech Platform (ML/Algos)",
+    "score": 0,
+    "why": "Staff Data Scientist is a data\u2011science role, not relevant to UI/Angular expertise.",
+    "gap": "Data\u2011science focus",
+    "first_seen": "2026-12-28",
+    "suppress_until": "2027-01-11"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/databricks-solutions-architect-banking-and-capital-markets-fins?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Databricks: Solutions Architect - Banking and Capital Markets (FINS)",
+    "score": 70,
+    "why": "Solutions Architect for Banking and Capital Markets aligns with the candidate\u2019s fintech interest and AWS certification, but the role does not explicitly require Angular/TS.",
+    "gap": "No explicit Angular/TypeScript requirement",
+    "first_seen": "2026-12-28",
+    "suppress_until": "2027-01-11"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/twilio-machine-learning-engineer-l3?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Twilio: Machine Learning Engineer (L3)",
+    "score": 0,
+    "why": "Machine Learning Engineer is a ML\u2011focused engineering role, not related to UI or frontend development.",
+    "gap": "Machine\u2011learning focus",
+    "first_seen": "2026-12-28",
+    "suppress_until": "2027-01-11"
   }
 }

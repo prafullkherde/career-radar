@@ -7582,5 +7582,93 @@
     "gap": "Machine\u2011learning focus",
     "first_seen": "2026-12-28",
     "suppress_until": "2027-01-11"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/maven-clinic-staff-software-engineer-ai-ml?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Maven Clinic: Staff Software Engineer, AI/ML",
+    "score": 0,
+    "why": "The role is a Staff Software Engineer focused on AI/ML, with no mention of Angular or TypeScript frontend work.",
+    "gap": "No Angular/TypeScript UI responsibilities",
+    "first_seen": "2026-12-29",
+    "suppress_until": "2027-01-12"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/upgrade-director-credit-risk-heloc?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Upgrade: Director, Credit Risk, HELOC",
+    "score": 0,
+    "why": "This is a Director\u2011level credit risk position, unrelated to frontend development.",
+    "gap": "No frontend/Angular focus",
+    "first_seen": "2026-12-29",
+    "suppress_until": "2027-01-12"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/coinbase-internal-audit-senior-associate-operations-compliance?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Coinbase: Internal Audit Senior Associate, Operations & Compliance",
+    "score": 0,
+    "why": "Internal Audit Senior Associate is an operations/compliance role, not a software engineering position.",
+    "gap": "No UI/Angular experience required",
+    "first_seen": "2026-12-29",
+    "suppress_until": "2027-01-12"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/nagarro-associate-principal-engineer-sap-fico-consultant?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Nagarro: Associate Principal Engineer - SAP FICO Consultant",
+    "score": 0,
+    "why": "SAP FICO consulting is a backend/ERP specialty with no Angular/TypeScript component.",
+    "gap": "Lack of frontend Angular work",
+    "first_seen": "2026-12-29",
+    "suppress_until": "2027-01-12"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/eversana-email-marketing-operations-assistant-salesforce-marketing-cloud-experience-required-no-3rd-party?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "EVERSANA: Email Marketing Operations Assistant - Salesforce Marketing Cloud experience REQUIRED - No 3rd party candidates",
+    "score": 0,
+    "why": "Email Marketing Operations Assistant is a marketing/operations role, not a UI development job.",
+    "gap": "No Angular/TypeScript development",
+    "first_seen": "2026-12-29",
+    "suppress_until": "2027-01-12"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/databricks-senior-staff-security-assurance-engineer-public-sector?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Databricks: Senior Staff Security Assurance Engineer - Public Sector",
+    "score": 0,
+    "why": "Senior Staff Security Assurance Engineer is a security engineering role, not a frontend position.",
+    "gap": "No frontend/Angular responsibilities",
+    "first_seen": "2026-12-29",
+    "suppress_until": "2027-01-12"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/instacart-insights-lead-instacart-business?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Instacart: Insights Lead, Instacart Business",
+    "score": 0,
+    "why": "Insights Lead is an analytics/insights role, not a software development position.",
+    "gap": "No UI/Angular focus",
+    "first_seen": "2026-12-29",
+    "suppress_until": "2027-01-12"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/mercury-senior-and-staff-data-scientist-credit-and-lending-ml?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Mercury: Senior and Staff Data Scientist - Credit and Lending ML",
+    "score": 0,
+    "why": "Senior/Data Scientist role centers on machine\u2011learning for credit and lending, not on Angular UI work.",
+    "gap": "No frontend development required",
+    "first_seen": "2026-12-29",
+    "suppress_until": "2027-01-12"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/bybit-principal-security-operation-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-front-end-programming-jobs": {
+    "title": "Bybit: Principal Security Operation Engineer",
+    "score": 0,
+    "why": "Principal Security Operation Engineer is a security operations role, unrelated to frontend engineering.",
+    "gap": "No Angular/TypeScript duties",
+    "first_seen": "2026-12-29",
+    "suppress_until": "2027-01-12"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/bybit-payment-bd-lead?utm_source=rss&utm_medium=feed&utm_campaign=remote-front-end-programming-jobs": {
+    "title": "Bybit: Payment BD Lead",
+    "score": 0,
+    "why": "Payment BD Lead is a business\u2011development position, not a technical UI role.",
+    "gap": "No frontend development responsibilities",
+    "first_seen": "2026-12-29",
+    "suppress_until": "2027-01-12"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/galileo-manager-licensing-and-credentialing?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Galileo: Manager, Licensing and Credentialing",
+    "score": 0,
+    "why": "Manager, Licensing and Credentialing is an operational management role, not a software engineering position.",
+    "gap": "No Angular/TypeScript UI work required",
+    "first_seen": "2026-12-29",
+    "suppress_until": "2027-01-12"
   }
 }

@@ -6242,26 +6242,26 @@
   "WN::https://www.workingnomads.com/job/go/2100640/": {
     "title": "Infrastructure Security Engineer @ lemon.io",
     "score": 0,
-    "why": "Infrastructure Security Engineer is a security\u2011focused role with no frontend component.",
-    "gap": "Pure security/backend focus",
-    "first_seen": "2026-12-15",
-    "suppress_until": "2026-12-29"
+    "why": "Infrastructure Security Engineer is a security/ops role, not UI development.",
+    "gap": "No Angular/TypeScript requirement",
+    "first_seen": "2026-12-30",
+    "suppress_until": "2027-01-13"
   },
   "WN::https://www.workingnomads.com/job/go/2099805/": {
     "title": "Senior React Full-stack Developer @ lemon.io",
     "score": 60,
-    "why": "Senior React Full\u2011stack Developer explicitly requires React (no Angular/TS), so the candidate is capped at 60 per the rules.",
-    "gap": "React\u2011only stack (no Angular/TS)",
-    "first_seen": "2026-12-15",
-    "suppress_until": "2026-12-29"
+    "why": "Requires senior React full\u2011stack development; candidate is senior UI architect but stack is Angular/TS, so fit is limited.",
+    "gap": "Stack mismatch \u2013 React vs Angular/TypeScript",
+    "first_seen": "2026-12-30",
+    "suppress_until": "2027-01-13"
   },
   "WN::https://www.workingnomads.com/job/go/2097825/": {
     "title": "Senior Magento Developer @ lemon.io",
     "score": 0,
-    "why": "Senior Magento Developer involves PHP/e\u2011commerce work and does not call for Angular or TypeScript.",
+    "why": "Senior Magento Developer focuses on PHP e\u2011commerce, not Angular/TS UI work.",
     "gap": "No Angular/TypeScript requirement",
-    "first_seen": "2026-12-15",
-    "suppress_until": "2026-12-29"
+    "first_seen": "2026-12-30",
+    "suppress_until": "2027-01-13"
   },
   "WN::https://www.workingnomads.com/job/go/2101778/": {
     "title": "Protocol Review Specialist @ Sun Coast Sciences",
@@ -7670,5 +7670,173 @@
     "gap": "No Angular/TypeScript UI work required",
     "first_seen": "2026-12-29",
     "suppress_until": "2027-01-12"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/coinbase-manager-sec-reporting?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Coinbase: Manager, SEC Reporting",
+    "score": 0,
+    "why": "Role is a finance reporting manager, not a UI/Frontend position.",
+    "gap": "No Angular/TypeScript requirement",
+    "first_seen": "2026-12-30",
+    "suppress_until": "2027-01-13"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/mercury-senior-data-scientist-growth?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Mercury: Senior Data Scientist - Growth",
+    "score": 0,
+    "why": "Senior Data Scientist role focuses on data/ML, not UI development.",
+    "gap": "No Angular/TypeScript requirement",
+    "first_seen": "2026-12-30",
+    "suppress_until": "2027-01-13"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/clover-health-senior-software-engineer-agentic-ai?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Clover Health: Senior Software Engineer, Agentic AI",
+    "score": 0,
+    "why": "Senior Software Engineer for Agentic AI likely backend/ML, not UI.",
+    "gap": "No Angular/TypeScript requirement",
+    "first_seen": "2026-12-30",
+    "suppress_until": "2027-01-13"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/databricks-solutions-architect-digital-native-business-dnb?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Databricks: Solutions Architect - Digital Native Business (DNB)",
+    "score": 0,
+    "why": "Solutions Architect for Digital Native Business is a cloud/consulting role, not UI.",
+    "gap": "No Angular/TypeScript requirement",
+    "first_seen": "2026-12-30",
+    "suppress_until": "2027-01-13"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/databricks-solutions-architect-consumer-packaged-goods-cpg?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Databricks: Solutions Architect - Consumer Packaged Goods (CPG)",
+    "score": 0,
+    "why": "Solutions Architect for CPG is a business\u2011technology role, not UI development.",
+    "gap": "No Angular/TypeScript requirement",
+    "first_seen": "2026-12-30",
+    "suppress_until": "2027-01-13"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/celonis-client-value-partner-electrical-industrial-manufacturing?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Celonis: Client Value Partner, Electrical & Industrial Manufacturing",
+    "score": 0,
+    "why": "Client Value Partner in manufacturing is a consulting position, not UI.",
+    "gap": "No Angular/TypeScript requirement",
+    "first_seen": "2026-12-30",
+    "suppress_until": "2027-01-13"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/bybit-tradfi-solution-expert?utm_source=rss&utm_medium=feed&utm_campaign=remote-front-end-programming-jobs": {
+    "title": "Bybit: TradFi Solution Expert",
+    "score": 0,
+    "why": "TradFi Solution Expert is a finance\u2011product role, not a UI/Frontend job.",
+    "gap": "No Angular/TypeScript requirement",
+    "first_seen": "2026-12-30",
+    "suppress_until": "2027-01-13"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/mercury-senior-data-scientist-credit-and-lending-ml?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Mercury: Senior Data Scientist - Credit and Lending ML",
+    "score": 0,
+    "why": "Senior Data Scientist (ML) is a data\u2011science role, not UI development.",
+    "gap": "No Angular/TypeScript requirement",
+    "first_seen": "2026-12-30",
+    "suppress_until": "2027-01-13"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/sezzle-privacy-manager?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Sezzle: Privacy Manager",
+    "score": 0,
+    "why": "Privacy Manager focuses on compliance, not UI/Frontend work.",
+    "gap": "No Angular/TypeScript requirement",
+    "first_seen": "2026-12-30",
+    "suppress_until": "2027-01-13"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/coinbase-international-expansion-operations-associate?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Coinbase: International Expansion Operations Associate",
+    "score": 0,
+    "why": "International Expansion Operations Associate is an ops role, not UI.",
+    "gap": "No Angular/TypeScript requirement",
+    "first_seen": "2026-12-30",
+    "suppress_until": "2027-01-13"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/maven-clinic-staff-software-engineer-identity-platform?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Maven Clinic: Staff Software Engineer, Identity Platform",
+    "score": 0,
+    "why": "Staff Software Engineer, Identity Platform is backend\u2011centric, not UI.",
+    "gap": "No Angular/TypeScript requirement",
+    "first_seen": "2026-12-30",
+    "suppress_until": "2027-01-13"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/maven-clinic-staff-software-engineer-backend-engineering?utm_source=rss&utm_medium=feed&utm_campaign=remote-back-end-programming-jobs": {
+    "title": "Maven Clinic: Staff Software Engineer, Backend Engineering",
+    "score": 0,
+    "why": "Staff Software Engineer, Backend Engineering is a pure backend role.",
+    "gap": "No Angular/TypeScript requirement",
+    "first_seen": "2026-12-30",
+    "suppress_until": "2027-01-13"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/reddit-engineering-manager-brand-safety-verification?utm_source=rss&utm_medium=feed&utm_campaign=remote-back-end-programming-jobs": {
+    "title": "Reddit: Engineering Manager, Brand Safety & Verification",
+    "score": 0,
+    "why": "Engineering Manager, Brand Safety & Verification is a security/infra role, not UI.",
+    "gap": "No Angular/TypeScript requirement",
+    "first_seen": "2026-12-30",
+    "suppress_until": "2027-01-13"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/okx-general-manager-southeast-asia?utm_source=rss&utm_medium=feed&utm_campaign=remote-front-end-programming-jobs": {
+    "title": "OKX: General Manager, Southeast Asia",
+    "score": 0,
+    "why": "General Manager, Southeast Asia is a business leadership role, not UI.",
+    "gap": "No Angular/TypeScript requirement",
+    "first_seen": "2026-12-30",
+    "suppress_until": "2027-01-13"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/clover-health-senior-software-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Clover Health: Senior Software Engineer",
+    "score": 0,
+    "why": "Senior Software Engineer title is generic; no explicit UI or Angular/TS requirement.",
+    "gap": "No Angular/TypeScript requirement",
+    "first_seen": "2026-12-30",
+    "suppress_until": "2027-01-13"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/clover-health-senior-software-developer-r-d-canada?utm_source=rss&utm_medium=feed&utm_campaign=remote-front-end-programming-jobs": {
+    "title": "Clover Health: Senior Software Developer (R&D) - Canada",
+    "score": 0,
+    "why": "Senior Software Developer (R&D) is a generic engineering role without UI focus.",
+    "gap": "No Angular/TypeScript requirement",
+    "first_seen": "2026-12-30",
+    "suppress_until": "2027-01-13"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/livekit-staff-developer-advocate-content?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "LiveKit: Staff Developer Advocate \u2013 Content",
+    "score": 0,
+    "why": "Staff Developer Advocate \u2013 Content is a advocacy/content role, not UI development.",
+    "gap": "No Angular/TypeScript requirement",
+    "first_seen": "2026-12-30",
+    "suppress_until": "2027-01-13"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/beyondtrust-staff-software-development-engineer-windows-endpoint?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "BeyondTrust: Staff Software Development Engineer - Windows Endpoint",
+    "score": 0,
+    "why": "Staff Software Development Engineer \u2013 Windows Endpoint is a systems/backend role.",
+    "gap": "No Angular/TypeScript requirement",
+    "first_seen": "2026-12-30",
+    "suppress_until": "2027-01-13"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/clover-health-senior-software-developer-canada?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Clover Health: Senior Software Developer - Canada",
+    "score": 0,
+    "why": "Senior Software Developer (Canada) is a generic role with no UI/Angular mention.",
+    "gap": "No Angular/TypeScript requirement",
+    "first_seen": "2026-12-30",
+    "suppress_until": "2027-01-13"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/clover-health-senior-software-developer-agentic-ai-canada?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Clover Health: Senior Software Developer, Agentic AI - Canada",
+    "score": 0,
+    "why": "Senior Software Developer, Agentic AI focuses on AI, not UI/Frontend work.",
+    "gap": "No Angular/TypeScript requirement",
+    "first_seen": "2026-12-30",
+    "suppress_until": "2027-01-13"
+  },
+  "WN::https://www.workingnomads.com/job/go/2130106/": {
+    "title": "Talent Partner @ lemon.io",
+    "score": 0,
+    "why": "Talent Partner is a recruiting position, not a technical UI role.",
+    "gap": "No Angular/TypeScript requirement",
+    "first_seen": "2026-12-30",
+    "suppress_until": "2027-01-13"
   }
 }

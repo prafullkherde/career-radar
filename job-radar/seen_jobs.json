@@ -6266,26 +6266,26 @@
   "WN::https://www.workingnomads.com/job/go/2101778/": {
     "title": "Protocol Review Specialist @ Sun Coast Sciences",
     "score": 0,
-    "why": "The role is a Protocol Review Specialist, which is not a UI/Angular development position and does not match the candidate\u2019s technical stack.",
-    "gap": "No Angular/TypeScript focus",
-    "first_seen": "2026-12-16",
-    "suppress_until": "2026-12-30"
+    "why": "",
+    "gap": "",
+    "first_seen": "2026-12-31",
+    "suppress_until": "2027-01-14"
   },
   "WN::https://www.workingnomads.com/job/go/2101776/": {
     "title": "Appointment Setting Representative @ Sun Coast Sciences",
     "score": 0,
-    "why": "The Appointment Setting Representative role is a sales/administrative position unrelated to frontend architecture or the candidate\u2019s expertise.",
-    "gap": "No Angular/TypeScript focus",
-    "first_seen": "2026-12-16",
-    "suppress_until": "2026-12-30"
+    "why": "",
+    "gap": "",
+    "first_seen": "2026-12-31",
+    "suppress_until": "2027-01-14"
   },
   "WN::https://www.workingnomads.com/job/go/2101774/": {
     "title": "Phone Sales Recovery Agent @ Sun Coast Sciences",
     "score": 0,
-    "why": "The Phone Sales Recovery Agent position is a pure sales role with no relevance to UI development or the candidate\u2019s skill set.",
-    "gap": "No Angular/TypeScript focus",
-    "first_seen": "2026-12-16",
-    "suppress_until": "2026-12-30"
+    "why": "",
+    "gap": "",
+    "first_seen": "2026-12-31",
+    "suppress_until": "2027-01-14"
   },
   "WWR::https://weworkremotely.com/remote-jobs/fin-director-solutions-engineering?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
     "title": "Fin: Director, Solutions Engineering",
@@ -7838,5 +7838,165 @@
     "gap": "No Angular/TypeScript requirement",
     "first_seen": "2026-12-30",
     "suppress_until": "2027-01-13"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/vetsez-senior-backend-engineer-remote-opportunity?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "VetsEZ: Senior Backend Engineer (Remote Opportunity)",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2026-12-31",
+    "suppress_until": "2027-01-14"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/ruvixx-sea-engagement-specialist-compliance-software-anti-piracy-initiatives?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Ruvixx: SEA - Engagement Specialist \u2013 Compliance & Software Anti-Piracy Initiatives",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2026-12-31",
+    "suppress_until": "2027-01-14"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/maven-clinic-vp-consultant-relations?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Maven Clinic: VP, Consultant Relations",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2026-12-31",
+    "suppress_until": "2027-01-14"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/clover-health-senior-software-engineer-r-d?utm_source=rss&utm_medium=feed&utm_campaign=remote-front-end-programming-jobs": {
+    "title": "Clover Health: Senior Software Engineer (R&D)",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2026-12-31",
+    "suppress_until": "2027-01-14"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/smartsheet-sr-software-engineer-ii-ai-experience-remote-eligible?utm_source=rss&utm_medium=feed&utm_campaign=remote-front-end-programming-jobs": {
+    "title": "Smartsheet: Sr. Software Engineer II, AI Experience (Remote Eligible)",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2026-12-31",
+    "suppress_until": "2027-01-14"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/bybit-vip-relationship-manager-korea?utm_source=rss&utm_medium=feed&utm_campaign=remote-front-end-programming-jobs": {
+    "title": "Bybit: VIP Relationship Manager, Korea",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2026-12-31",
+    "suppress_until": "2027-01-14"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/twilio-machine-learning-engineer-4?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Twilio: Machine Learning Engineer 4",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2026-12-31",
+    "suppress_until": "2027-01-14"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/affirm-analytics-manager-full-stack?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Affirm: Analytics Manager, Full Stack",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2026-12-31",
+    "suppress_until": "2027-01-14"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/coinbase-manager-tax-information-reporting-and-withholding-advisory?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Coinbase: Manager, Tax Information Reporting and Withholding Advisory",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2026-12-31",
+    "suppress_until": "2027-01-14"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/netrix-global-senior-legal-vdi-support?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Netrix Global: Senior Legal VDI Support",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2026-12-31",
+    "suppress_until": "2027-01-14"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/think-academy-us-early-childhood-math-teacher?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Think Academy US: Early Childhood Math Teacher",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2026-12-31",
+    "suppress_until": "2027-01-14"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/snowflake-rvp-solution-engineering-southwest?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Snowflake: RVP, Solution Engineering - Southwest",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2026-12-31",
+    "suppress_until": "2027-01-14"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/warner-music-group-senior-software-engineer-financial-operations-engineering?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Warner Music Group: Senior Software Engineer,  Financial Operations Engineering",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2026-12-31",
+    "suppress_until": "2027-01-14"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/veeva-systems-senior-technical-consultant-front-end-development?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Veeva Systems: Senior Technical Consultant - Front-end Development",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2026-12-31",
+    "suppress_until": "2027-01-14"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/bounteous-ai-application-architect-engineer-ai-lead-backend-architecture-contract?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Bounteous: AI Application Architect/Engineer (AI Lead & Backend Architecture) - (Contract)",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2026-12-31",
+    "suppress_until": "2027-01-14"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/maven-clinic-staff-software-engineer-infrastructure?utm_source=rss&utm_medium=feed&utm_campaign=remote-back-end-programming-jobs": {
+    "title": "Maven Clinic: Staff Software Engineer, Infrastructure",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2026-12-31",
+    "suppress_until": "2027-01-14"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/reddit-principal-data-scientist-user-ecosystem?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Reddit: Principal Data Scientist, User Ecosystem",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2026-12-31",
+    "suppress_until": "2027-01-14"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/databricks-solutions-architect-digital-native-business-healthtech?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Databricks: Solutions Architect - Digital Native Business (Healthtech)",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2026-12-31",
+    "suppress_until": "2027-01-14"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/databricks-solutions-architect-digital-native-business-geo?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Databricks: Solutions Architect - Digital Native Business (Geo)",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2026-12-31",
+    "suppress_until": "2027-01-14"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/gitlab-backend-engineer-go-primitives-workflow-engine?utm_source=rss&utm_medium=feed&utm_campaign=remote-back-end-programming-jobs": {
+    "title": "GitLab: Backend Engineer (Go), Primitives: Workflow Engine",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2026-12-31",
+    "suppress_until": "2027-01-14"
   }
 }

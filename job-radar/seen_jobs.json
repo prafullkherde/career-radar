@@ -5450,10 +5450,10 @@
   "WN::https://www.workingnomads.com/job/go/2065529/": {
     "title": "Personalized Internet Assessor - Spanish Speaker in ES @ TELUS Digital",
     "score": 0,
-    "why": "The Personalized Internet Assessor role is a non\u2011technical, language\u2011focused position with no indication of UI development or Angular/TypeScript work.",
-    "gap": "No Angular/TypeScript focus",
-    "first_seen": "2026-12-17",
-    "suppress_until": "2026-12-31"
+    "why": "",
+    "gap": "",
+    "first_seen": "2027-01-01",
+    "suppress_until": "2027-01-15"
   },
   "WWR::https://weworkremotely.com/remote-jobs/wevote-newsletter-team-co-lead": {
     "title": "WeVote: Newsletter Team Co-Lead",
@@ -7998,5 +7998,173 @@
     "gap": "",
     "first_seen": "2026-12-31",
     "suppress_until": "2027-01-14"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/yooli-full-time-software-engineer-position-react-and-rest-1?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Yooli: FULL TIME: Software Engineer Position - React and Rest",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2027-01-01",
+    "suppress_until": "2027-01-15"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/duckduckgo-senior-legal-counsel-privacy?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "DuckDuckGo: Senior Legal Counsel, Privacy",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2027-01-01",
+    "suppress_until": "2027-01-15"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/tilt-senior-credit-manager-us-card?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Tilt: Senior Credit Manager, US Card",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2027-01-01",
+    "suppress_until": "2027-01-15"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/snowflake-solution-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Snowflake: Solution Engineer",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2027-01-01",
+    "suppress_until": "2027-01-15"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/bounteous-lead-forward-deployed-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Bounteous: Lead Forward Deployed Engineer",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2027-01-01",
+    "suppress_until": "2027-01-15"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/revelation-pharma-vice-president-of-engineering?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Revelation Pharma: Vice President of Engineering",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2027-01-01",
+    "suppress_until": "2027-01-15"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/reddit-full-stack-software-engineer-signals?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Reddit: Full-Stack Software Engineer, Signals",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2027-01-01",
+    "suppress_until": "2027-01-15"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/stripe-integration-engineer-chicago?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Stripe: Integration Engineer (Chicago)",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2027-01-01",
+    "suppress_until": "2027-01-15"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/sezzle-senior-database-reliability-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Sezzle: Senior Database Reliability Engineer",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2027-01-01",
+    "suppress_until": "2027-01-15"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/doximity-senior-software-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Doximity: Senior Software Engineer",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2027-01-01",
+    "suppress_until": "2027-01-15"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/mercury-engineering-manager-payroll?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Mercury: Engineering Manager - Payroll",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2027-01-01",
+    "suppress_until": "2027-01-15"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/think-ahead-business-process-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Think Ahead: Business Process Engineer",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2027-01-01",
+    "suppress_until": "2027-01-15"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/think-ahead-business-quality-analyst?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Think Ahead: Business Quality Analyst",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2027-01-01",
+    "suppress_until": "2027-01-15"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/revinate-product-outcome-manager?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Revinate: Product Outcome Manager",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2027-01-01",
+    "suppress_until": "2027-01-15"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/z1-tech-director-vice-president-app-install-campaigns?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Z1 Tech: Director/Vice President, App-Install Campaigns",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2027-01-01",
+    "suppress_until": "2027-01-15"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/mercury-senior-engineering-manager-mobile?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Mercury: Senior Engineering Manager - Mobile",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2027-01-01",
+    "suppress_until": "2027-01-15"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/mercury-senior-engineering-manager-gtm?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Mercury: Senior Engineering Manager - GTM",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2027-01-01",
+    "suppress_until": "2027-01-15"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/carrot-software-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Carrot: Software Engineer",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2027-01-01",
+    "suppress_until": "2027-01-15"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/upstart-senior-engineering-manager-machine-learning-data-enablement?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Upstart: Senior Engineering Manager - Machine Learning Data Enablement",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2027-01-01",
+    "suppress_until": "2027-01-15"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/bounteous-aem-front-end-architect?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Bounteous: AEM Front End Architect",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2027-01-01",
+    "suppress_until": "2027-01-15"
+  },
+  "WN::https://www.workingnomads.com/job/go/2135080/": {
+    "title": "Senior Full-Stack Engineer (TypeScript) @ OneYBT",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2027-01-01",
+    "suppress_until": "2027-01-15"
   }
 }

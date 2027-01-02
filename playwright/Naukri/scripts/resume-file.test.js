@@ -44,6 +44,31 @@ test("finds one supported resume without reading its contents", () => {
   );
 });
 
+test("prefers Resume.pdf over all other supported files", () => {
+  const { resumeDirectory, repositoryRoot } = createDirectories();
+  const defaultPath = path.join(resumeDirectory, "Resume.pdf");
+  fs.writeFileSync(defaultPath, "synthetic resume content");
+  fs.writeFileSync(path.join(resumeDirectory, "resume-current.docx"), "");
+  fs.writeFileSync(path.join(resumeDirectory, "archive.pdf"), "");
+
+  assert.equal(
+    findResumeFile(resumeDirectory, repositoryRoot),
+    fs.realpathSync(defaultPath),
+  );
+});
+
+test("matches the Resume.pdf default case-insensitively", () => {
+  const { resumeDirectory, repositoryRoot } = createDirectories();
+  const defaultPath = path.join(resumeDirectory, "resume.PDF");
+  fs.writeFileSync(defaultPath, "synthetic resume content");
+  fs.writeFileSync(path.join(resumeDirectory, "archive.docx"), "");
+
+  assert.equal(
+    findResumeFile(resumeDirectory, repositoryRoot),
+    fs.realpathSync(defaultPath),
+  );
+});
+
 test("prefers the sole resume-prefixed file when multiple resumes exist", () => {
   const { resumeDirectory, repositoryRoot } = createDirectories();
   const preferredPath = path.join(resumeDirectory, "resume-current.pdf");
@@ -63,7 +88,7 @@ test("rejects multiple supported resumes when no unique prefix matches", () => {
 
   assert.throws(
     () => findResumeFile(resumeDirectory, repositoryRoot),
-    /prefix the intended file with resume-/,
+    /ensure exactly one supported resume starts with resume-/,
   );
 });
 
@@ -74,7 +99,7 @@ test("rejects multiple resume-prefixed files instead of guessing", () => {
 
   assert.throws(
     () => findResumeFile(resumeDirectory, repositoryRoot),
-    /only one resume- file may be present/,
+    /ensure exactly one supported resume starts with resume-/,
   );
 });
 

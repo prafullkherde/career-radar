@@ -29,14 +29,25 @@ function findResumeFile(resumeDirectory, repositoryRoot) {
     }
     return null;
   }
-  if (candidates.length > 1 || !candidates[0].isFile()) {
+
+  const preferredCandidates = candidates.filter((entry) =>
+    path.parse(entry.name).name.toLowerCase().startsWith("resume-"),
+  );
+  const selectedCandidate =
+    preferredCandidates.length === 1
+      ? preferredCandidates[0]
+      : candidates.length === 1
+        ? candidates[0]
+        : null;
+
+  if (!selectedCandidate || !selectedCandidate.isFile()) {
     throw new Error(
-      "Keep exactly one regular .pdf, .doc, or .docx resume file in the Naukri resume folder.",
+      "Keep one regular .pdf, .doc, or .docx resume file, or prefix the intended file with resume-; only one resume- file may be present.",
     );
   }
 
   const resumePath = fs.realpathSync(
-    path.join(resumeDirectory, candidates[0].name),
+    path.join(resumeDirectory, selectedCandidate.name),
   );
   const relativePath = path.relative(
     fs.realpathSync(repositoryRoot),

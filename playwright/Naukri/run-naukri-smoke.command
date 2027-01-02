@@ -107,7 +107,6 @@ run_test() {
   cd "$SCRIPT_DIR" || fail "Could not open $SCRIPT_DIR"
   export NAUKRI_CREDENTIALS_FILE="$CREDENTIALS_FILE"
   export NAUKRI_RESUME_DIR="$RESUME_DIR"
-  export NAUKRI_REPO_ROOT="$REPO_ROOT"
   export BASE_URL="${BASE_URL:-$LOGIN_URL}"
   export PLAYWRIGHT_NO_COPY_PROMPT=1
 
@@ -340,10 +339,10 @@ run_triggered_once() {
     fail "Could not record the last Naukri trigger."
 
   if run_test_logged "$trigger" scheduled; then
-    /usr/bin/osascript -e 'display notification "Login/logout check passed." with title "Career Radar Naukri"' >/dev/null 2>&1 || true
+    /usr/bin/osascript -e 'display notification "Naukri browser flow passed." with title "Career Radar Naukri"' >/dev/null 2>&1 || true
   else
     local result=$?
-    /usr/bin/osascript -e 'display notification "Login/logout check failed. See the Naukri smoke-test log." with title "Career Radar Naukri"' >/dev/null 2>&1 || true
+    /usr/bin/osascript -e 'display notification "Naukri browser flow failed. See the run log." with title "Career Radar Naukri"' >/dev/null 2>&1 || true
     return "$result"
   fi
 }

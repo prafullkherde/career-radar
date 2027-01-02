@@ -44,14 +44,37 @@ test("finds one supported resume without reading its contents", () => {
   );
 });
 
-test("rejects multiple supported resumes instead of guessing", () => {
+test("prefers the sole resume-prefixed file when multiple resumes exist", () => {
+  const { resumeDirectory, repositoryRoot } = createDirectories();
+  const preferredPath = path.join(resumeDirectory, "resume-current.pdf");
+  fs.writeFileSync(preferredPath, "synthetic resume content");
+  fs.writeFileSync(path.join(resumeDirectory, "archive.docx"), "");
+
+  assert.equal(
+    findResumeFile(resumeDirectory, repositoryRoot),
+    fs.realpathSync(preferredPath),
+  );
+});
+
+test("rejects multiple supported resumes when no unique prefix matches", () => {
   const { resumeDirectory, repositoryRoot } = createDirectories();
   fs.writeFileSync(path.join(resumeDirectory, "one.pdf"), "");
   fs.writeFileSync(path.join(resumeDirectory, "two.docx"), "");
 
   assert.throws(
     () => findResumeFile(resumeDirectory, repositoryRoot),
-    /Keep exactly one regular/,
+    /prefix the intended file with resume-/,
+  );
+});
+
+test("rejects multiple resume-prefixed files instead of guessing", () => {
+  const { resumeDirectory, repositoryRoot } = createDirectories();
+  fs.writeFileSync(path.join(resumeDirectory, "resume-current.pdf"), "");
+  fs.writeFileSync(path.join(resumeDirectory, "resume-backup.docx"), "");
+
+  assert.throws(
+    () => findResumeFile(resumeDirectory, repositoryRoot),
+    /only one resume- file may be present/,
   );
 });
 

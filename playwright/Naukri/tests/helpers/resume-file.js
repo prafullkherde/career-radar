@@ -30,19 +30,24 @@ function findResumeFile(resumeDirectory, repositoryRoot) {
     return null;
   }
 
+  const defaultCandidates = candidates.filter(
+    (entry) => entry.name.toLowerCase() === "resume.pdf",
+  );
   const preferredCandidates = candidates.filter((entry) =>
     path.parse(entry.name).name.toLowerCase().startsWith("resume-"),
   );
   const selectedCandidate =
-    preferredCandidates.length === 1
-      ? preferredCandidates[0]
-      : candidates.length === 1
-        ? candidates[0]
-        : null;
+    defaultCandidates.length === 1
+      ? defaultCandidates[0]
+      : preferredCandidates.length === 1
+        ? preferredCandidates[0]
+        : candidates.length === 1
+          ? candidates[0]
+          : null;
 
   if (!selectedCandidate || !selectedCandidate.isFile()) {
     throw new Error(
-      "Keep one regular .pdf, .doc, or .docx resume file, or prefix the intended file with resume-; only one resume- file may be present.",
+      "Keep Resume.pdf in the Naukri resume folder, or ensure exactly one supported resume starts with resume-; otherwise keep exactly one regular .pdf, .doc, or .docx file.",
     );
   }
 

@@ -16,7 +16,7 @@ Keep credentials outside the repo at `~/career-radar-secrets/naukri.credentials.
 {"username":"your-email","password":"your-password"}
 ```
 
-Put `.pdf`, `.doc`, or `.docx` resumes in `~/career-radar-secrets/naukri-resume/`. Hidden files are ignored. If several supported files exist, the runner selects the only regular file whose basename starts with `resume-` (case-insensitive). If there is no unique `resume-` match, it fails rather than guessing. A missing or empty folder selects login/logout only; a folder containing only unsupported visible files fails with a clear error.
+Put `.pdf`, `.doc`, or `.docx` resumes in `~/career-radar-secrets/naukri-resume/`. Hidden files are ignored. `Resume.pdf` is the default and wins even when other supported files exist (case-insensitive). If it is absent, the runner selects the sole supported file prefixed with `resume-`; failing that, it accepts a sole supported file. Any remaining ambiguity fails rather than guessing. A missing or empty folder selects login/logout only; a folder containing only unsupported visible files fails with a clear error.
 
 ```bash
 ./playwright/Naukri/run-naukri-smoke.command

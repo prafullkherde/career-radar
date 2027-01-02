@@ -39,7 +39,7 @@ The local Playwright runner uses only the credentials and resume you provide out
 
 ## Naukri local runner
 
-Install Node.js and Chromium, create the external credentials JSON, and (optionally) place supported resumes in the external folder as documented in [`playwright/Naukri/README.md`](playwright/Naukri/README.md). With multiple resumes, prefix only the intended filename with `resume-`. Then run `./playwright/Naukri/run-naukri-smoke.command`. The local macOS LaunchAgents can also run at login, 8:00 AM, and after wake. GitHub Actions runs offline tests only: it receives no Naukri credentials, makes no login, and uploads no artifacts.
+Install Node.js and Chromium, create the external credentials JSON, and (optionally) place supported resumes in the external folder as documented in [`playwright/Naukri/README.md`](playwright/Naukri/README.md). `Resume.pdf` is preferred when present, even if other resumes exist. Then run `./playwright/Naukri/run-naukri-smoke.command`. The local macOS LaunchAgents can also run at login, 8:00 AM, and after wake. GitHub Actions runs offline tests only: it receives no Naukri credentials, makes no login, and uploads no artifacts.
 
 ## What the first version should do
 

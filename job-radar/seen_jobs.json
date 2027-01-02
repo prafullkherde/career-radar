@@ -6330,10 +6330,10 @@
   "WN::https://www.workingnomads.com/job/go/2104337/": {
     "title": "Relentlessly Curious Payments Operations Specialist @ YNAB",
     "score": 0,
-    "why": "Payments Operations Specialist is an operations role, not a software development or UI architecture position.",
-    "gap": "No Angular/TypeScript responsibilities",
-    "first_seen": "2026-12-18",
-    "suppress_until": "2027-01-01"
+    "why": "",
+    "gap": "",
+    "first_seen": "2027-01-02",
+    "suppress_until": "2027-01-16"
   },
   "WWR::https://weworkremotely.com/remote-jobs/backblaze-external-website-manager-solutions-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
     "title": "Backblaze External Website: Manager, Solutions Engineer",
@@ -8166,5 +8166,165 @@
     "gap": "",
     "first_seen": "2027-01-01",
     "suppress_until": "2027-01-15"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/a-team-senior-independent-ai-engineer-architect?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "A.Team: Senior Independent AI Engineer / Architect",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2027-01-02",
+    "suppress_until": "2027-01-16"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/a-team-senior-independent-software-developer-90-170-hr?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "A.Team: Senior Independent Software Developer ($90-$170/hr)",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2027-01-02",
+    "suppress_until": "2027-01-16"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/mantech-principal-cyber-security-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "MANTECH: Principal Cyber Security Engineer",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2027-01-02",
+    "suppress_until": "2027-01-16"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/shadow-objects-enterprise-tier-2-service-ops-data-analyst?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Shadow Objects: Enterprise Tier 2 Service Ops & Data Analyst",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2027-01-02",
+    "suppress_until": "2027-01-16"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/airbnb-manager-data-science-marketplace-intelligence-forecasting-inference?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Airbnb: Manager, Data Science - Marketplace Intelligence & Forecasting (Inference)",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2027-01-02",
+    "suppress_until": "2027-01-16"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/wrike-lead-hrbp-sales-and-marketing?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Wrike: Lead HRBP Sales and Marketing",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2027-01-02",
+    "suppress_until": "2027-01-16"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/mercury-senior-analytics-engineer-marketing?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Mercury: Senior Analytics Engineer - Marketing",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2027-01-02",
+    "suppress_until": "2027-01-16"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/mercury-art-director-stories?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Mercury: Art Director - Stories",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2027-01-02",
+    "suppress_until": "2027-01-16"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/reddit-engineering-manager-ad-formats-foundation?utm_source=rss&utm_medium=feed&utm_campaign=remote-back-end-programming-jobs": {
+    "title": "Reddit: Engineering Manager, Ad Formats Foundation",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2027-01-02",
+    "suppress_until": "2027-01-16"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/reddit-senior-backend-engineer-compliance-engineering?utm_source=rss&utm_medium=feed&utm_campaign=remote-back-end-programming-jobs": {
+    "title": "Reddit: Senior Backend Engineer, Compliance Engineering",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2027-01-02",
+    "suppress_until": "2027-01-16"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/reddit-senior-android-software-engineer-consumer-engineering?utm_source=rss&utm_medium=feed&utm_campaign=remote-back-end-programming-jobs": {
+    "title": "Reddit: Senior Android Software Engineer, Consumer Engineering",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2027-01-02",
+    "suppress_until": "2027-01-16"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/beyondtrust-software-development-manager?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "BeyondTrust: Software Development Manager",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2027-01-02",
+    "suppress_until": "2027-01-16"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/mercury-senior-infrastructure-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Mercury: Senior Infrastructure Engineer",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2027-01-02",
+    "suppress_until": "2027-01-16"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/mercury-senior-full-stack-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Mercury: Senior Full-Stack Engineer",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2027-01-02",
+    "suppress_until": "2027-01-16"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/gitlab-data-scientist-enterprise-analytics?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "GitLab: Data Scientist, Enterprise Analytics",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2027-01-02",
+    "suppress_until": "2027-01-16"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/databricks-solutions-architect-pre-sales-kansai-region?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Databricks: Solutions Architect (Pre-sales) - Kansai Region",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2027-01-02",
+    "suppress_until": "2027-01-16"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/kit-senior-software-engineer-ii-agentic-apps?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Kit: Senior Software Engineer II, Agentic Apps",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2027-01-02",
+    "suppress_until": "2027-01-16"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/trm-labs-threat-intelligence-analyst-money-laundering-networks?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "TRM Labs: Threat Intelligence Analyst, Money Laundering Networks",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2027-01-02",
+    "suppress_until": "2027-01-16"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/docker-senior-principal-forward-deployed-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "Docker: Senior Principal Forward Deployed Engineer",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2027-01-02",
+    "suppress_until": "2027-01-16"
+  },
+  "WWR::https://weworkremotely.com/remote-jobs/sentilink-founding-mobile-software-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs": {
+    "title": "SentiLink: Founding Mobile Software Engineer",
+    "score": 0,
+    "why": "",
+    "gap": "",
+    "first_seen": "2027-01-02",
+    "suppress_until": "2027-01-16"
   }
 }
